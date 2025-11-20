@@ -52,7 +52,7 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 ## III.A. Nommage des commits ##
  > Tous les caractères sont autorisés
  
- **Format des messages :** \<type\>(\<portée\>) : \<sujet\>
+ **Format des messages :** type(portée) : sujet
  
  **Type du commit :**
  - **Feat :** Ajout d'une nouvelle fonctionnalité
