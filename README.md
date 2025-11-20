@@ -52,16 +52,18 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 ## III.A. Nommage des commits ##
  > Tous les caractères sont autorisés
  
- **Format des messages :** type(portée) : sujet
- 
+ **Format des messages :** \<type\>\[(portée)\]: \<description\>
+
  **Type du commit :**
- - **Feat :** Ajout d'une nouvelle fonctionnalité
- - **Fix :** Correction d'un bug
- - **Perf :** Amélioration des performances
- - **Refactor :** Modification qui n’apporte ni nouvelle fonctionalité ni amélioration de performances
- - **Doc :** Rédaction ou mise à jour de documentation
- - **Test :** Ajout ou modification de test(s)
+ - **feat :** Ajout d'une nouvelle fonctionnalité
+ - **fix :** Correction d'un bug
+ - **perf :** Amélioration des performances
+ - **refactor :** Modification qui n’apporte ni nouvelle fonctionalité ni amélioration de performances
+ - **doc :** Rédaction ou mise à jour de documentation
+ - **test :** Ajout ou modification de test(s)
+ - **style :** Modification du style du code (à ne pas confondre avec le style CSS)
+ - **chore :** Tâche sans impact direct sur le code fonctionnel, comme la mise à jour des dépendances
 
- **Portée du commit :** Indique quelle partie du projet est affectée
+ **Portée du commit (facultatif) :** Indique quelle partie du projet est affectée
 
- **Sujet du commit :** Description des changements
+ **Description du commit :** Description des changements effectués
