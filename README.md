@@ -1,93 +1,67 @@
-# SAE_Cursus_Etudiant
+# Sommaire #
 
 
+# I. Présentation du projet #
 
-## Getting started
+## I.A. Contexte ##
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Dans le cadre de la S.A.E. du parcours R.A. (réalisation d'applications) en troisième année de B.U.T. informatique, il a été demandé aux étudiants de réaliser un projet pour le département informatique de l’I.U.T. afin de simplifier, centraliser et automatiser la gestion de diverses tâches liées à la vie du département. Il s’agit du projet NEXUS Portal.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Ce projet d’envergure comporte plusieurs modules devant permettre la gestion des absences, de l’emploi du temps, des ressources, le suivi de projets, le suivi des étudiants et alumnis, la gestion des stages/alternances ainsi que le lien avec les entreprises.
 
-## Add your files
+Ces modules sont répartis en plusieurs équipes de réalisation, et devront à terme pouvoir communiquer entre eux pour permettre l’échange d’informations et les interactions inter modules, le tout afin de maximiser l’efficacité via cette application centralisée.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Dans ce contexte, notre groupe est chargé de la réalisation du module de suivi du cursus étudiant.
 
-```
-cd existing_repo
-git remote add origin https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
-git branch -M main
-git push -uf origin main
-```
+## I.B. Objectifs du projet ##
 
-## Integrate with your tools
+L’objectif principal de ce projet est de concevoir une application Web centralisée permettant le suivi longitudinal des étudiants, depuis leur arrivée à l’I.U.T., tout au long du B.U.T. et après leur sortie.
 
-- [ ] [Set up project integrations](https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant/-/settings/integrations)
+L’application doit permettre de centraliser les informations académiques, administratives et professionnelles des étudiants, offrir une vue globale et historique du parcours de chaque étudiant, permettre un suivi individuel, automatiser les campagnes de recueil d’informations, fournir des outils d’aide à la décision pour les responsables et directions, faciliter le lien avec les entreprises et les autres applications, et intégrer le suivi Alumni après le B.U.T. Elle doit également permettre, pour un administrateur, la gestion des utilisateurs : création/suppression de profils, assignation de rôles ainsi que leur paramétrage, et toute autre action nécessaire à la bonne administration de l’application.
 
-## Collaborate with your team
+L’application doit finalement permettre aux utilisateurs de gagner en temps et en efficacité en réalisant les actions liées au suivi du cursus, en les automatisant et centralisant toutes au même endroit.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## I.C. Acteurs du projet ##
 
-## Test and Deploy
+Les acteurs de notre projet sont les suivants :
 
-Use the built-in continuous integration in GitLab.
+- **Équipe de réalisation :** Mayssa LAKHAL, Tanguy ABDOULVAID, Arthur FOUREL
+- **Tuteurs du projet :** Adrien PEYTAVIE et Samba Ndojh NDIAYE
+- **Utilisateurs finaux :** Etudiants et anciens étudiants du département informatique, enseignants, responsables pédagogiques, secrétariat pédagogique, direction d’études, direction de l’I.U.T., administrateurs
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## I.D. Contraintes de réalisation ##
 
-***
+Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs contraintes importantes :
 
-# Editing this README
+- **Respect des délais :** le projet devra être entièrement fonctionnel et prêt pour une mise en production prévue début avril 2026.
+- **Normes de conception :** le style de l’application sera défini en utilisant Tailwind CSS, afin de garantir une interface moderne et cohérente avec les autres applications.
+- **Travail collaboratif :** les membres de l’équipe travailleront sur leurs postes personnels. Il sera donc essentiel de veiller à la compatibilité entre les différents environnements de développement et systèmes d’exploitation.
+- **Accessibilité et déploiement :** l’application finale devra être hébergée sur un serveur afin d’être accessible aux utilisateurs finaux.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# II. Technologies utilisées #
 
-## Suggestions for a good README
+- **Technologies Web :** HTML, CSS, JavaScript, Typescript, Angular, Node.js, Express.js
+- **Gestion de la base de données :** SQL, PostgreSQL, pgAdmin4, Prisma
+- **Conception et développement :** Visual Paradigm, Figma, Visual Studio Code
+- **Gestion de projet :** Discord, Git, GitLab, Google Drive
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+# III. Cahier des règles #
 
-## Name
-Choose a self-explaining name for your project.
+> L'ensemble du code sera écrit en Anglais.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## III.A. Nommage des commits ##
+ > Tous les caractères sont autorisés
+ 
+ **Format des messages :** \<type\>(\<portée\>) : \<sujet\>
+ 
+ **Type du commit :**
+ - **Feat :** Ajout d'une nouvelle fonctionnalité
+ - **Fix :** Correction d'un bug
+ - **Perf :** Amélioration des performances
+ - **Refactor :** Modification qui n’apporte ni nouvelle fonctionalité ni amélioration de performances
+ - **Doc :** Rédaction ou mise à jour de documentation
+ - **Test :** Ajout ou modification de test(s)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+ **Portée du commit :** Indique quelle partie du projet est affectée
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+ **Sujet du commit :** Description des changements
