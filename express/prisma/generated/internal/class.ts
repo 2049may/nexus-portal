@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.0.1",
   "engineVersion": "f09f2815f091dbba658cdcd2264306d88bb5bda6",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"./generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id                  Int          @id @default(autoincrement())\n  first_name          String\n  last_name           String\n  personal_email      String\n  school_email        String\n  password            String\n  createdAt           DateTime     @default(now())\n  updatedAt           DateTime     @updatedAt\n  annotations         Annotation[] @relation(\"recipient\")\n  written_annotations Annotation[] @relation(\"author\")\n}\n\nmodel Annotation {\n  id           Int     @id @default(autoincrement())\n  author       User?   @relation(name: \"author\", fields: [author_id], references: [id])\n  author_id    Int?\n  recipient    User?   @relation(name: \"recipient\", fields: [recipient_id], references: [id])\n  recipient_id Int?\n  content      String?\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"./generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id                  Int          @id @default(autoincrement())\n  first_name          String\n  last_name           String\n  personal_email      String       @unique\n  school_email        String       @unique\n  password            String\n  createdAt           DateTime     @default(now())\n  updatedAt           DateTime     @updatedAt\n  annotations         Annotation[] @relation(\"recipient\")\n  written_annotations Annotation[] @relation(\"author\")\n  type                UserType\n  student             Student?\n}\n\nmodel Annotation {\n  id           Int     @id @default(autoincrement())\n  author       User?   @relation(name: \"author\", fields: [author_id], references: [id])\n  author_id    Int?\n  recipient    User?   @relation(name: \"recipient\", fields: [recipient_id], references: [id])\n  recipient_id Int?\n  content      String?\n}\n\nenum UserType {\n  Student\n}\n\nmodel Student {\n  id                Int     @id @default(autoincrement())\n  high_school       String?\n  diploma           String?\n  is_representative Boolean\n  userId            Int     @unique\n  user              User    @relation(fields: [userId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -28,7 +28,7 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"first_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"last_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"personal_email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"school_email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"annotations\",\"kind\":\"object\",\"type\":\"Annotation\",\"relationName\":\"recipient\"},{\"name\":\"written_annotations\",\"kind\":\"object\",\"type\":\"Annotation\",\"relationName\":\"author\"}],\"dbName\":null},\"Annotation\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"author\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"author\"},{\"name\":\"author_id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"recipient\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"recipient\"},{\"name\":\"recipient_id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"content\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"first_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"last_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"personal_email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"school_email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"annotations\",\"kind\":\"object\",\"type\":\"Annotation\",\"relationName\":\"recipient\"},{\"name\":\"written_annotations\",\"kind\":\"object\",\"type\":\"Annotation\",\"relationName\":\"author\"},{\"name\":\"type\",\"kind\":\"enum\",\"type\":\"UserType\"},{\"name\":\"student\",\"kind\":\"object\",\"type\":\"Student\",\"relationName\":\"StudentToUser\"}],\"dbName\":null},\"Annotation\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"author\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"author\"},{\"name\":\"author_id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"recipient\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"recipient\"},{\"name\":\"recipient_id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"content\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"Student\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"high_school\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"diploma\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"is_representative\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"StudentToUser\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -193,6 +193,16 @@ export interface PrismaClient<
     * ```
     */
   get annotation(): Prisma.AnnotationDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.student`: Exposes CRUD operations for the **Student** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Students
+    * const students = await prisma.student.findMany()
+    * ```
+    */
+  get student(): Prisma.StudentDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

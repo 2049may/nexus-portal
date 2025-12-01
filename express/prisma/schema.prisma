@@ -11,13 +11,15 @@ model User {
   id    Int     @id @default(autoincrement())
   first_name String
   last_name String
-  personal_email String
-  school_email String
+  personal_email String @unique
+  school_email String @unique
   password String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
+  type UserType
+  student Student?
 }
 
 model Annotation {
@@ -27,4 +29,17 @@ model Annotation {
   recipient    User?    @relation(name:"recipient", fields: [recipient_id], references: [id])
   recipient_id  Int?
   content   String?
+}
+
+enum UserType {
+  Student
+}
+
+model Student {
+  id         Int      @id @default(autoincrement())
+  high_school String?
+  diploma String?
+  is_representative Boolean
+  userId Int      @unique
+  user   User @relation(fields: [userId], references: [id])
 }

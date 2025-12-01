@@ -11,6 +11,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'maire2paname@gmail.com',
     school_email: 'willy.alaprod@etu.univ-lyon1.fr',
     password: 'maire2paname',
+    type: 'Student',
   },
   {
     first_name: 'Alice',
@@ -26,6 +27,7 @@ const userData: Prisma.UserCreateInput[] = [
         },
       ],
     },
+    type: 'Student'
   },
   {
     first_name: 'Rayan',
@@ -33,16 +35,38 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'rayan@prisma.io',
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
     password: '123azerty',
+    type: 'Student'
   }
+]
+
+const studentData: Prisma.StudentCreateInput[] = [
+  {
+    high_school: 'Louis le grand',
+    diploma: 'Baccalauréat Général, spécialités : Mathématiques, Physique-Chimie, options : Mathématiques Expertes',
+    is_representative: true,
+    user: {
+      connect: {
+        school_email:'willy.alaprod@etu.univ-lyon1.fr'
+      }
+    }
+  },
 ]
 
 async function main() {
   console.log(`Start seeding ...`)
+  console.log(`Users : `)
   for (const u of userData) {
     const user = await prisma.user.create({
       data: u,
     })
     console.log(`Created user with id: ${user.id}`)
+  }
+  console.log(`Students : `)
+  for (const s of studentData) {
+    const student = await prisma.student.create({
+      data: s,
+    })
+    console.log(`Created student with id: ${student.id}`)
   }
   console.log(`Seeding finished.`)
 }

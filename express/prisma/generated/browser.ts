@@ -27,3 +27,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Annotation = Prisma.AnnotationModel
+/**
+ * Model Student
+ * 
+ */
+export type Student = Prisma.StudentModel
