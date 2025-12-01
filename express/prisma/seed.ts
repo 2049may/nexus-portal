@@ -6,48 +6,34 @@ const prisma = new PrismaClient({ adapter: pool })
 
 const userData: Prisma.UserCreateInput[] = [
   {
-    name: 'Alice',
-    email: 'alice@prisma.io',
-    posts: {
+    first_name: 'Willy',
+    last_name: 'Alaprod',
+    personal_email: 'maire2paname@gmail.com',
+    school_email: 'willy.alaprod@etu.univ-lyon1.fr',
+    password: 'maire2paname',
+  },
+  {
+    first_name: 'Alice',
+    last_name: 'Berger',
+    personal_email: 'alice@prisma.io',
+    school_email: 'alice.berger@etu.univ-lyon1.fr',
+    password: '123azerty',
+    written_annotations: {
       create: [
         {
-          title: 'Join the Prisma Discord',
-          content: 'https://pris.ly/discord',
-          published: true,
+          content: 'Maire de la ville de Paris',
+          recipient_id: 1
         },
       ],
     },
   },
   {
-    name: 'Nilu',
-    email: 'nilu@prisma.io',
-    posts: {
-      create: [
-        {
-          title: 'Follow Prisma on Twitter',
-          content: 'https://www.twitter.com/prisma',
-          published: true,
-        },
-      ],
-    },
-  },
-  {
-    name: 'Mahmoud',
-    email: 'mahmoud@prisma.io',
-    posts: {
-      create: [
-        {
-          title: 'Ask a question about Prisma on GitHub',
-          content: 'https://www.github.com/prisma/prisma/discussions',
-          published: true,
-        },
-        {
-          title: 'Prisma on YouTube',
-          content: 'https://pris.ly/youtube',
-        },
-      ],
-    },
-  },
+    first_name: 'Rayan',
+    last_name: 'Cerfia',
+    personal_email: 'rayan@prisma.io',
+    school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
+    password: '123azerty',
+  }
 ]
 
 async function main() {

@@ -14,86 +14,85 @@ const app = express()
 
 app.use(express.json())
 
-app.post(`/signup`, async (req, res) => {
-  const { name, email, posts } = req.body
+// app.post(`/signup`, async (req, res) => {
+//   const { name, email, posts } = req.body
 
-  const postData = posts?.map((post: Prisma.PostCreateInput) => {
-    return { title: post?.title, content: post?.content }
-  })
+//   const postData = posts?.map((post: Prisma.PostCreateInput) => {
+//     return { title: post?.title, content: post?.content }
+//   })
 
-  const result = await prisma.user.create({
-    data: {
-      name,
-      email,
-      posts: {
-        create: postData,
-      },
-    },
-  })
-  res.json(result)
-})
+//   const result = await prisma.user.create({
+//     data: {
+//       name,
+//       email,
+//       posts: {
+//         create: postData,
+//       },
+//     },
+//   })
+//   res.json(result)
+// })
 
-app.post(`/post`, async (req, res) => {
-  const { title, content, authorEmail } = req.body
-  const result = await prisma.post.create({
-    data: {
-      title,
-      content,
-      author: { connect: { email: authorEmail } },
-    },
-  })
-  res.json(result)
-})
+// app.post(`/annotation`, async (req, res) => {
+//   const { content, recipient } = req.body
+//   const result = await prisma.annotation.create({
+//     data: {
+//       content,
+//       recipient,
+//     },
+//   })
+//   res.json(result)
+// })
 
-app.put('/post/:id/views', async (req, res) => {
-  const { id } = req.params
+// app.put('/post/:id/views', async (req, res) => {
+//   const { id } = req.params
 
-  try {
-    const post = await prisma.post.update({
-      where: { id: Number(id) },
-      data: {
-        viewCount: {
-          increment: 1,
-        },
-      },
-    })
+//   try {
+//     const post = await prisma.post.update({
+//       where: { id: Number(id) },
+//       data: {
+//         viewCount: {
+//           increment: 1,
+//         },
+//       },
+//     })
 
-    res.json(post)
-  } catch (error) {
-    res.json({ error: `Post with ID ${id} does not exist in the database` })
-  }
-})
+//     res.json(post)
+//   } catch (error) {
+//     res.json({ error: `Post with ID ${id} does not exist in the database` })
+//   }
+// })
 
-app.put('/publish/:id', async (req, res) => {
-  const { id } = req.params
+// app.put('/publish/:id', async (req, res) => {
+//   const { id } = req.params
 
-  try {
-    const postData = await prisma.post.findUnique({
-      where: { id: Number(id) },
-      select: {
-        published: true,
-      },
-    })
+//   try {
+//     const postData = await prisma.post.findUnique({
+//       where: { id: Number(id) },
+//       select: {
+//         published: true,
+//       },
+//     })
 
-    const updatedPost = await prisma.post.update({
-      where: { id: Number(id) || undefined },
-      data: { published: !postData?.published },
-    })
-    res.json(updatedPost)
-  } catch (error) {
-    res.json({ error: `Post with ID ${id} does not exist in the database` })
-  }
-})
+//     const updatedPost = await prisma.post.update({
+//       where: { id: Number(id) || undefined },
+//       data: { published: !postData?.published },
+//     })
+//     res.json(updatedPost)
+//   } catch (error) {
+//     res.json({ error: `Post with ID ${id} does not exist in the database` })
+//   }
+// })
 
-app.delete(`/post/:id`, async (req, res) => {
-  const { id } = req.params
-  const post = await prisma.post.delete({
-    where: {
-      id: Number(id),
-    },
-  })
-  res.json(post)
-})
+// app.delete(`/post/:id`, async (req, res) => {
+//   const { id } = req.params
+//   const post = await prisma.post.delete({
+//     where: {
+//       id: Number(id),
+//     },
+//   })
+//   res.json(post)
+// })
 
 app.get('/users', async (req, res) => {
   try {
@@ -105,55 +104,65 @@ app.get('/users', async (req, res) => {
   }
 });
 
-app.get('/user/:id/drafts', async (req, res) => {
-  const { id } = req.params
+app.get('/annotations', async (req, res) => {
+  try {
+    const annotations = await prisma.annotation.findMany();
+    res.json(annotations);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
+  }
+});
 
-  const drafts = await prisma.post.findMany({
-    where: {
-      authorId: Number(id),
-      published: false,
-    },
-  })
+// app.get('/user/:id/drafts', async (req, res) => {
+//   const { id } = req.params
 
-  res.json(drafts)
-})
+//   const drafts = await prisma.post.findMany({
+//     where: {
+//       authorId: Number(id),
+//       published: false,
+//     },
+//   })
 
-app.get(`/post/:id`, async (req, res) => {
-  const { id }: { id?: string } = req.params
+//   res.json(drafts)
+// })
 
-  const post = await prisma.post.findUnique({
-    where: { id: Number(id) },
-  })
-  res.json(post)
-})
+// app.get(`/post/:id`, async (req, res) => {
+//   const { id }: { id?: string } = req.params
 
-app.get('/feed', async (req, res) => {
-  const { searchString, skip, take, orderBy } = req.query
+//   const post = await prisma.post.findUnique({
+//     where: { id: Number(id) },
+//   })
+//   res.json(post)
+// })
 
-  const or: Prisma.PostWhereInput = searchString
-    ? {
-        OR: [
-          { title: { contains: searchString as string } },
-          { content: { contains: searchString as string } },
-        ],
-      }
-    : {}
+// app.get('/feed', async (req, res) => {
+//   const { searchString, skip, take, orderBy } = req.query
 
-  const posts = await prisma.post.findMany({
-    where: {
-      published: true,
-      ...or,
-    },
-    include: { author: true },
-    take: Number(take) || undefined,
-    skip: Number(skip) || undefined,
-    orderBy: {
-      updatedAt: orderBy as Prisma.SortOrder,
-    },
-  })
+//   const or: Prisma.PostWhereInput = searchString
+//     ? {
+//         OR: [
+//           { title: { contains: searchString as string } },
+//           { content: { contains: searchString as string } },
+//         ],
+//       }
+//     : {}
 
-  res.json(posts)
-})
+//   const posts = await prisma.post.findMany({
+//     where: {
+//       published: true,
+//       ...or,
+//     },
+//     include: { author: true },
+//     take: Number(take) || undefined,
+//     skip: Number(skip) || undefined,
+//     orderBy: {
+//       updatedAt: orderBy as Prisma.SortOrder,
+//     },
+//   })
+
+//   res.json(posts)
+// })
 
 const server = app.listen(3000, () =>
   console.log(`
