@@ -10,7 +10,8 @@
 */
 
 export const UserType = {
-  Student: 'Student'
+  Student: 'Student',
+  Teacher: 'Teacher'
 } as const
 
 export type UserType = (typeof UserType)[keyof typeof UserType]

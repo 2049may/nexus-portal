@@ -251,6 +251,7 @@ export type UserWhereInput = {
   annotations?: Prisma.AnnotationListRelationFilter
   written_annotations?: Prisma.AnnotationListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
+  teacher?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type UserOrderByWithRelationInput = {
   annotations?: Prisma.AnnotationOrderByRelationAggregateInput
   written_annotations?: Prisma.AnnotationOrderByRelationAggregateInput
   student?: Prisma.StudentOrderByWithRelationInput
+  teacher?: Prisma.TeacherOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -284,6 +286,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   annotations?: Prisma.AnnotationListRelationFilter
   written_annotations?: Prisma.AnnotationListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
+  teacher?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }, "id" | "personal_email" | "school_email">
 
 export type UserOrderByWithAggregationInput = {
@@ -330,6 +333,7 @@ export type UserCreateInput = {
   annotations?: Prisma.AnnotationCreateNestedManyWithoutRecipientInput
   written_annotations?: Prisma.AnnotationCreateNestedManyWithoutAuthorInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -345,6 +349,7 @@ export type UserUncheckedCreateInput = {
   annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutRecipientInput
   written_annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutAuthorInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -359,6 +364,7 @@ export type UserUpdateInput = {
   annotations?: Prisma.AnnotationUpdateManyWithoutRecipientNestedInput
   written_annotations?: Prisma.AnnotationUpdateManyWithoutAuthorNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -374,6 +380,7 @@ export type UserUncheckedUpdateInput = {
   annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutRecipientNestedInput
   written_annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutAuthorNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -531,6 +538,20 @@ export type UserUpdateOneRequiredWithoutStudentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudentInput, Prisma.UserUpdateWithoutStudentInput>, Prisma.UserUncheckedUpdateWithoutStudentInput>
 }
 
+export type UserCreateNestedOneWithoutTeacherInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherInput, Prisma.UserUncheckedCreateWithoutTeacherInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeacherNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherInput, Prisma.UserUncheckedCreateWithoutTeacherInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherInput
+  upsert?: Prisma.UserUpsertWithoutTeacherInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeacherInput, Prisma.UserUpdateWithoutTeacherInput>, Prisma.UserUncheckedUpdateWithoutTeacherInput>
+}
+
 export type UserCreateWithoutWritten_annotationsInput = {
   first_name: string
   last_name: string
@@ -542,6 +563,7 @@ export type UserCreateWithoutWritten_annotationsInput = {
   type: $Enums.UserType
   annotations?: Prisma.AnnotationCreateNestedManyWithoutRecipientInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWritten_annotationsInput = {
@@ -556,6 +578,7 @@ export type UserUncheckedCreateWithoutWritten_annotationsInput = {
   type: $Enums.UserType
   annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutRecipientInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWritten_annotationsInput = {
@@ -574,6 +597,7 @@ export type UserCreateWithoutAnnotationsInput = {
   type: $Enums.UserType
   written_annotations?: Prisma.AnnotationCreateNestedManyWithoutAuthorInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAnnotationsInput = {
@@ -588,6 +612,7 @@ export type UserUncheckedCreateWithoutAnnotationsInput = {
   type: $Enums.UserType
   written_annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutAuthorInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  teacher?: Prisma.TeacherUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAnnotationsInput = {
@@ -617,6 +642,7 @@ export type UserUpdateWithoutWritten_annotationsInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   annotations?: Prisma.AnnotationUpdateManyWithoutRecipientNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWritten_annotationsInput = {
@@ -631,6 +657,7 @@ export type UserUncheckedUpdateWithoutWritten_annotationsInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutRecipientNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAnnotationsInput = {
@@ -655,6 +682,7 @@ export type UserUpdateWithoutAnnotationsInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   written_annotations?: Prisma.AnnotationUpdateManyWithoutAuthorNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAnnotationsInput = {
@@ -669,6 +697,7 @@ export type UserUncheckedUpdateWithoutAnnotationsInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   written_annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutAuthorNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  teacher?: Prisma.TeacherUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStudentInput = {
@@ -682,6 +711,7 @@ export type UserCreateWithoutStudentInput = {
   type: $Enums.UserType
   annotations?: Prisma.AnnotationCreateNestedManyWithoutRecipientInput
   written_annotations?: Prisma.AnnotationCreateNestedManyWithoutAuthorInput
+  teacher?: Prisma.TeacherCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudentInput = {
@@ -696,6 +726,7 @@ export type UserUncheckedCreateWithoutStudentInput = {
   type: $Enums.UserType
   annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutRecipientInput
   written_annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutAuthorInput
+  teacher?: Prisma.TeacherUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudentInput = {
@@ -725,6 +756,7 @@ export type UserUpdateWithoutStudentInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   annotations?: Prisma.AnnotationUpdateManyWithoutRecipientNestedInput
   written_annotations?: Prisma.AnnotationUpdateManyWithoutAuthorNestedInput
+  teacher?: Prisma.TeacherUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudentInput = {
@@ -739,6 +771,81 @@ export type UserUncheckedUpdateWithoutStudentInput = {
   type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
   annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutRecipientNestedInput
   written_annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutAuthorNestedInput
+  teacher?: Prisma.TeacherUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTeacherInput = {
+  first_name: string
+  last_name: string
+  personal_email: string
+  school_email: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  type: $Enums.UserType
+  annotations?: Prisma.AnnotationCreateNestedManyWithoutRecipientInput
+  written_annotations?: Prisma.AnnotationCreateNestedManyWithoutAuthorInput
+  student?: Prisma.StudentCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTeacherInput = {
+  id?: number
+  first_name: string
+  last_name: string
+  personal_email: string
+  school_email: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  type: $Enums.UserType
+  annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutRecipientInput
+  written_annotations?: Prisma.AnnotationUncheckedCreateNestedManyWithoutAuthorInput
+  student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTeacherInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherInput, Prisma.UserUncheckedCreateWithoutTeacherInput>
+}
+
+export type UserUpsertWithoutTeacherInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeacherInput, Prisma.UserUncheckedUpdateWithoutTeacherInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherInput, Prisma.UserUncheckedCreateWithoutTeacherInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeacherInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeacherInput, Prisma.UserUncheckedUpdateWithoutTeacherInput>
+}
+
+export type UserUpdateWithoutTeacherInput = {
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  personal_email?: Prisma.StringFieldUpdateOperationsInput | string
+  school_email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  annotations?: Prisma.AnnotationUpdateManyWithoutRecipientNestedInput
+  written_annotations?: Prisma.AnnotationUpdateManyWithoutAuthorNestedInput
+  student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeacherInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  personal_email?: Prisma.StringFieldUpdateOperationsInput | string
+  school_email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutRecipientNestedInput
+  written_annotations?: Prisma.AnnotationUncheckedUpdateManyWithoutAuthorNestedInput
+  student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -794,6 +901,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   annotations?: boolean | Prisma.User$annotationsArgs<ExtArgs>
   written_annotations?: boolean | Prisma.User$written_annotationsArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
+  teacher?: boolean | Prisma.User$teacherArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -838,6 +946,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   annotations?: boolean | Prisma.User$annotationsArgs<ExtArgs>
   written_annotations?: boolean | Prisma.User$written_annotationsArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
+  teacher?: boolean | Prisma.User$teacherArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -849,6 +958,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     annotations: Prisma.$AnnotationPayload<ExtArgs>[]
     written_annotations: Prisma.$AnnotationPayload<ExtArgs>[]
     student: Prisma.$StudentPayload<ExtArgs> | null
+    teacher: Prisma.$TeacherPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1257,6 +1367,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   annotations<T extends Prisma.User$annotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$annotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   written_annotations<T extends Prisma.User$written_annotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$written_annotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student<T extends Prisma.User$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  teacher<T extends Prisma.User$teacherArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherArgs<ExtArgs>>): Prisma.Prisma__TeacherClient<runtime.Types.Result.GetResult<Prisma.$TeacherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1747,6 +1858,25 @@ export type User$studentArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.StudentInclude<ExtArgs> | null
   where?: Prisma.StudentWhereInput
+}
+
+/**
+ * User.teacher
+ */
+export type User$teacherArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Teacher
+   */
+  select?: Prisma.TeacherSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Teacher
+   */
+  omit?: Prisma.TeacherOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherInclude<ExtArgs> | null
+  where?: Prisma.TeacherWhereInput
 }
 
 /**

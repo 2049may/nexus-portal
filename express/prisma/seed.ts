@@ -52,6 +52,17 @@ const studentData: Prisma.StudentCreateInput[] = [
   },
 ]
 
+const teacherData: Prisma.TeacherCreateInput[] = [
+  {
+    phone: '0669696969',
+    user: {
+      connect: {
+        school_email:'rayan.cerfia@etu.univ-lyon1.fr'
+      }
+    }
+  },
+]
+
 async function main() {
   console.log(`Start seeding ...`)
   console.log(`Users : `)
@@ -67,6 +78,13 @@ async function main() {
       data: s,
     })
     console.log(`Created student with id: ${student.id}`)
+  }
+  console.log(`Teachers : `)
+  for (const t of teacherData) {
+    const teacher = await prisma.teacher.create({
+      data: t,
+    })
+    console.log(`Created teacher with id: ${teacher.id}`)
   }
   console.log(`Seeding finished.`)
 }
