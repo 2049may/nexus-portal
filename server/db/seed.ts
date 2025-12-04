@@ -79,10 +79,20 @@ const teacherData: Prisma.TeacherCreateInput[] = [
 
 const halfGroupData: Prisma.HalfGroupCreateInput [] = [
   {
-    name: "RA1A"
+    name: "RA1A",
+    class:{
+      connect:{
+        id:1
+      }
+    }
   },
   {
-    name: "RA1B"
+    name: "RA1B",
+    class:{
+      connect:{
+        id:1
+      }
+    }
   },
 ]
 
@@ -146,6 +156,12 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
   },
 ]
 
+const classData: Prisma.ClassCreateInput [] = [
+  {
+    name: "RA1"
+  }
+]
+
 async function main() {
   console.log(`Start seeding ...`)
 
@@ -171,6 +187,14 @@ async function main() {
       data: t,
     })
     console.log(`Created teacher with id: ${teacher.id}`)
+  }
+
+  console.log(`Classes : `)
+  for (const c of classData) {
+    const classe = await prisma.class.create({
+      data: c,
+    })
+    console.log(`Created class with id: ${classe.id}`)
   }
 
   console.log(`HalfGroups : `)

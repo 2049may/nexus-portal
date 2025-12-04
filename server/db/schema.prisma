@@ -42,8 +42,8 @@ model Student {
   high_school String?
   diploma String?
   is_representative Boolean
-  userId Int      @unique
-  user   User @relation(fields: [userId], references: [id])
+  user_id Int      @unique
+  user   User @relation(fields: [user_id], references: [id])
   studentHalfGroups StudentHalfGroup[]
 }
 
@@ -59,7 +59,9 @@ model HalfGroup {
   name String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  studentHalhGroups StudentHalfGroup[]
+  studentHalfGroups StudentHalfGroup[]
+  class    Class?    @relation(fields: [class_id], references: [id])
+  class_id  Int?
 }
 
 model Semester {
@@ -67,7 +69,7 @@ model Semester {
   name String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  studentHalhGroups StudentHalfGroup[]
+  studentHalfGroups StudentHalfGroup[]
 }
 
 model StudentHalfGroup {
@@ -81,4 +83,12 @@ model StudentHalfGroup {
   semester_id  Int?
   halfGroup    HalfGroup?    @relation(fields: [halfGroup_id], references: [id])
   halfGroup_id  Int?
+}
+
+model Class {
+  id    Int     @id @default(autoincrement())
+  name String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  HalfGroups HalfGroup[]
 }
