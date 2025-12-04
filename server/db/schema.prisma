@@ -44,6 +44,7 @@ model Student {
   is_representative Boolean
   userId Int      @unique
   user   User @relation(fields: [userId], references: [id])
+  studentHalfGroups StudentHalfGroup[]
 }
 
 model Teacher {
@@ -51,4 +52,33 @@ model Teacher {
   phone String?
   userId Int      @unique
   user   User @relation(fields: [userId], references: [id])
+}
+
+model HalfGroup {
+  id    Int     @id @default(autoincrement())
+  name String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  studentHalhGroups StudentHalfGroup[]
+}
+
+model Semester {
+  id    Int     @id @default(autoincrement())
+  name String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  studentHalhGroups StudentHalfGroup[]
+}
+
+model StudentHalfGroup {
+  id    Int     @id @default(autoincrement())
+  name String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  student    Student?    @relation(fields: [student_id], references: [id])
+  student_id  Int?
+  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester_id  Int?
+  halfGroup    HalfGroup?    @relation(fields: [halfGroup_id], references: [id])
+  halfGroup_id  Int?
 }

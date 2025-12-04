@@ -48,7 +48,16 @@ const studentData: Prisma.StudentCreateInput[] = [
       connect: {
         school_email:'willy.alaprod@etu.univ-lyon1.fr'
       }
-    }
+    },
+    // studentHalfGroups: {
+    //   create: [
+    //     {
+    //       name: 'RA1A',
+    //       halfGroup_id: 1,
+    //       semester_id: 5
+    //     },
+    //   ],
+    // },
   },
 ]
 
@@ -63,8 +72,83 @@ const teacherData: Prisma.TeacherCreateInput[] = [
   },
 ]
 
+// const teacherData: Prisma.TeacherCreateInput[] = [
+//   {
+//   },
+// ]
+
+const halfGroupData: Prisma.HalfGroupCreateInput [] = [
+  {
+    name: "RA1A"
+  },
+  {
+    name: "RA1B"
+  },
+]
+
+const SemesterData: Prisma.SemesterCreateInput [] = [
+  {
+    name: "Semestre 1"
+  },
+  {
+    name: "Semestre 2"
+  },
+  {
+    name: "Semestre 3"
+  },
+  {
+    name: "Semestre 4"
+  },
+  {
+    name: "Semestre 5"
+  },
+  {
+    name: "Semestre 6"
+  },
+]
+
+const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
+  {
+    name: "RA1A",
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:5
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    name: "RA1A",
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:6
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
 async function main() {
   console.log(`Start seeding ...`)
+
   console.log(`Users : `)
   for (const u of userData) {
     const user = await prisma.user.create({
@@ -72,6 +156,7 @@ async function main() {
     })
     console.log(`Created user with id: ${user.id}`)
   }
+
   console.log(`Students : `)
   for (const s of studentData) {
     const student = await prisma.student.create({
@@ -79,6 +164,7 @@ async function main() {
     })
     console.log(`Created student with id: ${student.id}`)
   }
+
   console.log(`Teachers : `)
   for (const t of teacherData) {
     const teacher = await prisma.teacher.create({
@@ -86,6 +172,31 @@ async function main() {
     })
     console.log(`Created teacher with id: ${teacher.id}`)
   }
+
+  console.log(`HalfGroups : `)
+  for (const h of halfGroupData) {
+    const halfGroup = await prisma.halfGroup.create({
+      data: h,
+    })
+    console.log(`Created halfGroup with id: ${halfGroup.id}`)
+  }
+
+  console.log(`Semesters : `)
+  for (const s of SemesterData) {
+    const semester = await prisma.semester.create({
+      data: s,
+    })
+    console.log(`Created semester with id: ${semester.id}`)
+  }
+
+  console.log(`studentHalfGroups : `)
+  for (const s of studentHalfGroupData) {
+    const studentHalfGroup = await prisma.studentHalfGroup.create({
+      data: s,
+    })
+    console.log(`Created studentHalfGroup with id: ${studentHalfGroup.id}`)
+  }
+
   console.log(`Seeding finished.`)
 }
 

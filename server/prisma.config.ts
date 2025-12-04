@@ -6,10 +6,10 @@ import dotenv from 'dotenv'
 dotenv.config({ path: '../.env' })
 
 export default defineConfig({
-    schema: 'prisma/schema.prisma',
+    schema: 'db/schema.prisma',
     migrations: {
-        path: 'prisma/migrations',
-        seed: 'tsx prisma/seed.ts',
+        path: 'db/migrations',
+        seed: 'tsx db/seed.ts',
     },
     datasource: {
         url: env('DATABASE_URL'),
