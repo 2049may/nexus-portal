@@ -159,6 +159,11 @@ const classData: Prisma.ClassCreateInput [] = [
       connect: {
         code: "RA"
       }
+    },
+    promotion: {
+      connect: {
+        id:1
+      }
     }
   }
 ]
@@ -210,6 +215,20 @@ const demartmentData: Prisma.DepartmentCreateInput[] = [
   },
 ]
 
+const promotionData: Prisma.PromotionCreateInput[] = [
+  {
+    name: "INFO3RA 2025-2026",
+    diploma: "BUT Informatique",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -256,6 +275,14 @@ async function main() {
       data: s,
     })
     console.log(`Created specialization with id: ${specialization.id}`)
+  }
+
+  console.log(`Promotions : `)
+  for (const p of promotionData) {
+    const promotion = await prisma.promotion.create({
+      data: p,
+    })
+    console.log(`Created promotion with id: ${promotion.id}`)
   }
 
   console.log(`Classes : `)

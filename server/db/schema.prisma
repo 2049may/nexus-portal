@@ -93,6 +93,8 @@ model Class {
   HalfGroups HalfGroup[]
   specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
   specialization_id  Int?
+  promotion    Promotion?    @relation(fields: [promotion_id], references: [id])
+  promotion_id  Int?
 }
 
 model Specialization {
@@ -114,4 +116,18 @@ model Department {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   specializations Specialization[]
+  promotions Promotion[]
+}
+
+model Promotion {
+  id    Int     @id @default(autoincrement())
+  name String
+  diploma String
+  start_date DateTime
+  end_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  classes Class[]
+  department    Department?    @relation(fields: [department_id], references: [id])
+  department_id  Int?
 }
