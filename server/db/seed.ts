@@ -229,6 +229,66 @@ const promotionData: Prisma.PromotionCreateInput[] = [
   },
 ]
 
+const competencyData: Prisma.CompetencyCreateInput[] = [
+  {
+    name: "Réaliser",
+    code: "C1",
+    description: "Développer — c’est-à-dire concevoir, coder, tester et intégrer — une solution informatique pour un client."
+  },
+  {
+    name: "Optimiser",
+    code: "C2",
+    description: "Proposer des applications informatiques optimisées en fonction de critères spécifiques : temps d’exécution, précision, consommation de ressources."
+  },
+  {
+    name: "Administrer",
+    code: "C3",
+    description: "Installer, configurer, mettre à disposition, maintenir en conditions opérationnelles des infrastructures, des services et des réseaux et optimiser le système informatique d’une organisation"
+  },
+  {
+    name: "Gérer",
+    code: "C4",
+    description: "Concevoir, gérer, administrer et exploiter les données de l’entreprise et mettre à disposition toutes les informations pour un bon pilotage de l’entreprise"
+  },
+  {
+    name: "Conduire",
+    code: "C5",
+    description: "Satisfaire les besoins des utilisateurs au regard de la chaîne de valeur du client, organiser et piloter un projet informatique avec des méthodes classiques ou agiles"
+  },
+  {
+    name: "Collaborer",
+    code: "C6",
+    description: "Acquérir, développer et exploiter les aptitudes nécessaires pour travailler efficacement dans une équipe informatique"
+  },
+]
+
+const specializationCompetencyData: Prisma.SpecializationCompetencyCreateInput[] = [
+  {
+    specialization:{
+      connect:{
+        code: "RA"
+      }
+    },
+    competency: {
+      connect: {
+        id: 1
+      }
+    }
+  },
+  {
+    specialization:{
+      connect:{
+        code: "RA"
+      }
+    },
+    competency: {
+      connect: {
+        id: 2
+      }
+    }
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -236,6 +296,8 @@ const promotionData: Prisma.PromotionCreateInput[] = [
 
 async function main() {
   console.log(`Start seeding ...`)
+
+  console.log(`-----------------------------------------------------`)
 
   console.log(`Users : `)
   for (const u of userData) {
@@ -245,6 +307,18 @@ async function main() {
     console.log(`Created user with id: ${user.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Competencies : `)
+  for (const c of competencyData) {
+    const competency = await prisma.competency.create({
+      data: c,
+    })
+    console.log(`Created competency with id: ${competency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Students : `)
   for (const s of studentData) {
     const student = await prisma.student.create({
@@ -253,6 +327,8 @@ async function main() {
     console.log(`Created student with id: ${student.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Teachers : `)
   for (const t of teacherData) {
     const teacher = await prisma.teacher.create({
@@ -261,6 +337,8 @@ async function main() {
     console.log(`Created teacher with id: ${teacher.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Department : `)
   for (const d of demartmentData) {
     const department = await prisma.department.create({
@@ -269,6 +347,8 @@ async function main() {
     console.log(`Created department with id: ${department.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Specializations : `)
   for (const s of specializationData) {
     const specialization = await prisma.specialization.create({
@@ -277,6 +357,18 @@ async function main() {
     console.log(`Created specialization with id: ${specialization.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`SpecializationCompetencies : `)
+  for (const s of specializationCompetencyData) {
+    const specializationCompetency = await prisma.specializationCompetency.create({
+      data: s,
+    })
+    console.log(`Created specializationCompetency with id: ${specializationCompetency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Promotions : `)
   for (const p of promotionData) {
     const promotion = await prisma.promotion.create({
@@ -285,6 +377,8 @@ async function main() {
     console.log(`Created promotion with id: ${promotion.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Classes : `)
   for (const c of classData) {
     const classe = await prisma.class.create({
@@ -293,6 +387,8 @@ async function main() {
     console.log(`Created class with id: ${classe.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`HalfGroups : `)
   for (const h of halfGroupData) {
     const halfGroup = await prisma.halfGroup.create({
@@ -301,6 +397,8 @@ async function main() {
     console.log(`Created halfGroup with id: ${halfGroup.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Semesters : `)
   for (const s of SemesterData) {
     const semester = await prisma.semester.create({
@@ -309,6 +407,8 @@ async function main() {
     console.log(`Created semester with id: ${semester.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`studentHalfGroups : `)
   for (const s of studentHalfGroupData) {
     const studentHalfGroup = await prisma.studentHalfGroup.create({
