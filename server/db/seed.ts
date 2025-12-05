@@ -166,19 +166,47 @@ const classData: Prisma.ClassCreateInput [] = [
 const specializationData: Prisma.SpecializationCreateInput[] = [
   {
     name: "Réalisation d'applications",
-    code: "RA"
+    code: "RA",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
   },
   {
     name: "Administration, gestion et exploitation des données ",
-    code: "AGED"
+    code: "AGED",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
   },
   {
     name: "Intégration d'applications et management du système d'information ",
-    code: "IAMSI"
+    code: "IAMSI",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
   },
   {
     name: "Déploiement d'applications communicantes et sécurisées ",
-    code: "DACS"
+    code: "DACS",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
+  },
+]
+
+const demartmentData: Prisma.DepartmentCreateInput[] = [
+  {
+    name: "Informatique",
+    code: "INFO",
+    address: "1 rue de la Technologie 69622 Villeurbanne Cedex"
   },
 ]
 
@@ -212,6 +240,14 @@ async function main() {
       data: t,
     })
     console.log(`Created teacher with id: ${teacher.id}`)
+  }
+
+  console.log(`Department : `)
+  for (const d of demartmentData) {
+    const department = await prisma.department.create({
+      data: d,
+    })
+    console.log(`Created department with id: ${department.id}`)
   }
 
   console.log(`Specializations : `)
