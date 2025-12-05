@@ -91,4 +91,15 @@ model Class {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   HalfGroups HalfGroup[]
+  specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
+  specialization_id  Int?
+}
+
+model Specialization {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  classes Class[]
 }

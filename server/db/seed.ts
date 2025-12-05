@@ -72,10 +72,6 @@ const teacherData: Prisma.TeacherCreateInput[] = [
   },
 ]
 
-// const teacherData: Prisma.TeacherCreateInput[] = [
-//   {
-//   },
-// ]
 
 const halfGroupData: Prisma.HalfGroupCreateInput [] = [
   {
@@ -158,9 +154,38 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
 
 const classData: Prisma.ClassCreateInput [] = [
   {
-    name: "RA1"
+    name: "RA1",
+    specialization: {
+      connect: {
+        code: "RA"
+      }
+    }
   }
 ]
+
+const specializationData: Prisma.SpecializationCreateInput[] = [
+  {
+    name: "Réalisation d'applications",
+    code: "RA"
+  },
+  {
+    name: "Administration, gestion et exploitation des données ",
+    code: "AGED"
+  },
+  {
+    name: "Intégration d'applications et management du système d'information ",
+    code: "IAMSI"
+  },
+  {
+    name: "Déploiement d'applications communicantes et sécurisées ",
+    code: "DACS"
+  },
+]
+
+// const teacherData: Prisma.TeacherCreateInput[] = [
+//   {
+//   },
+// ]
 
 async function main() {
   console.log(`Start seeding ...`)
@@ -187,6 +212,14 @@ async function main() {
       data: t,
     })
     console.log(`Created teacher with id: ${teacher.id}`)
+  }
+
+  console.log(`Specializations : `)
+  for (const s of specializationData) {
+    const specialization = await prisma.specialization.create({
+      data: s,
+    })
+    console.log(`Created specialization with id: ${specialization.id}`)
   }
 
   console.log(`Classes : `)
