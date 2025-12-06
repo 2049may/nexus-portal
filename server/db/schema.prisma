@@ -70,6 +70,7 @@ model Semester {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
+  classCompetencies ClassCompetency[]
 }
 
 model StudentHalfGroup {
@@ -95,6 +96,7 @@ model Class {
   specialization_id  Int?
   promotion    Promotion?    @relation(fields: [promotion_id], references: [id])
   promotion_id  Int?
+  classCompetencies ClassCompetency[]
 }
 
 model Specialization {
@@ -151,4 +153,17 @@ model Competency {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   SpecializationCompetencies SpecializationCompetency[]
+  classCompetencies ClassCompetency[]
+}
+
+model ClassCompetency {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency_id  Int?
+  class    Class?    @relation(fields: [class_id], references: [id])
+  class_id  Int?
+  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester_id  Int?
 }

@@ -1,3 +1,4 @@
+import { connect } from 'node:http2'
 import { PrismaClient, Prisma } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
@@ -49,15 +50,6 @@ const studentData: Prisma.StudentCreateInput[] = [
         school_email:'willy.alaprod@etu.univ-lyon1.fr'
       }
     },
-    // studentHalfGroups: {
-    //   create: [
-    //     {
-    //       name: 'RA1A',
-    //       halfGroup_id: 1,
-    //       semester_id: 5
-    //     },
-    //   ],
-    // },
   },
 ]
 
@@ -165,6 +157,14 @@ const classData: Prisma.ClassCreateInput [] = [
         id:1
       }
     }
+  },
+  {
+    name: "INFO1G1",
+    promotion: {
+      connect: {
+        id:2
+      }
+    }
   }
 ]
 
@@ -218,6 +218,17 @@ const demartmentData: Prisma.DepartmentCreateInput[] = [
 const promotionData: Prisma.PromotionCreateInput[] = [
   {
     name: "INFO3RA 2025-2026",
+    diploma: "BUT Informatique",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
+  {
+    name: "INFO1 2025-2026",
     diploma: "BUT Informatique",
     start_date: new Date('2025-09-01'),
     end_date: new Date('2026-08-31'),
@@ -284,6 +295,213 @@ const specializationCompetencyData: Prisma.SpecializationCompetencyCreateInput[]
     competency: {
       connect: {
         id: 2
+      }
+    }
+  },
+]
+
+const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 1
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 2
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 3
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 4
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 5
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 6
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 1
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 2
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 3
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 4
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 5
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 6
+      }
+    },
+    semester:{
+      connect:{
+        id:2
       }
     }
   },
@@ -405,6 +623,16 @@ async function main() {
       data: s,
     })
     console.log(`Created semester with id: ${semester.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`classCompetencies : `)
+  for (const cc of classCompetencyData) {
+    const classCompetency = await prisma.classCompetency.create({
+      data: cc,
+    })
+    console.log(`Created classCompetency with id: ${classCompetency.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
