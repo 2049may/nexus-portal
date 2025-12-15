@@ -1,6 +1,9 @@
 -- CreateEnum
 CREATE TYPE "UserType" AS ENUM ('Student', 'Teacher');
 
+-- CreateEnum
+CREATE TYPE "WorkExperienceType" AS ENUM ('Stage', 'Alternance');
+
 -- CreateTable
 CREATE TABLE "User" (
     "id" SERIAL NOT NULL,
@@ -165,6 +168,39 @@ CREATE TABLE "ClassCompetency" (
     CONSTRAINT "ClassCompetency_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "Company" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "siret" TEXT NOT NULL,
+    "business_sector" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "adress" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Company_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "WorkExperience" (
+    "id" SERIAL NOT NULL,
+    "type" "WorkExperienceType" NOT NULL,
+    "professional_tutor" TEXT NOT NULL,
+    "position" TEXT NOT NULL,
+    "mission" TEXT NOT NULL,
+    "start_date" TIMESTAMP(3) NOT NULL,
+    "end_date" TIMESTAMP(3) NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+    "company_id" INTEGER,
+    "student_id" INTEGER,
+    "teacher_id" INTEGER,
+
+    CONSTRAINT "WorkExperience_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_personal_email_key" ON "User"("personal_email");
 
@@ -236,3 +272,12 @@ ALTER TABLE "ClassCompetency" ADD CONSTRAINT "ClassCompetency_class_id_fkey" FOR
 
 -- AddForeignKey
 ALTER TABLE "ClassCompetency" ADD CONSTRAINT "ClassCompetency_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "WorkExperience" ADD CONSTRAINT "WorkExperience_company_id_fkey" FOREIGN KEY ("company_id") REFERENCES "Company"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "WorkExperience" ADD CONSTRAINT "WorkExperience_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "Student"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "WorkExperience" ADD CONSTRAINT "WorkExperience_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "Teacher"("id") ON DELETE SET NULL ON UPDATE CASCADE;

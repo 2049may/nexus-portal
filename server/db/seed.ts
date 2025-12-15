@@ -507,6 +507,43 @@ const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
   },
 ]
 
+const companyData: Prisma.CompanyCreateInput[] = [
+  {
+    name: "Lidl",
+    siret: "553 279 879 00672" ,
+    business_sector: "supermarket",
+    email: "contact@lidl.de",
+    phone: "0469696969" ,
+    adress: "22 rue Joseph Chapelle Lyon 69008 CEDEX" 
+  },
+]
+
+const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
+  {
+    type: "Stage",
+    professional_tutor: "Kirkor Albert",
+    position: "Manager rayon bazar",
+    mission: "adapter logiciel interne",
+    start_date: new Date('2025-04-14'),
+    end_date: new Date('2025-06-30'),
+    company:{
+      connect:{
+        id: 1
+      }
+    },
+    student:{
+      connect:{
+        id: 1
+      }
+    },
+    academic_tutor:{
+      connect:{
+        id: 1
+      }
+    } 
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -523,6 +560,16 @@ async function main() {
       data: u,
     })
     console.log(`Created user with id: ${user.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`Companies : `)
+  for (const c of companyData) {
+    const company = await prisma.company.create({
+      data: c,
+    })
+    console.log(`Created company with id: ${company.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
@@ -553,6 +600,16 @@ async function main() {
       data: t,
     })
     console.log(`Created teacher with id: ${teacher.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`WorkExperiences : `)
+  for (const we of workExperienceData) {
+    const workExperience = await prisma.workExperience.create({
+      data: we,
+    })
+    console.log(`Created WorkExperience with id: ${workExperience.id}`)
   }
 
   console.log(`-----------------------------------------------------`)

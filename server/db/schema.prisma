@@ -45,6 +45,7 @@ model Student {
   user_id Int      @unique
   user   User @relation(fields: [user_id], references: [id])
   studentHalfGroups StudentHalfGroup[]
+  workExperiences WorkExperience[]
 }
 
 model Teacher {
@@ -52,6 +53,7 @@ model Teacher {
   phone String?
   userId Int      @unique
   user   User @relation(fields: [userId], references: [id])
+  workExperiences WorkExperience[]
 }
 
 model HalfGroup {
@@ -166,4 +168,40 @@ model ClassCompetency {
   class_id  Int?
   semester    Semester?    @relation(fields: [semester_id], references: [id])
   semester_id  Int?
+}
+
+model Company {
+  id    Int     @id @default(autoincrement())
+  name String
+  siret String
+  business_sector String
+  email String
+  phone String
+  adress String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  workExperiences WorkExperience[]
+}
+
+enum WorkExperienceType {
+  Stage
+  Alternance
+}
+
+model WorkExperience {
+  id    Int     @id @default(autoincrement())
+  type WorkExperienceType
+  professional_tutor String
+  position String
+  mission String
+  start_date DateTime
+  end_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  company    Company?    @relation(fields: [company_id], references: [id])
+  company_id  Int?
+  student    Student?    @relation(fields: [student_id], references: [id])
+  student_id  Int?
+  academic_tutor    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher_id  Int?
 }
