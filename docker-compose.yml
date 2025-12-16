@@ -21,7 +21,7 @@ services:
     # but take into consideration that it will change the way
     # you are connecting to your database.
     ports:
-      - 5432:5432
+      - 55432:5432
 
     environment:
       POSTGRES_DB: suivi_etudiant # The PostgreSQL default database (automatically created at first launch)
