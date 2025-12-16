@@ -47,6 +47,7 @@ model Student {
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
   absences Absence[]
+  averageMarks AverageMark[]
 }
 
 model Teacher {
@@ -55,6 +56,7 @@ model Teacher {
   userId Int      @unique
   user   User @relation(fields: [userId], references: [id])
   workExperiences WorkExperience[]
+  averageMarks AverageMark[]
 }
 
 model HalfGroup {
@@ -158,6 +160,7 @@ model Competency {
   updated_at DateTime @updatedAt
   SpecializationCompetencies SpecializationCompetency[]
   classCompetencies ClassCompetency[]
+  teachingUnit TeachingUnit[]
 }
 
 model ClassCompetency {
@@ -229,6 +232,7 @@ model Module {
   parent_module    Module?    @relation("belongs_to", fields: [parent_module_id], references: [id])
   parent_module_id  Int?
   absences Absence[]
+  averageMarks AverageMark[]
 }
 
 model Absence {
@@ -244,4 +248,40 @@ model Absence {
   module_id  Int?
   semester    Semester?    @relation(fields: [semester_id], references: [id])
   semester_id  Int?
+}
+
+model TeachingUnit {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency_id  Int?
+  averageMarkTeachingUnits AverageMarkTeachingUnit[]
+}
+
+model AverageMark {
+  id    Int     @id @default(autoincrement())
+  value Float
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  module    Module?    @relation(fields: [module_id], references: [id])
+  module_id  Int?
+  student    Student?    @relation(fields: [student_id], references: [id])
+  student_id  Int?
+  teacher    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher_id  Int?
+  averageMarkTeachingUnits AverageMarkTeachingUnit[]
+}
+
+model AverageMarkTeachingUnit {
+  id    Int     @id @default(autoincrement())
+  coefficient Float
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  averageMark    AverageMark?    @relation(fields: [averageMark_id], references: [id])
+  averageMark_id  Int?
+  teachingUnit    TeachingUnit?    @relation(fields: [teachingUnit_id], references: [id])
+  teachingUnit_id  Int?
 }

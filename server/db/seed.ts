@@ -615,6 +615,73 @@ const absenceData: Prisma.AbsenceCreateInput[] = [
   },
 ]
 
+const teachingUnitData: Prisma.TeachingUnitCreateInput[] = [
+  {
+    name: "Unité d'enseignement 1",
+    code: "UE1",
+    competency:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    name: "Unité d'enseignement 2",
+    code: "UE2",
+    competency:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    name: "Unité d'enseignement 3",
+    code: "UE3",
+    competency:{
+      connect:{
+        id:3
+      }
+    }
+  },
+]
+
+const averageMarkData: Prisma.AverageMarkCreateInput[] = [
+  {
+    value: 12.5,
+    module:{
+      connect:{
+        id:1
+      }
+    },
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    teacher:{
+      connect:{
+        id:1
+      }
+    },
+  },
+]
+
+const averageMarkTeachingUnitData: Prisma.AverageMarkTeachingUnitCreateInput[] = [
+  {
+    coefficient: 2,
+    averageMark:{
+      connect:{
+        id:1
+      }
+    },
+    teachingUnit:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -671,6 +738,16 @@ async function main() {
       data: c,
     })
     console.log(`Created competency with id: ${competency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`TeachingUnits : `)
+  for (const tu of teachingUnitData) {
+    const teachingUnit = await prisma.teachingUnit.create({
+      data: tu,
+    })
+    console.log(`Created teachingUnit with id: ${teachingUnit.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
@@ -791,6 +868,26 @@ async function main() {
       data: s,
     })
     console.log(`Created studentHalfGroup with id: ${studentHalfGroup.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`AverageMarks : `)
+  for (const am of averageMarkData) {
+    const averageMark = await prisma.averageMark.create({
+      data: am,
+    })
+    console.log(`Created averageMark with id: ${averageMark.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`AverageMarkTeachingUnits : `)
+  for (const amtu of averageMarkTeachingUnitData) {
+    const averageMarkTeachingUnit = await prisma.averageMarkTeachingUnit.create({
+      data: amtu,
+    })
+    console.log(`Created averageMarkTeachingUnit with id: ${averageMarkTeachingUnit.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
