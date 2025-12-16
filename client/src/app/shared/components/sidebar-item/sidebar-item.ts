@@ -7,7 +7,6 @@ import { NgComponentOutlet } from '@angular/common';
   selector: 'app-sidebar-item',
   imports: [
     LucideAngularModule,
-    NgComponentOutlet
 ],
   templateUrl: './sidebar-item.html',
 })
