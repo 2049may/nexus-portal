@@ -225,6 +225,21 @@ CREATE TABLE "Module" (
     CONSTRAINT "Module_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "Absence" (
+    "id" SERIAL NOT NULL,
+    "date" TIMESTAMP(3) NOT NULL,
+    "is_justified" BOOLEAN NOT NULL,
+    "reason" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+    "student_id" INTEGER,
+    "module_id" INTEGER,
+    "semester_id" INTEGER,
+
+    CONSTRAINT "Absence_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_personal_email_key" ON "User"("personal_email");
 
@@ -311,3 +326,12 @@ ALTER TABLE "Module" ADD CONSTRAINT "Module_moduleType_id_fkey" FOREIGN KEY ("mo
 
 -- AddForeignKey
 ALTER TABLE "Module" ADD CONSTRAINT "Module_parent_module_id_fkey" FOREIGN KEY ("parent_module_id") REFERENCES "Module"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Absence" ADD CONSTRAINT "Absence_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "Student"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Absence" ADD CONSTRAINT "Absence_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Absence" ADD CONSTRAINT "Absence_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id") ON DELETE SET NULL ON UPDATE CASCADE;

@@ -46,6 +46,7 @@ model Student {
   user   User @relation(fields: [user_id], references: [id])
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
+  absences Absence[]
 }
 
 model Teacher {
@@ -73,6 +74,7 @@ model Semester {
   updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
   classCompetencies ClassCompetency[]
+  absences Absence[]
 }
 
 model StudentHalfGroup {
@@ -226,4 +228,20 @@ model Module {
   child_modules Module[] @relation(name: "belongs_to")
   parent_module    Module?    @relation("belongs_to", fields: [parent_module_id], references: [id])
   parent_module_id  Int?
+  absences Absence[]
+}
+
+model Absence {
+  id    Int     @id @default(autoincrement())
+  date DateTime
+  is_justified Boolean
+  reason String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  student    Student?    @relation(fields: [student_id], references: [id])
+  student_id  Int?
+  module    Module?    @relation(fields: [module_id], references: [id])
+  module_id  Int?
+  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester_id  Int?
 }
