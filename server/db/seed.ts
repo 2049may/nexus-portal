@@ -572,6 +572,49 @@ const moduleData: Prisma.ModuleCreateInput[] = [
   },
 ]
 
+const absenceData: Prisma.AbsenceCreateInput[] = [
+  {
+    date: new Date('2025-12-16T08:00Z'),
+    is_justified: true,
+    reason: "grève sncf",
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    module:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:5
+      }
+    }
+  },
+  {
+    date: new Date('2025-12-16T10:00Z'),
+    is_justified: true,
+    reason: "grève sncf",
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    module:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:5
+      }
+    }
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -748,6 +791,16 @@ async function main() {
       data: s,
     })
     console.log(`Created studentHalfGroup with id: ${studentHalfGroup.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Absences : `)
+  for (const a of absenceData) {
+    const absence = await prisma.absence.create({
+      data: a,
+    })
+    console.log(`Created absence with id: ${absence.id}`)
   }
 
   console.log(`Seeding finished.`)
