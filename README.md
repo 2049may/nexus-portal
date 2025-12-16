@@ -50,20 +50,55 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 > L'ensemble du code sera écrit en Anglais.
 
 ## III.A. Nommage des commits ##
- > Tous les caractères sont autorisés
+> Tous les caractères sont autorisés
  
- **Format des messages :** \<type\>\[(portée)\]: \<description\>
+**Format des messages :** \<type\>\[(portée)\]: \<description\>
 
- **Type du commit :**
- - **feat :** Ajout d'une nouvelle fonctionnalité
- - **fix :** Correction d'un bug
- - **perf :** Amélioration des performances
- - **refactor :** Modification qui n’apporte ni nouvelle fonctionalité ni amélioration de performances
- - **doc :** Rédaction ou mise à jour de documentation
- - **test :** Ajout ou modification de test(s)
- - **style :** Modification du style du code (à ne pas confondre avec le style CSS)
- - **chore :** Tâche sans impact direct sur le code fonctionnel, comme la mise à jour des dépendances
+**Type du commit :**
+- **feat :** Ajout d'une nouvelle fonctionnalité
+- **fix :** Correction d'un bug
+- **perf :** Amélioration des performances
+- **refactor :** Modification qui n’apporte ni nouvelle fonctionalité ni amélioration de performances
+- **doc :** Rédaction ou mise à jour de documentation
+- **test :** Ajout ou modification de test(s)
+- **style :** Modification du style du code (à ne pas confondre avec le style CSS)
+- **chore :** Tâche sans impact direct sur le code fonctionnel, comme la mise à jour des dépendances
 
- **Portée du commit (facultatif) :** Indique quelle partie du projet est affectée
+**Portée du commit (facultatif) :** Indique quelle partie du projet est affectée
 
- **Description du commit :** Description des changements effectués
+**Description du commit :** Description des changements effectués
+
+# III. Setup du projet
+
+**prérequis :** nodejs + docker + docker compose + npm
+
+## III.A. Cloner le repo
+
+**https :** https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
+
+**ssh :** https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
+
+**.env :**
+```
+POSTGRES_USER=joncook
+POSTGRES_PASSWORD=coreen
+DATABASE_URL="postgres://joncook:coreen@localhost:5432/suivi_etudiant"
+```
+
+## III.B. Lancer la BDD
+
+**Depuis la racine du projet :** `docker compose up --build`
+
+## III.C. Initialiser le Backend
+
+Se placer dans le dossier express.
+
+**Installer les dépendances :** `npm install express @prisma/client dotenv`
+
+**Appliquer les migrations à la BDD (le docker compose doit tourner) :** `npx prisma migrate dev`
+
+**Générer prisma :** `npx prisma generate`
+
+**Appliquer la seed avec les données de base :** `npx prisma db seed`
+
+**Lancer le serveur :** `npm run dev`
