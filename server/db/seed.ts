@@ -1,3 +1,4 @@
+import { connect } from 'node:http2'
 import { PrismaClient, Prisma } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
@@ -49,15 +50,6 @@ const studentData: Prisma.StudentCreateInput[] = [
         school_email:'willy.alaprod@etu.univ-lyon1.fr'
       }
     },
-    // studentHalfGroups: {
-    //   create: [
-    //     {
-    //       name: 'RA1A',
-    //       halfGroup_id: 1,
-    //       semester_id: 5
-    //     },
-    //   ],
-    // },
   },
 ]
 
@@ -72,10 +64,6 @@ const teacherData: Prisma.TeacherCreateInput[] = [
   },
 ]
 
-// const teacherData: Prisma.TeacherCreateInput[] = [
-//   {
-//   },
-// ]
 
 const halfGroupData: Prisma.HalfGroupCreateInput [] = [
   {
@@ -158,12 +146,413 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
 
 const classData: Prisma.ClassCreateInput [] = [
   {
-    name: "RA1"
+    name: "RA1",
+    specialization: {
+      connect: {
+        code: "RA"
+      }
+    },
+    promotion: {
+      connect: {
+        id:1
+      }
+    }
+  },
+  {
+    name: "INFO1G1",
+    promotion: {
+      connect: {
+        id:2
+      }
+    }
   }
 ]
 
+const specializationData: Prisma.SpecializationCreateInput[] = [
+  {
+    name: "Réalisation d'applications",
+    code: "RA",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
+  },
+  {
+    name: "Administration, gestion et exploitation des données ",
+    code: "AGED",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
+  },
+  {
+    name: "Intégration d'applications et management du système d'information ",
+    code: "IAMSI",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
+  },
+  {
+    name: "Déploiement d'applications communicantes et sécurisées ",
+    code: "DACS",
+    department:{
+      connect:{
+        code:"INFO"
+      }
+    }
+  },
+]
+
+const demartmentData: Prisma.DepartmentCreateInput[] = [
+  {
+    name: "Informatique",
+    code: "INFO",
+    address: "1 rue de la Technologie 69622 Villeurbanne Cedex"
+  },
+]
+
+const promotionData: Prisma.PromotionCreateInput[] = [
+  {
+    name: "INFO3RA 2025-2026",
+    diploma: "BUT Informatique",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
+  {
+    name: "INFO1 2025-2026",
+    diploma: "BUT Informatique",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
+]
+
+const competencyData: Prisma.CompetencyCreateInput[] = [
+  {
+    name: "Réaliser",
+    code: "C1",
+    description: "Développer — c’est-à-dire concevoir, coder, tester et intégrer — une solution informatique pour un client."
+  },
+  {
+    name: "Optimiser",
+    code: "C2",
+    description: "Proposer des applications informatiques optimisées en fonction de critères spécifiques : temps d’exécution, précision, consommation de ressources."
+  },
+  {
+    name: "Administrer",
+    code: "C3",
+    description: "Installer, configurer, mettre à disposition, maintenir en conditions opérationnelles des infrastructures, des services et des réseaux et optimiser le système informatique d’une organisation"
+  },
+  {
+    name: "Gérer",
+    code: "C4",
+    description: "Concevoir, gérer, administrer et exploiter les données de l’entreprise et mettre à disposition toutes les informations pour un bon pilotage de l’entreprise"
+  },
+  {
+    name: "Conduire",
+    code: "C5",
+    description: "Satisfaire les besoins des utilisateurs au regard de la chaîne de valeur du client, organiser et piloter un projet informatique avec des méthodes classiques ou agiles"
+  },
+  {
+    name: "Collaborer",
+    code: "C6",
+    description: "Acquérir, développer et exploiter les aptitudes nécessaires pour travailler efficacement dans une équipe informatique"
+  },
+]
+
+const specializationCompetencyData: Prisma.SpecializationCompetencyCreateInput[] = [
+  {
+    specialization:{
+      connect:{
+        code: "RA"
+      }
+    },
+    competency: {
+      connect: {
+        id: 1
+      }
+    }
+  },
+  {
+    specialization:{
+      connect:{
+        code: "RA"
+      }
+    },
+    competency: {
+      connect: {
+        id: 2
+      }
+    }
+  },
+]
+
+const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 1
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 2
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 3
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 4
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 5
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 6
+      }
+    },
+    semester:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 1
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 2
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 3
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 4
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 5
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    class:{
+      connect:{
+        id:2
+      }
+    },
+    competency:{
+      connect:{
+        id: 6
+      }
+    },
+    semester:{
+      connect:{
+        id:2
+      }
+    }
+  },
+]
+
+const companyData: Prisma.CompanyCreateInput[] = [
+  {
+    name: "Lidl",
+    siret: "553 279 879 00672" ,
+    business_sector: "supermarket",
+    email: "contact@lidl.de",
+    phone: "0469696969" ,
+    adress: "22 rue Joseph Chapelle Lyon 69008 CEDEX" 
+  },
+]
+
+const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
+  {
+    type: "Stage",
+    professional_tutor: "Kirkor Albert",
+    position: "Manager rayon bazar",
+    mission: "adapter logiciel interne",
+    start_date: new Date('2025-04-14'),
+    end_date: new Date('2025-06-30'),
+    company:{
+      connect:{
+        id: 1
+      }
+    },
+    student:{
+      connect:{
+        id: 1
+      }
+    },
+    academic_tutor:{
+      connect:{
+        id: 1
+      }
+    } 
+  },
+]
+
+// const teacherData: Prisma.TeacherCreateInput[] = [
+//   {
+//   },
+// ]
+
 async function main() {
   console.log(`Start seeding ...`)
+
+  console.log(`-----------------------------------------------------`)
 
   console.log(`Users : `)
   for (const u of userData) {
@@ -173,6 +562,28 @@ async function main() {
     console.log(`Created user with id: ${user.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`Companies : `)
+  for (const c of companyData) {
+    const company = await prisma.company.create({
+      data: c,
+    })
+    console.log(`Created company with id: ${company.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Competencies : `)
+  for (const c of competencyData) {
+    const competency = await prisma.competency.create({
+      data: c,
+    })
+    console.log(`Created competency with id: ${competency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Students : `)
   for (const s of studentData) {
     const student = await prisma.student.create({
@@ -181,6 +592,8 @@ async function main() {
     console.log(`Created student with id: ${student.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Teachers : `)
   for (const t of teacherData) {
     const teacher = await prisma.teacher.create({
@@ -189,6 +602,58 @@ async function main() {
     console.log(`Created teacher with id: ${teacher.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`WorkExperiences : `)
+  for (const we of workExperienceData) {
+    const workExperience = await prisma.workExperience.create({
+      data: we,
+    })
+    console.log(`Created WorkExperience with id: ${workExperience.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Department : `)
+  for (const d of demartmentData) {
+    const department = await prisma.department.create({
+      data: d,
+    })
+    console.log(`Created department with id: ${department.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Specializations : `)
+  for (const s of specializationData) {
+    const specialization = await prisma.specialization.create({
+      data: s,
+    })
+    console.log(`Created specialization with id: ${specialization.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`SpecializationCompetencies : `)
+  for (const s of specializationCompetencyData) {
+    const specializationCompetency = await prisma.specializationCompetency.create({
+      data: s,
+    })
+    console.log(`Created specializationCompetency with id: ${specializationCompetency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Promotions : `)
+  for (const p of promotionData) {
+    const promotion = await prisma.promotion.create({
+      data: p,
+    })
+    console.log(`Created promotion with id: ${promotion.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Classes : `)
   for (const c of classData) {
     const classe = await prisma.class.create({
@@ -197,6 +662,8 @@ async function main() {
     console.log(`Created class with id: ${classe.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`HalfGroups : `)
   for (const h of halfGroupData) {
     const halfGroup = await prisma.halfGroup.create({
@@ -205,6 +672,8 @@ async function main() {
     console.log(`Created halfGroup with id: ${halfGroup.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`Semesters : `)
   for (const s of SemesterData) {
     const semester = await prisma.semester.create({
@@ -213,6 +682,18 @@ async function main() {
     console.log(`Created semester with id: ${semester.id}`)
   }
 
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`classCompetencies : `)
+  for (const cc of classCompetencyData) {
+    const classCompetency = await prisma.classCompetency.create({
+      data: cc,
+    })
+    console.log(`Created classCompetency with id: ${classCompetency.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
   console.log(`studentHalfGroups : `)
   for (const s of studentHalfGroupData) {
     const studentHalfGroup = await prisma.studentHalfGroup.create({

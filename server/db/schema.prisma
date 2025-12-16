@@ -14,8 +14,8 @@ model User {
   personal_email String @unique
   school_email String @unique
   password String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
   type UserType
@@ -45,6 +45,7 @@ model Student {
   user_id Int      @unique
   user   User @relation(fields: [user_id], references: [id])
   studentHalfGroups StudentHalfGroup[]
+  workExperiences WorkExperience[]
 }
 
 model Teacher {
@@ -52,13 +53,14 @@ model Teacher {
   phone String?
   userId Int      @unique
   user   User @relation(fields: [userId], references: [id])
+  workExperiences WorkExperience[]
 }
 
 model HalfGroup {
   id    Int     @id @default(autoincrement())
   name String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
   class    Class?    @relation(fields: [class_id], references: [id])
   class_id  Int?
@@ -67,16 +69,17 @@ model HalfGroup {
 model Semester {
   id    Int     @id @default(autoincrement())
   name String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
+  classCompetencies ClassCompetency[]
 }
 
 model StudentHalfGroup {
   id    Int     @id @default(autoincrement())
   name String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   student    Student?    @relation(fields: [student_id], references: [id])
   student_id  Int?
   semester    Semester?    @relation(fields: [semester_id], references: [id])
@@ -88,7 +91,117 @@ model StudentHalfGroup {
 model Class {
   id    Int     @id @default(autoincrement())
   name String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   HalfGroups HalfGroup[]
+  specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
+  specialization_id  Int?
+  promotion    Promotion?    @relation(fields: [promotion_id], references: [id])
+  promotion_id  Int?
+  classCompetencies ClassCompetency[]
+}
+
+model Specialization {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  classes Class[]
+  department    Department?    @relation(fields: [department_id], references: [id])
+  department_id  Int?
+  SpecializationCompetencies SpecializationCompetency[]
+}
+
+model SpecializationCompetency {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
+  specialization_id  Int?
+  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency_id  Int?
+}
+
+model Department {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String @unique
+  address String //à voir si on a besoin d'une table adresse
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  specializations Specialization[]
+  promotions Promotion[]
+}
+
+model Promotion {
+  id    Int     @id @default(autoincrement())
+  name String
+  diploma String
+  start_date DateTime
+  end_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  classes Class[]
+  department    Department?    @relation(fields: [department_id], references: [id])
+  department_id  Int?
+}
+
+model Competency {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String @unique
+  description String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  SpecializationCompetencies SpecializationCompetency[]
+  classCompetencies ClassCompetency[]
+}
+
+model ClassCompetency {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency_id  Int?
+  class    Class?    @relation(fields: [class_id], references: [id])
+  class_id  Int?
+  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester_id  Int?
+}
+
+model Company {
+  id    Int     @id @default(autoincrement())
+  name String
+  siret String
+  business_sector String
+  email String
+  phone String
+  adress String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  workExperiences WorkExperience[]
+}
+
+enum WorkExperienceType {
+  Stage
+  Alternance
+}
+
+model WorkExperience {
+  id    Int     @id @default(autoincrement())
+  type WorkExperienceType
+  professional_tutor String
+  position String
+  mission String
+  start_date DateTime
+  end_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  company    Company?    @relation(fields: [company_id], references: [id])
+  company_id  Int?
+  student    Student?    @relation(fields: [student_id], references: [id])
+  student_id  Int?
+  academic_tutor    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher_id  Int?
 }
