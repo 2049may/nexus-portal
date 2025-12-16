@@ -544,6 +544,34 @@ const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
   },
 ]
 
+const moduleTypeData: Prisma.ModuleTypeCreateInput[] = [
+  {
+    name:"Situation d'apprentissage et d'évaluation",
+    diminutive: "sae",
+  },
+  {
+    name:"Portfolio",
+  },
+  {
+    name:"Ressource",
+  },
+]
+
+const moduleData: Prisma.ModuleCreateInput[] = [
+  {
+    name:"Ressource R5.Real.10 : Nouveaux paradigmes de base de donnée",
+    code: "R.Real.10",
+  },
+  {
+    name:"Ressource R5.01 : Initiation au management d’une équipe de projet informatique",
+    code: "R.01",
+  },
+  {
+    name:"Ressource R5.02 : Projet personnel et professionnel",
+    code: "R.02",
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -560,6 +588,26 @@ async function main() {
       data: u,
     })
     console.log(`Created user with id: ${user.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`ModuleTypes : `)
+  for (const mt of moduleTypeData) {
+    const moduleType = await prisma.moduleType.create({
+      data: mt,
+    })
+    console.log(`Created moduleType with id: ${moduleType.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+
+  console.log(`Modules : `)
+  for (const m of moduleData) {
+    const module = await prisma.module.create({
+      data: m,
+    })
+    console.log(`Created module with id: ${module.id}`)
   }
 
   console.log(`-----------------------------------------------------`)

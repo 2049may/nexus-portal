@@ -201,6 +201,30 @@ CREATE TABLE "WorkExperience" (
     CONSTRAINT "WorkExperience_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "ModuleType" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "diminutive" TEXT,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ModuleType_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Module" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "code" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+    "moduleType_id" INTEGER,
+    "parent_module_id" INTEGER,
+
+    CONSTRAINT "Module_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_personal_email_key" ON "User"("personal_email");
 
@@ -281,3 +305,9 @@ ALTER TABLE "WorkExperience" ADD CONSTRAINT "WorkExperience_student_id_fkey" FOR
 
 -- AddForeignKey
 ALTER TABLE "WorkExperience" ADD CONSTRAINT "WorkExperience_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "Teacher"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Module" ADD CONSTRAINT "Module_moduleType_id_fkey" FOREIGN KEY ("moduleType_id") REFERENCES "ModuleType"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Module" ADD CONSTRAINT "Module_parent_module_id_fkey" FOREIGN KEY ("parent_module_id") REFERENCES "Module"("id") ON DELETE SET NULL ON UPDATE CASCADE;

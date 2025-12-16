@@ -205,3 +205,25 @@ model WorkExperience {
   academic_tutor    Teacher?    @relation(fields: [teacher_id], references: [id])
   teacher_id  Int?
 }
+
+model ModuleType {
+  id    Int     @id @default(autoincrement())
+  name String
+  diminutive String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  modules Module[]
+}
+
+model Module {
+  id    Int     @id @default(autoincrement())
+  name String
+  code String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  moduleType    ModuleType?    @relation(fields: [moduleType_id], references: [id])
+  moduleType_id  Int?
+  child_modules Module[] @relation(name: "belongs_to")
+  parent_module    Module?    @relation("belongs_to", fields: [parent_module_id], references: [id])
+  parent_module_id  Int?
+}
