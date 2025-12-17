@@ -682,6 +682,26 @@ const averageMarkTeachingUnitData: Prisma.AverageMarkTeachingUnitCreateInput[] =
   },
 ]
 
+const teacherClassModuleData: Prisma.TeacherClassModuleCreateInput[] = [
+  {
+    teacher:{
+      connect:{
+        id:1
+      }
+    },
+    class:{
+      connect:{
+        id:1
+      }
+    },
+    module:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
 // const teacherData: Prisma.TeacherCreateInput[] = [
 //   {
 //   },
@@ -898,6 +918,16 @@ async function main() {
       data: a,
     })
     console.log(`Created absence with id: ${absence.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`TeacherClassModules : `)
+  for (const tcm of teacherClassModuleData) {
+    const teacherClassModule = await prisma.teacherClassModule.create({
+      data: tcm,
+    })
+    console.log(`Created teacherClassModule with id: ${teacherClassModule.id}`)
   }
 
   console.log(`Seeding finished.`)

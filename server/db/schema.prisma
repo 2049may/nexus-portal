@@ -57,6 +57,7 @@ model Teacher {
   user   User @relation(fields: [userId], references: [id])
   workExperiences WorkExperience[]
   averageMarks AverageMark[]
+  teacherClassModules TeacherClassModule[]
 }
 
 model HalfGroup {
@@ -103,6 +104,7 @@ model Class {
   promotion    Promotion?    @relation(fields: [promotion_id], references: [id])
   promotion_id  Int?
   classCompetencies ClassCompetency[]
+  teacherClassModules TeacherClassModule[]
 }
 
 model Specialization {
@@ -233,6 +235,7 @@ model Module {
   parent_module_id  Int?
   absences Absence[]
   averageMarks AverageMark[]
+  teacherClassModules TeacherClassModule[]
 }
 
 model Absence {
@@ -285,3 +288,16 @@ model AverageMarkTeachingUnit {
   teachingUnit    TeachingUnit?    @relation(fields: [teachingUnit_id], references: [id])
   teachingUnit_id  Int?
 }
+
+model TeacherClassModule {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  teacher    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher_id  Int?
+  class    Class?    @relation(fields: [class_id], references: [id])
+  class_id  Int?
+  module    Module?    @relation(fields: [module_id], references: [id])
+  module_id  Int?
+}
+
