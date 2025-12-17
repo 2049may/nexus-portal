@@ -277,6 +277,18 @@ CREATE TABLE "AverageMarkTeachingUnit" (
     CONSTRAINT "AverageMarkTeachingUnit_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "TeacherClassModule" (
+    "id" SERIAL NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+    "teacher_id" INTEGER,
+    "class_id" INTEGER,
+    "module_id" INTEGER,
+
+    CONSTRAINT "TeacherClassModule_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_personal_email_key" ON "User"("personal_email");
 
@@ -390,3 +402,12 @@ ALTER TABLE "AverageMarkTeachingUnit" ADD CONSTRAINT "AverageMarkTeachingUnit_av
 
 -- AddForeignKey
 ALTER TABLE "AverageMarkTeachingUnit" ADD CONSTRAINT "AverageMarkTeachingUnit_teachingUnit_id_fkey" FOREIGN KEY ("teachingUnit_id") REFERENCES "TeachingUnit"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TeacherClassModule" ADD CONSTRAINT "TeacherClassModule_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "Teacher"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TeacherClassModule" ADD CONSTRAINT "TeacherClassModule_class_id_fkey" FOREIGN KEY ("class_id") REFERENCES "Class"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TeacherClassModule" ADD CONSTRAINT "TeacherClassModule_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id") ON DELETE SET NULL ON UPDATE CASCADE;
