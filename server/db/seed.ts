@@ -20,14 +20,6 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
     password: '123azerty',
-    written_annotations: {
-      create: [
-        {
-          content: 'Maire de la ville de Paris',
-          recipient_id: 1
-        },
-      ],
-    },
     type: 'Student'
   },
   {
@@ -64,6 +56,21 @@ const teacherData: Prisma.TeacherCreateInput[] = [
   },
 ]
 
+const annotationData: Prisma.AnnotationCreateInput[] = [
+  {
+    content: 'Maire de la ville de Paris',
+    recipient:{
+      connect:{
+        id: 1
+      }
+    },
+    author:{
+      connect:{
+        id: 3
+      }
+    },
+  }
+]
 
 const halfGroupData: Prisma.HalfGroupCreateInput [] = [
   {
@@ -858,6 +865,16 @@ async function main() {
       data: t,
     })
     console.log(`Created teacher with id: ${teacher.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Annotations : `)
+  for (const a of annotationData) {
+    const annotation = await prisma.annotation.create({
+      data: a,
+    })
+    console.log(`Created annotation with id: ${annotation.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
