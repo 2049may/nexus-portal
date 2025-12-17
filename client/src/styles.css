@@ -37,4 +37,9 @@
     body {
         @apply bg-light-grey;
     }
+
+    header lucide-icon {
+        @apply w-6 h-6;
+        @apply cursor-pointer;
+    }
 }
