@@ -36,7 +36,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'rayan@prisma.io',
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
     password: '123azerty',
-    type: 'Student'
+    type: 'Teacher'
   }
 ]
 
@@ -702,10 +702,80 @@ const teacherClassModuleData: Prisma.TeacherClassModuleCreateInput[] = [
   },
 ]
 
-// const teacherData: Prisma.TeacherCreateInput[] = [
-//   {
-//   },
-// ]
+const roleData: Prisma.RoleCreateInput[] = [
+  {
+    name: "Responsable Pédagogique"
+  },
+  {
+    name: "Secrétaire Pédagogique"
+  },
+]
+
+const permissionData: Prisma.PermissionCreateInput[] = [
+  {
+    name: "Gestion campagnes"
+  },
+  {
+    name: "Import données"
+  },
+]
+
+const rolePermissionData: Prisma.RolePermissionCreateInput[] = [
+  {
+    role:{
+      connect:{
+        id: 1
+      }
+    },
+    permission:{
+      connect:{
+        id: 1
+      }
+    }
+  },
+  {
+    role:{
+      connect:{
+        id: 2
+      }
+    },
+    permission:{
+      connect:{
+        id: 2
+      }
+    }
+  },
+]
+
+const userRoleData: Prisma.UserRoleCreateInput[] = [
+  {
+    user:{
+      connect:{
+        id: 3
+      }
+    },
+    role:{
+      connect:{
+        id: 1
+      }
+    }
+  },
+]
+
+const userPermissionData: Prisma.UserPermissionCreateInput[] = [
+  {
+    user:{
+      connect:{
+        id: 3
+      }
+    },
+    permission:{
+      connect:{
+        id: 2
+      }
+    }
+  },
+]
 
 async function main() {
   console.log(`Start seeding ...`)
@@ -928,6 +998,56 @@ async function main() {
       data: tcm,
     })
     console.log(`Created teacherClassModule with id: ${teacherClassModule.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Roles : `)
+  for (const r of roleData) {
+    const role = await prisma.role.create({
+      data: r,
+    })
+    console.log(`Created role with id: ${role.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Permissions : `)
+  for (const p of permissionData) {
+    const permission = await prisma.permission.create({
+      data: p,
+    })
+    console.log(`Created permission with id: ${permission.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`RolePermissions : `)
+  for (const rp of rolePermissionData) {
+    const rolePermission = await prisma.rolePermission.create({
+      data: rp,
+    })
+    console.log(`Created rolePermission with id: ${rolePermission.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`UserRoles : `)
+  for (const ur of userRoleData) {
+    const userRole = await prisma.userRole.create({
+      data: ur,
+    })
+    console.log(`Created userRole with id: ${userRole.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`UserPermissions : `)
+  for (const up of userPermissionData) {
+    const userPermission = await prisma.userPermission.create({
+      data: up,
+    })
+    console.log(`Created userPermission with id: ${userPermission.id}`)
   }
 
   console.log(`Seeding finished.`)
