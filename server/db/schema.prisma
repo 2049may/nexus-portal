@@ -21,6 +21,8 @@ model User {
   type UserType
   student Student?
   teacher Teacher?
+  userRole UserRole[]
+  userPermission UserPermission[]
 }
 
 model Annotation {
@@ -301,3 +303,50 @@ model TeacherClassModule {
   module_id  Int?
 }
 
+model Role {
+  id    Int     @id @default(autoincrement())
+  name String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  rolePermissions RolePermission[]
+  userRole UserRole[]
+}
+
+model Permission {
+  id    Int     @id @default(autoincrement())
+  name String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  rolePermissions RolePermission[]
+  userPermission UserPermission[]
+}
+
+model RolePermission {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  role    Role?    @relation(fields: [role_id], references: [id])
+  role_id  Int?
+  permission    Permission?    @relation(fields: [permission_id], references: [id])
+  permission_id  Int?
+}
+
+model UserRole {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  role    Role?    @relation(fields: [role_id], references: [id])
+  role_id  Int?
+  user    User?    @relation(fields: [user_id], references: [id])
+  user_id  Int?
+}
+
+model UserPermission {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  user    User?    @relation(fields: [user_id], references: [id])
+  user_id  Int?
+  permission    Permission?    @relation(fields: [permission_id], references: [id])
+  permission_id  Int?
+}
