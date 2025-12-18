@@ -31,7 +31,7 @@
 @layer base {
   .card-title {
     @apply flex justify-between items-center;
-    @apply p-4 bg-white rounded-t-xl border-b border-solid border-border-grey;
+    @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
     @apply font-bold text-xl;
     @apply select-none;
   }
