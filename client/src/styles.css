@@ -30,7 +30,9 @@
 
 @layer base {
   .card-title {
-    @apply p-4 bg-white rounded-t-xl border-b-2 border-solid border-border-grey;
+    @apply flex justify-between items-center;
+    @apply p-4 bg-white rounded-t-xl border-b border-solid border-border-grey;
     @apply font-bold text-xl;
+    @apply select-none;
   }
 }

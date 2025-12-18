@@ -2,13 +2,13 @@ import { ApplicationConfig, importProvidersFrom, provideBrowserGlobalErrorListen
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { House, LucideAngularModule, LogOut } from 'lucide-angular';
+import { House, File, LucideAngularModule, LogOut, ChevronDown, ChevronRight } from 'lucide-angular';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    importProvidersFrom(LucideAngularModule.pick({House, LogOut}))
+    importProvidersFrom(LucideAngularModule.pick({House, LogOut, File, ChevronDown, ChevronRight}))
   ]
 };
