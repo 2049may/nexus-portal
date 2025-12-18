@@ -29,10 +29,25 @@
 }
 
 @layer base {
-  .card-title {
-    @apply flex justify-between items-center;
-    @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
-    @apply font-bold text-xl;
-    @apply select-none;
-  }
+    
+    * {
+        @apply font-['Inter'];
+    }
+
+    body {
+        @apply bg-light-grey;
+    }
+
+    header lucide-icon {
+        @apply w-6 h-6;
+        @apply cursor-pointer;
+    }
+
+    .card-title {
+        @apply flex justify-between items-center;
+        @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
+        @apply font-bold text-xl;
+        @apply select-none;
+    }
+    
 }
