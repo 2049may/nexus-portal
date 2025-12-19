@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 
 @Component({
@@ -14,7 +14,7 @@ export class DashboardCard {
   readonly icon = input.required<string>();
   readonly color = input.required<string>();
 
-  private readonly colorMap = {
+  private readonly colorMap: { [key: string]: { text: string; bg: string } } = {
     red: { text: 'text-red', bg: 'bg-light-red' },
     green: { text: 'text-green', bg: 'bg-light-green' },
     blue: { text: 'text-blue', bg: 'bg-light-blue' },
@@ -22,8 +22,13 @@ export class DashboardCard {
     yellow: { text: 'text-yellow', bg: 'bg-light-yellow' },
   };
   
-  readonly textColor = () => this.colorMap[this.color() as keyof typeof this.colorMap]?.text || 'text-black';
-  readonly backgroundColor = () => this.colorMap[this.color() as keyof typeof this.colorMap]?.bg || 'bg-white';
+  readonly textColor = computed(() => 
+    this.colorMap[this.color()]?.text || 'text-black'
+  );
+
+  readonly backgroundColor = computed(() => 
+    this.colorMap[this.color()]?.bg || 'bg-white'
+  );
 
 
 
