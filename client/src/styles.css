@@ -51,3 +51,9 @@
     }
     
 }
+
+@layer components {
+    .card {
+        @apply w-full shadow-md rounded-2xl border-border-grey border bg-light-grey;
+    }
+}

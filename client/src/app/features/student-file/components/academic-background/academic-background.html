@@ -1,4 +1,4 @@
-<div class="w-full shadow-md rounded-2xl border-border-grey border bg-light-grey">
+<div class="card">
 
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
     <div class="flex items-center">
@@ -11,6 +11,7 @@
   @if (!isCollapsed) {
     <div class="flex flex-col gap-4 p-4">
         <app-absences />
+        <app-competencies />
     </div>
   }
 
