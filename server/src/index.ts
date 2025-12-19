@@ -14,158 +14,114 @@ const app = express()
 
 app.use(express.json())
 
-// app.post(`/signup`, async (req, res) => {
-//   const { name, email, posts } = req.body
+// ******************** TABLE USER ********************
 
-//   const postData = posts?.map((post: Prisma.PostCreateInput) => {
-//     return { title: post?.title, content: post?.content }
-//   })
+/**
+ * CREATE
+ * 
+ * returns : created user
+ */
+app.post(`/user`, async (req, res) => {
+  const { first_name, last_name, personal_email, school_email, password, type } = req.body
 
-//   const result = await prisma.user.create({
-//     data: {
-//       name,
-//       email,
-//       posts: {
-//         create: postData,
-//       },
-//     },
-//   })
-//   res.json(result)
-// })
+  const result = await prisma.user.create({
+    data: {
+      first_name,
+      last_name,
+      personal_email,
+      school_email,
+      password,
+      type,
+    },
+  })
+  res.json(result)
+})
 
-// app.post(`/annotation`, async (req, res) => {
-//   const { content, recipient } = req.body
-//   const result = await prisma.annotation.create({
-//     data: {
-//       content,
-//       recipient,
-//     },
-//   })
-//   res.json(result)
-// })
-
-// app.put('/post/:id/views', async (req, res) => {
-//   const { id } = req.params
-
-//   try {
-//     const post = await prisma.post.update({
-//       where: { id: Number(id) },
-//       data: {
-//         viewCount: {
-//           increment: 1,
-//         },
-//       },
-//     })
-
-//     res.json(post)
-//   } catch (error) {
-//     res.json({ error: `Post with ID ${id} does not exist in the database` })
-//   }
-// })
-
-// app.put('/publish/:id', async (req, res) => {
-//   const { id } = req.params
-
-//   try {
-//     const postData = await prisma.post.findUnique({
-//       where: { id: Number(id) },
-//       select: {
-//         published: true,
-//       },
-//     })
-
-//     const updatedPost = await prisma.post.update({
-//       where: { id: Number(id) || undefined },
-//       data: { published: !postData?.published },
-//     })
-//     res.json(updatedPost)
-//   } catch (error) {
-//     res.json({ error: `Post with ID ${id} does not exist in the database` })
-//   }
-// })
-
-// app.delete(`/post/:id`, async (req, res) => {
-//   const { id } = req.params
-//   const post = await prisma.post.delete({
-//     where: {
-//       id: Number(id),
-//     },
-//   })
-//   res.json(post)
-// })
-
+/**
+ * READ
+ * 
+ * returns : all the users in the User table
+ */
 app.get('/users', async (req, res) => {
-  try {
-    const users = await prisma.user.findMany();
-    res.json(users);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json(error);
-  }
+  const users = await prisma.user.findMany();
+  res.json(users);
 });
 
-app.get('/annotations', async (req, res) => {
-  try {
-    const annotations = await prisma.annotation.findMany();
-    res.json(annotations);
+/**
+ * READ
+ * 
+ * returns : user matching the id from the request in the User table
+ */
+app.get('/user/:id', async (req, res) => {
+
+  const {id} = req.params
+
+  try{
+    const user = await prisma.user.findFirstOrThrow({
+        where:{
+          id: Number(id)
+        }
+    });
+    res.json(user);
   } catch (error) {
-    console.error(error);
-    res.status(500).json(error);
+    res.json({ error: `User with ID ${id} does not exist in the database` })
   }
+
 });
 
-// app.get('/user/:id/drafts', async (req, res) => {
-//   const { id } = req.params
+/**
+ * UPDATE
+ * 
+ * returns : updated user
+ */
+app.put('/user/:id', async (req, res) => {
+  const { first_name, last_name, personal_email, school_email, password, type } = req.body
+  const { id } = req.params
 
-//   const drafts = await prisma.post.findMany({
-//     where: {
-//       authorId: Number(id),
-//       published: false,
-//     },
-//   })
+  try {
+    const userData = await prisma.user.findUnique({
+      where: { id: Number(id) }
+    })
 
-//   res.json(drafts)
-// })
+    const updatedUser = await prisma.user.update({
+      where: { id: Number(id) },
+      data: {
+      first_name,
+      last_name,
+      personal_email,
+      school_email,
+      password,
+      type,
+    },
+    })
+    res.json(updatedUser)
+  } catch (error) {
+    res.json({ error: `Post with ID ${id} does not exist in the database` })
+  }
+})
 
-// app.get(`/post/:id`, async (req, res) => {
-//   const { id }: { id?: string } = req.params
+/**
+ * DELETE
+ * 
+ * returns : user matching the id from the request in the User table
+ */
+app.delete('/user/:id', async (req, res) => {
 
-//   const post = await prisma.post.findUnique({
-//     where: { id: Number(id) },
-//   })
-//   res.json(post)
-// })
+  const {id} = req.params
 
-// app.get('/feed', async (req, res) => {
-//   const { searchString, skip, take, orderBy } = req.query
+  try{
+    const user = await prisma.user.delete({
+        where:{
+          id: Number(id)
+        }
+    });
+    res.json(user);
+  } catch (error) {
+    res.json({ error: `User with ID ${id} does not exist in the database` })
+  }
 
-//   const or: Prisma.PostWhereInput = searchString
-//     ? {
-//         OR: [
-//           { title: { contains: searchString as string } },
-//           { content: { contains: searchString as string } },
-//         ],
-//       }
-//     : {}
-
-//   const posts = await prisma.post.findMany({
-//     where: {
-//       published: true,
-//       ...or,
-//     },
-//     include: { author: true },
-//     take: Number(take) || undefined,
-//     skip: Number(skip) || undefined,
-//     orderBy: {
-//       updatedAt: orderBy as Prisma.SortOrder,
-//     },
-//   })
-
-//   res.json(posts)
-// })
+});
 
 const server = app.listen(3000, () =>
-  console.log(`
-🚀 Server ready at: http://localhost:3000
-⭐️ See sample requests: https://github.com/prisma/prisma-examples/blob/latest/orm/express/README.md#using-the-rest-api`),
+  console.log(`SAE API running at : http://localhost:3000`),
 )
