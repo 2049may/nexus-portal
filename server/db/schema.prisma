@@ -75,11 +75,14 @@ model HalfGroup {
 model Semester {
   id    Int     @id @default(autoincrement())
   name String
+  hourly_amount Int
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
   classCompetencies ClassCompetency[]
   absences Absence[]
+  promotion    Promotion?    @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+  promotion_id  Int?
 }
 
 model StudentHalfGroup {
@@ -151,6 +154,7 @@ model Promotion {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   classes Class[]
+  semesters Semester[]
   department    Department?    @relation(fields: [department_id], references: [id], onDelete: Cascade)
   department_id  Int?
 }
