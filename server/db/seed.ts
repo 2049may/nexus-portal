@@ -19,8 +19,7 @@ const userData: Prisma.UserCreateInput[] = [
     last_name: 'Berger',
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
-    password: '123azerty',
-    type: 'Student'
+    password: '123azerty'
   },
   {
     first_name: 'Rayan',

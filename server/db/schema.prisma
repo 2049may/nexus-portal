@@ -18,7 +18,7 @@ model User {
   updated_at DateTime @updatedAt
   annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
-  type UserType
+  type UserType?
   student Student?
   teacher Teacher?
   userRole UserRole[]
