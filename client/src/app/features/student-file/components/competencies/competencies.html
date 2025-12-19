@@ -1,0 +1,129 @@
+<div class="w-full shadow-md rounded-2xl border-border-grey border bg-light-grey">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'file'" class="w-fit text-green" />
+      <h2 class="px-4">Compétences</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
+  </div>
+
+  @if (!isCollapsed) {
+
+    <table class="w-full text-center">
+      <thead class="bg-white border-b border-border-grey">
+        <tr class="font-bold text-grey">
+          <th class="w-1/7"></th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C1</th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C2</th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C3</th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C4</th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C5</th>
+          <th class="w-1/7 p-4 border-l border-r border-border-grey">C6</th>
+        </tr>
+      </thead>
+
+      <tbody class="font-bold text-grey">
+
+        <!-- B.U.T. 1 -->
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 1</th>
+          <td class="p-4 border-l border-r border-border-grey">12,7128</td>
+          <td class="p-4 border-l border-r border-border-grey">13,108</td>
+          <td class="p-4 border-l border-r border-border-grey">14,29676</td>
+          <td class="p-4 border-l border-r border-border-grey">14,5825</td>
+          <td class="p-4 border-l border-r border-border-grey">13,4448</td>
+          <td class="p-4 border-l border-r border-border-grey">13,88291</td>
+        </tr>
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 2</th>
+          <td class="p-4 border-l border-r border-border-grey">13,203</td>
+          <td class="p-4 border-l border-r border-border-grey">13,958</td>
+          <td class="p-4 border-l border-r border-border-grey">13,749</td>
+          <td class="p-4 border-l border-r border-border-grey">12,723</td>
+          <td class="p-4 border-l border-r border-border-grey">12,685</td>
+          <td class="p-4 border-l border-r border-border-grey">13,557</td>
+        </tr>
+
+        <tr class="border-b border-border-grey font-bold text-black">
+          <th class="p-4 border-l border-r border-border-grey text-black">B.U.T. 1</th>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">12,9579</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,533</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">14,02288</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,65275</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,0649</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,719955</td>
+        </tr>
+
+        <!-- B.U.T. 2 -->
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 3</th>
+          <td class="p-4 border-l border-r border-border-grey">12,864</td>
+          <td class="p-4 border-l border-r border-border-grey">13,336</td>
+          <td class="p-4 border-l border-r border-border-grey">12,384</td>
+          <td class="p-4 border-l border-r border-border-grey">13,5</td>
+          <td class="p-4 border-l border-r border-border-grey">10,225</td>
+          <td class="p-4 border-l border-r border-border-grey">14,967</td>
+        </tr>
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 4</th>
+          <td class="p-4 border-l border-r border-border-grey">6,945</td>
+          <td class="p-4 border-l border-r border-border-grey">14,39064</td>
+          <td class="p-4 border-l border-r border-border-grey">14,254</td>
+          <td class="p-4 border-l border-r border-border-grey">15,27894</td>
+          <td class="p-4 border-l border-r border-border-grey">5,125</td>
+          <td class="p-4 border-l border-r border-border-grey">15,5675</td>
+        </tr>
+
+        <tr class="border-b border-border-grey font-bold text-black">
+          <th class="p-4 border-l border-r border-border-grey text-black">B.U.T. 2 R.A.</th>
+          <td class="p-4 border-l border-r border-border-grey bg-light-orange">9,905</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,86332</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">13,319</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">14,38947</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-red">7,675</td>
+          <td class="p-4 border-l border-r border-border-grey bg-light-green ">15,27175</td>
+        </tr>
+
+        <!-- B.U.T. 3 -->
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 5</th>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+        </tr>
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 6</th>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+        </tr>
+
+        <tr class="border-b border-border-grey font-bold text-black">
+          <th class="p-4 border-l border-r border-border-grey text-black">B.U.T. 3 R.A.</th>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+          <td class="p-4 border-l border-r border-border-grey">N/A</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+  }
+
+</div>
