@@ -8,10 +8,7 @@ import { LucideAngularModule } from "lucide-angular";
   styleUrl: './header.css',
 })
 export class Header {
-
-  // readonly title = input.required<string>();
-  // readonly username = input.required<string>();
-  // readonly role = input.required<string>();
-  readonly class? = input<string>();
-
+  title = input<string>('Suivi du Cursus Étudiant');
+  readonly username = input<string>('User');
+  readonly role = input<string>('Student');
 }
