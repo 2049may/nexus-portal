@@ -1,10 +1,44 @@
-<div class="w-full bg-light-blue">
-  <h2>Données administratives</h2>
-  <table>
+<div class="w-full shadow-md rounded-2xl border-border-grey border bg-light-grey">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'file'" class="w-fit text-blue" />
+      <h2 class="px-4">Données administratives</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+  </div>
+
+  @if (!isCollapsed) {
+    <table class="w-full text-left">
       <tbody>
-          <tr>
-            <td>Exercice 1</td>
-          </tr>
+        <tr class="border-b border-border-grey">
+          <th class="w-1/5 p-4 font-bold">
+            Identité
+          </th>
+          <td class="text-grey">
+            Jean Dupont (exemple)
+          </td>
+        </tr>
+        
+        <tr class="border-b border-border-grey">
+          <th class="w-1/5 p-4 font-bold">
+            Lycée d'origine
+          </th>
+          <td class="text-grey">
+            Lycéé général Blaise Pascal (exemple)
+          </td>
+        </tr>
+
+        <tr>
+          <th class="w-1/5 p-4 font-bold">
+            Baccalauréat
+          </th>
+          <td class="text-grey">
+            Baccalauréat général | Spécialités : Mathématiques, NSI | Options : Théâtre (exemple)
+          </td>
+        </tr>
       </tbody>
     </table>
+  }
+
 </div>

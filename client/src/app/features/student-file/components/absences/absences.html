@@ -1,0 +1,64 @@
+<div class="w-full shadow-md rounded-2xl border-border-grey border bg-light-grey">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'file'" class="w-fit text-green" />
+      <h2 class="px-4">Absences</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
+  </div>
+
+  @if (!isCollapsed) {
+
+    <table class="w-full text-center">
+      <thead class="bg-white border-b border-border-grey">
+        <tr class="font-bold text-grey">
+          <th class="w-1/5"></th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">VOLUME TOTAL</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">VOLUME ABSENCES</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">NOMBRE ABSENCES</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">PART ABSENCES</th>
+        </tr>
+      </thead>
+
+      <tbody class="font-bold text-grey">
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 1</th>
+          <td class="p-4 border-l border-r border-border-grey">298 heures</td>
+          <td class="p-4 border-l border-r border-border-grey">8 heures</td>
+          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+            4
+            <div class="bg-light-green text-green rounded-2xl px-2">2 Non just.</div>
+          </td>
+          <td class="p-4 border-l border-r border-border-grey text-black bg-light-green">2,68%</td>
+        </tr>
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 2</th>
+          <td class="p-4 border-l border-r border-border-grey">297 heures</td>
+          <td class="p-4 border-l border-r border-border-grey">18 heures</td>
+          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+            9
+            <div class="bg-light-orange text-orange rounded-2xl px-2">4 Non just.</div>
+          </td>
+          <td class="p-4 border-l border-r border-border-grey text-black bg-light-orange">6,06%</td>
+        </tr>
+
+        <tr class="border-b border-border-grey">
+          <th class="p-4 border-l border-r border-border-grey text-black">B.U.T. 1</th>
+          <td class="p-4 border-l border-r border-border-grey">595 heures</td>
+          <td class="p-4 border-l border-r border-border-grey">26 heures</td>
+          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+            13
+            <div class="bg-light-green text-green rounded-2xl px-2">5 Non just.</div>
+          </td>
+          <td class="p-4 border-l border-r border-border-grey text-black bg-light-green">4,37%</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+  }
+
+</div>
