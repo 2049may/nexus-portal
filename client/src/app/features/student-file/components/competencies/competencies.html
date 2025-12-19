@@ -13,6 +13,9 @@
     <table class="w-full text-center">
       <thead class="bg-white border-b border-border-grey">
         <tr class="font-bold text-grey">
+          @for (competency of compentenciesMarks$ | async; track competency.label) {
+            <th class="w-1/7 p-4 border-l border-r border-border-grey">{{ competency.label }}</th>
+          }
           <th class="w-1/7"></th>
           <th class="w-1/7 p-4 border-l border-r border-border-grey">C1</th>
           <th class="w-1/7 p-4 border-l border-r border-border-grey">C2</th>

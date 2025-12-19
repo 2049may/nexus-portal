@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
@@ -9,6 +9,15 @@ import { LucideAngularModule } from 'lucide-angular';
 })
 export class AdministrativeData {
   isCollapsed = false;
+  identity = signal<string>('');
+  highSchool = signal<string>('');
+  baccalaureate = signal<string>('');
+
+  ngOnInit(): void {
+    this.identity.set("Jean Dupont");
+    this.highSchool.set("Lycée général Blaise Pascal");
+    this.baccalaureate.set("Baccalauréat général | Spécialités : Mathématiques, NSI | Options : Théâtre");
+  }
 
   toggleCollapse() {
     this.isCollapsed = !this.isCollapsed;
