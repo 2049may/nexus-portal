@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { Observable, of } from 'rxjs';
-import { AbsencesModel } from '../../../../models/absences-model';
+import { AbsenceStatsModel } from '../../../../models/absence-stats-model';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
 export class Absences {
   isCollapsed = false;
 
-  absenceStats$!: Observable<AbsencesModel[]>;
+  absenceStats$!: Observable<AbsenceStatsModel[]>;
 
   ngOnInit(): void {
     this.absenceStats$ = of([
