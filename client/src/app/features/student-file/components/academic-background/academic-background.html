@@ -12,6 +12,11 @@
     <div class="flex flex-col gap-4 p-4">
         <app-absences />
         <app-competencies />
+        @if (evaluationPeriodDetails$ | async; as table) {
+          @for (period of table; track period.name) {
+            <app-evaluation-period [period]="period" />
+          }
+        }
     </div>
   }
 
