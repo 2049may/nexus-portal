@@ -1,11 +1,9 @@
-<div class="card p-6 bg-white h-full " >
-    <div class="flex items-center justify-between">
-        <div>
-            <p class="text-sm text-dark-grey font-bold">{{ title() }}</p>
-            <p class="text-2xl font-bold" [class]="textColor()">{{ value() }}</p>
-        </div>
-        <div class="p-3 rounded-full" [class]="backgroundColor()">
-            <lucide-icon [name]="icon()" [strokeWidth]="2" [class]="textColor()" class="w-7 h-7 items-center"/>
+<div class="card px-6 py-4 bg-white h-full flex flex-col justify-center">
+    <p class="text-sm text-dark-grey font-bold mb-2">{{ title() }}</p>
+    <div class="flex items-center justify-between gap-4">
+        <p class="text-2xl font-bold" [class]="textColor()">{{ value() }}</p>
+        <div class="p-3 rounded-full shrink-0" [class]="backgroundColor()">
+            <lucide-icon [name]="icon()" [strokeWidth]="2" [class]="textColor()" class="w-7 h-7"/>
         </div>
     </div>
 </div>
