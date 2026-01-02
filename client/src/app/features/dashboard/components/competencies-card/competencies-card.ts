@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { CompetenceBadge } from "../competence-badge/competence-badge";
 
@@ -10,6 +10,7 @@ import { CompetenceBadge } from "../competence-badge/competence-badge";
 })
 export class CompetenciesCard {
   isCollapsed = false;
+  semester =  input.required<string>();
 
   toggleCollapse() {
     this.isCollapsed = !this.isCollapsed;
