@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { Observable, of } from 'rxjs';
-import { InternshipModel } from '../../../../models/internship-model';
+import { InternshipApprenticeshipModel } from '../../../../models/internship-apprenticeship-model';
 
 @Component({
   selector: 'app-internships',
@@ -13,7 +13,7 @@ import { InternshipModel } from '../../../../models/internship-model';
 export class Internships {
   isCollapsed = false;
 
-  internships$!: Observable<InternshipModel[]>;
+  internships$!: Observable<InternshipApprenticeshipModel[]>;
   
   ngOnInit(): void {
     this.internships$ = of([
