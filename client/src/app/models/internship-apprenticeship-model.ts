@@ -1,4 +1,4 @@
-export interface InternshipModel {
+export interface InternshipApprenticeshipModel {
     company: string;
     academicTutor: string;
     professionalTutor: string;
