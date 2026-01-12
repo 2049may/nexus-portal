@@ -12,30 +12,18 @@
     <table class="w-full text-left">
       <tbody>
         <tr class="border-b border-border-grey">
-          <th class="w-1/5 p-4 font-bold">
-            Identité
-          </th>
-          <td class="text-grey">
-            Jean Dupont (exemple)
-          </td>
+          <th class="w-1/5 p-4 font-bold">Identité</th>
+          <td class="text-grey">{{ identity() }}</td>
         </tr>
         
         <tr class="border-b border-border-grey">
-          <th class="w-1/5 p-4 font-bold">
-            Lycée d'origine
-          </th>
-          <td class="text-grey">
-            Lycéé général Blaise Pascal (exemple)
-          </td>
+          <th class="w-1/5 p-4 font-bold">Lycée d'origine</th>
+          <td class="text-grey">{{ highSchool() }}</td>
         </tr>
 
         <tr>
-          <th class="w-1/5 p-4 font-bold">
-            Baccalauréat
-          </th>
-          <td class="text-grey">
-            Baccalauréat général | Spécialités : Mathématiques, NSI | Options : Théâtre (exemple)
-          </td>
+          <th class="w-1/5 p-4 font-bold">Baccalauréat</th>
+          <td class="text-grey">{{ baccalaureate() }}</td>
         </tr>
       </tbody>
     </table>

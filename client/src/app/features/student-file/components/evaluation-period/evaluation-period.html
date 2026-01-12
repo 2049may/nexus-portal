@@ -1,0 +1,46 @@
+<div class="card">
+
+    @if (period; as table) {
+    <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+        <div class="flex items-center">
+            <lucide-icon [name]="'file'" class="w-fit text-green" />
+            <h2 class="px-4">{{ table.name }}</h2>
+        </div>
+        <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
+    </div>
+
+    @if (!isCollapsed) {
+    <table class="w-full text-center">
+
+        <thead class="bg-white border-b border-border-grey">
+            <tr class="font-bold text-grey">
+                <th class="w-5/{{ nbTeachingUnits()*2 }}">MODULE</th>
+                <th class="w-1/{{ nbTeachingUnits()*2 }} p-4 border-l border-r border-border-grey">NOTE</th>
+                @for (ue of table.teachingUnits; track ue.id) {
+                <th class="w-1/{{ nbTeachingUnits()*2 }} p-4 border-l border-r border-border-grey">
+                    {{ ue.label }}
+                </th>
+                }
+            </tr>
+        </thead>
+
+        <tbody class="font-bold text-grey">
+
+            @for (row of table.rows; track row.id) {
+            <tr class="border-b border-border-grey font-bold text-black">
+                <th class="p-4 border-l border-r border-border-grey text-black text-left">{{ row.label }}</th>
+                <th class="p-4 border-l border-r border-border-grey" [class]="cellColor(row.value)">{{ row.value }}</th>
+                @for (ue of table.teachingUnits; track ue.id) {
+                @let value = getValue(row, ue.id);
+                <td class="p-4 border-l border-r border-border-grey text-grey">{{ value }}</td>
+                }
+            </tr>
+            }
+
+        </tbody>
+    </table>
+
+    }
+    }
+
+</div>
