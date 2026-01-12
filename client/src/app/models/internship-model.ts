@@ -1,6 +1,6 @@
 export interface InternshipModel {
     company: string;
-    educationalTutor: string;
+    academicTutor: string;
     professionalTutor: string;
     startDate: string;
     endDate: string;
