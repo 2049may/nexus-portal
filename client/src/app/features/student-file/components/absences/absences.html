@@ -1,4 +1,4 @@
-<div class="w-full shadow-md rounded-2xl border-border-grey border bg-light-grey">
+<div class="card">
 
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
     <div class="flex items-center">
@@ -22,42 +22,23 @@
       </thead>
 
       <tbody class="font-bold text-grey">
-
-        <tr class="border-b border-border-grey">
-          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 1</th>
-          <td class="p-4 border-l border-r border-border-grey">298 heures</td>
-          <td class="p-4 border-l border-r border-border-grey">8 heures</td>
-          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
-            4
-            <div class="bg-light-green text-green rounded-2xl px-2">2 Non just.</div>
-          </td>
-          <td class="p-4 border-l border-r border-border-grey text-black bg-light-green">2,68%</td>
-        </tr>
-
-        <tr class="border-b border-border-grey">
-          <th class="p-4 border-l border-r border-border-grey text-black">Semestre 2</th>
-          <td class="p-4 border-l border-r border-border-grey">297 heures</td>
-          <td class="p-4 border-l border-r border-border-grey">18 heures</td>
-          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
-            9
-            <div class="bg-light-orange text-orange rounded-2xl px-2">4 Non just.</div>
-          </td>
-          <td class="p-4 border-l border-r border-border-grey text-black bg-light-orange">6,06%</td>
-        </tr>
-
-        <tr class="border-b border-border-grey">
-          <th class="p-4 border-l border-r border-border-grey text-black">B.U.T. 1</th>
-          <td class="p-4 border-l border-r border-border-grey">595 heures</td>
-          <td class="p-4 border-l border-r border-border-grey">26 heures</td>
-          <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
-            13
-            <div class="bg-light-green text-green rounded-2xl px-2">5 Non just.</div>
-          </td>
-          <td class="p-4 border-l border-r border-border-grey text-black bg-light-green">4,37%</td>
-        </tr>
-
+        @for (stat of absenceStats$ | async; track stat.label) {
+          <tr class="border-b border-border-grey">
+            <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.label }}</th>
+            <td class="p-4 border-l border-r border-border-grey">{{ stat.totalHours }} heures</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ stat.absenceHours }} heures</td>
+            <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+              {{ stat.absenceCount }}
+              <div class="rounded-2xl px-2" [class]="unjustifiedAbsenceCountColor(stat.label, stat.unjustifiedAbsenceCount)">
+                {{ stat.unjustifiedAbsenceCount }} Non just.
+              </div>
+            </td>
+            <td class="p-4 border-l border-r border-border-grey text-black" [class]="absenceRateColor(stat.label, stat.absenceRate)">
+              {{ stat.absenceRate | number:'1.2-2' }}%
+            </td>
+          </tr>
+        }
       </tbody>
-
     </table>
   }
 
