@@ -1,0 +1,45 @@
+<div class="card">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'file'" class="w-fit text-orange" />
+      <h2 class="px-4">Stages</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-orange" />
+  </div>
+
+  @if (!isCollapsed) {
+
+    <table class="w-full text-center">
+      <thead class="bg-white border-b border-border-grey">
+        <tr class="font-bold text-grey">
+          <th class="w-1/5"></th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">VOLUME TOTAL</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">VOLUME ABSENCES</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">NOMBRE ABSENCES</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">PART ABSENCES</th>
+        </tr>
+      </thead>
+
+      <tbody class="font-bold text-grey">
+        @for (stat of absenceStats$ | async; track stat.label) {
+          <tr class="border-b border-border-grey">
+            <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.label }}</th>
+            <td class="p-4 border-l border-r border-border-grey">{{ stat.totalHours }} heures</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ stat.absenceHours }} heures</td>
+            <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+              {{ stat.absenceCount }}
+              <div class="rounded-2xl px-2" [class]="unjustifiedAbsenceCountColor(stat.label, stat.unjustifiedAbsenceCount)">
+                {{ stat.unjustifiedAbsenceCount }} Non just.
+              </div>
+            </td>
+            <td class="p-4 border-l border-r border-border-grey text-black" [class]="absenceRateColor(stat.label, stat.absenceRate)">
+              {{ stat.absenceRate | number:'1.2-2' }}%
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</div>
