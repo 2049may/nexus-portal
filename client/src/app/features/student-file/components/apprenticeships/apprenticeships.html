@@ -1,1 +1,38 @@
-<p>apprenticeships works!</p>
+<div class="card">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'scroll-text'" class="w-fit text-orange" />
+      <h2 class="px-4">Alternances</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-orange" />
+  </div>
+
+  @if (!isCollapsed) {
+
+    <table class="w-full text-center">
+      <thead class="bg-white border-b border-border-grey">
+        <tr class="font-bold text-grey">
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">ENTREPRISE</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PEDAGOGIQUE</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PROFESSIONNEL</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE DEBUT</th>
+          <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE FIN</th>
+        </tr>
+      </thead>
+
+      <tbody class="font-bold text-grey">
+        @for (apprenticeship of apprenticeships$ | async; track apprenticeships$) {
+          <tr class="border-b border-border-grey">
+            <th class="p-4 border-l border-r border-border-grey text-black">{{ apprenticeship.company }}</th>
+            <td class="p-4 border-l border-r border-border-grey">{{ apprenticeship.academicTutor }}</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ apprenticeship.professionalTutor }}</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ apprenticeship.startDate }}</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ apprenticeship.endDate }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</div>
