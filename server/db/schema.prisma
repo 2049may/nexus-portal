@@ -18,7 +18,7 @@ model User {
   updated_at DateTime @updatedAt
   annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
-  type UserType
+  type UserType?
   student Student?
   teacher Teacher?
   userRole UserRole[]
@@ -27,9 +27,9 @@ model User {
 
 model Annotation {
   id        Int      @id @default(autoincrement())
-  author    User?    @relation(name:"author", fields: [author_id], references: [id])
+  author    User?    @relation(name:"author", fields: [author_id], references: [id], onDelete: SetNull)
   author_id  Int?
-  recipient    User?    @relation(name:"recipient", fields: [recipient_id], references: [id])
+  recipient    User?    @relation(name:"recipient", fields: [recipient_id], references: [id], onDelete: Cascade)
   recipient_id  Int?
   content   String?
 }
@@ -45,7 +45,7 @@ model Student {
   diploma String?
   is_representative Boolean
   user_id Int      @unique
-  user   User @relation(fields: [user_id], references: [id])
+  user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
   absences Absence[]
@@ -56,7 +56,7 @@ model Teacher {
   id         Int      @id @default(autoincrement())
   phone String?
   userId Int      @unique
-  user   User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
   workExperiences WorkExperience[]
   averageMarks AverageMark[]
   teacherClassModules TeacherClassModule[]
@@ -68,18 +68,21 @@ model HalfGroup {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
-  class    Class?    @relation(fields: [class_id], references: [id])
+  class    Class?    @relation(fields: [class_id], references: [id], onDelete: Cascade)
   class_id  Int?
 }
 
 model Semester {
   id    Int     @id @default(autoincrement())
   name String
+  hourly_amount Int
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   studentHalfGroups StudentHalfGroup[]
   classCompetencies ClassCompetency[]
   absences Absence[]
+  promotion    Promotion?    @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+  promotion_id  Int?
 }
 
 model StudentHalfGroup {
@@ -87,11 +90,11 @@ model StudentHalfGroup {
   name String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  student    Student?    @relation(fields: [student_id], references: [id])
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id  Int?
-  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester    Semester?    @relation(fields: [semester_id], references: [id], onDelete: Cascade)
   semester_id  Int?
-  halfGroup    HalfGroup?    @relation(fields: [halfGroup_id], references: [id])
+  halfGroup    HalfGroup?    @relation(fields: [halfGroup_id], references: [id], onDelete: Cascade)
   halfGroup_id  Int?
 }
 
@@ -101,9 +104,9 @@ model Class {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   HalfGroups HalfGroup[]
-  specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
+  specialization    Specialization?    @relation(fields: [specialization_id], references: [id], onDelete: SetNull)
   specialization_id  Int?
-  promotion    Promotion?    @relation(fields: [promotion_id], references: [id])
+  promotion    Promotion?    @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
   promotion_id  Int?
   classCompetencies ClassCompetency[]
   teacherClassModules TeacherClassModule[]
@@ -116,7 +119,7 @@ model Specialization {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   classes Class[]
-  department    Department?    @relation(fields: [department_id], references: [id])
+  department    Department?    @relation(fields: [department_id], references: [id], onDelete: Cascade)
   department_id  Int?
   SpecializationCompetencies SpecializationCompetency[]
 }
@@ -125,9 +128,9 @@ model SpecializationCompetency {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  specialization    Specialization?    @relation(fields: [specialization_id], references: [id])
+  specialization    Specialization?    @relation(fields: [specialization_id], references: [id], onDelete: Cascade)
   specialization_id  Int?
-  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency    Competency?    @relation(fields: [competency_id], references: [id], onDelete: Cascade)
   competency_id  Int?
 }
 
@@ -151,7 +154,8 @@ model Promotion {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   classes Class[]
-  department    Department?    @relation(fields: [department_id], references: [id])
+  semesters Semester[]
+  department    Department?    @relation(fields: [department_id], references: [id], onDelete: Cascade)
   department_id  Int?
 }
 
@@ -171,11 +175,11 @@ model ClassCompetency {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency    Competency?    @relation(fields: [competency_id], references: [id], onDelete: Cascade)
   competency_id  Int?
-  class    Class?    @relation(fields: [class_id], references: [id])
+  class    Class?    @relation(fields: [class_id], references: [id], onDelete: Cascade)
   class_id  Int?
-  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester    Semester?    @relation(fields: [semester_id], references: [id], onDelete: Cascade)
   semester_id  Int?
 }
 
@@ -207,11 +211,11 @@ model WorkExperience {
   end_date DateTime
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  company    Company?    @relation(fields: [company_id], references: [id])
+  company    Company?    @relation(fields: [company_id], references: [id], onDelete: SetNull)
   company_id  Int?
-  student    Student?    @relation(fields: [student_id], references: [id])
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: SetNull)
   student_id  Int?
-  academic_tutor    Teacher?    @relation(fields: [teacher_id], references: [id])
+  academic_tutor    Teacher?    @relation(fields: [teacher_id], references: [id], onDelete: SetNull)
   teacher_id  Int?
 }
 
@@ -230,10 +234,10 @@ model Module {
   code String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  moduleType    ModuleType?    @relation(fields: [moduleType_id], references: [id])
+  moduleType    ModuleType?    @relation(fields: [moduleType_id], references: [id], onDelete: Cascade)
   moduleType_id  Int?
   child_modules Module[] @relation(name: "belongs_to")
-  parent_module    Module?    @relation("belongs_to", fields: [parent_module_id], references: [id])
+  parent_module    Module?    @relation("belongs_to", fields: [parent_module_id], references: [id], onDelete: Cascade)
   parent_module_id  Int?
   absences Absence[]
   averageMarks AverageMark[]
@@ -247,11 +251,11 @@ model Absence {
   reason String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  student    Student?    @relation(fields: [student_id], references: [id])
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id  Int?
-  module    Module?    @relation(fields: [module_id], references: [id])
+  module    Module?    @relation(fields: [module_id], references: [id], onDelete: Cascade)
   module_id  Int?
-  semester    Semester?    @relation(fields: [semester_id], references: [id])
+  semester    Semester?    @relation(fields: [semester_id], references: [id], onDelete: Cascade)
   semester_id  Int?
 }
 
@@ -261,7 +265,7 @@ model TeachingUnit {
   code String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  competency    Competency?    @relation(fields: [competency_id], references: [id])
+  competency    Competency?    @relation(fields: [competency_id], references: [id], onDelete: SetNull)
   competency_id  Int?
   averageMarkTeachingUnits AverageMarkTeachingUnit[]
 }
@@ -271,11 +275,11 @@ model AverageMark {
   value Float
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  module    Module?    @relation(fields: [module_id], references: [id])
+  module    Module?    @relation(fields: [module_id], references: [id], onDelete: Cascade)
   module_id  Int?
-  student    Student?    @relation(fields: [student_id], references: [id])
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id  Int?
-  teacher    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher    Teacher?    @relation(fields: [teacher_id], references: [id], onDelete: SetNull)
   teacher_id  Int?
   averageMarkTeachingUnits AverageMarkTeachingUnit[]
 }
@@ -285,9 +289,9 @@ model AverageMarkTeachingUnit {
   coefficient Float
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  averageMark    AverageMark?    @relation(fields: [averageMark_id], references: [id])
+  averageMark    AverageMark?    @relation(fields: [averageMark_id], references: [id], onDelete: Cascade)
   averageMark_id  Int?
-  teachingUnit    TeachingUnit?    @relation(fields: [teachingUnit_id], references: [id])
+  teachingUnit    TeachingUnit?    @relation(fields: [teachingUnit_id], references: [id], onDelete: Cascade)
   teachingUnit_id  Int?
 }
 
@@ -295,11 +299,11 @@ model TeacherClassModule {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  teacher    Teacher?    @relation(fields: [teacher_id], references: [id])
+  teacher    Teacher?    @relation(fields: [teacher_id], references: [id], onDelete: Cascade)
   teacher_id  Int?
-  class    Class?    @relation(fields: [class_id], references: [id])
+  class    Class?    @relation(fields: [class_id], references: [id], onDelete: Cascade)
   class_id  Int?
-  module    Module?    @relation(fields: [module_id], references: [id])
+  module    Module?    @relation(fields: [module_id], references: [id], onDelete: Cascade)
   module_id  Int?
 }
 
@@ -325,9 +329,9 @@ model RolePermission {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  role    Role?    @relation(fields: [role_id], references: [id])
+  role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
   role_id  Int?
-  permission    Permission?    @relation(fields: [permission_id], references: [id])
+  permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
   permission_id  Int?
 }
 
@@ -335,9 +339,9 @@ model UserRole {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  role    Role?    @relation(fields: [role_id], references: [id])
+  role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
   role_id  Int?
-  user    User?    @relation(fields: [user_id], references: [id])
+  user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
   user_id  Int?
 }
 
@@ -345,8 +349,8 @@ model UserPermission {
   id    Int     @id @default(autoincrement())
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  user    User?    @relation(fields: [user_id], references: [id])
+  user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
   user_id  Int?
-  permission    Permission?    @relation(fields: [permission_id], references: [id])
+  permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
   permission_id  Int?
 }

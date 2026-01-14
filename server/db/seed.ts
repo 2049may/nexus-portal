@@ -19,8 +19,7 @@ const userData: Prisma.UserCreateInput[] = [
     last_name: 'Berger',
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
-    password: '123azerty',
-    type: 'Student'
+    password: '123azerty'
   },
   {
     first_name: 'Rayan',
@@ -93,22 +92,58 @@ const halfGroupData: Prisma.HalfGroupCreateInput [] = [
 
 const SemesterData: Prisma.SemesterCreateInput [] = [
   {
-    name: "Semestre 1"
+    name: "Semestre 1",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:2
+      }
+    }
   },
   {
-    name: "Semestre 2"
+    name: "Semestre 2",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:2
+      }
+    }
   },
   {
-    name: "Semestre 3"
+    name: "Semestre 3",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:2
+      }
+    }
   },
   {
-    name: "Semestre 4"
+    name: "Semestre 4",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:2
+      }
+    }
   },
   {
-    name: "Semestre 5"
+    name: "Semestre 5",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:1
+      }
+    }
   },
   {
-    name: "Semestre 6"
+    name: "Semestre 6",
+    hourly_amount: 200,
+    promotion:{
+      connect:{
+        id:1
+      }
+    }
   },
 ]
 
