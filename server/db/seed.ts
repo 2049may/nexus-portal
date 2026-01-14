@@ -819,6 +819,19 @@ const userPermissionData: Prisma.UserPermissionCreateInput[] = [
   },
 ]
 
+const alertData: Prisma.AlertCreateInput[] = [
+  {
+    message: "Concert de l2b à Chatelet",
+    url: "https://l2b-concerts.fr",
+    type: "rappel",
+    student:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
 async function main() {
   console.log(`Start seeding ...`)
 
@@ -890,6 +903,16 @@ async function main() {
       data: s,
     })
     console.log(`Created student with id: ${student.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Alerts : `)
+  for (const a of alertData) {
+    const alert = await prisma.alert.create({
+      data: a,
+    })
+    console.log(`Created alert with id: ${alert.id}`)
   }
 
   console.log(`-----------------------------------------------------`)

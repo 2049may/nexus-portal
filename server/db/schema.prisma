@@ -49,6 +49,7 @@ model Student {
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
   absences Absence[]
+  alerts Alert[]
   averageMarks AverageMark[]
 }
 
@@ -353,4 +354,15 @@ model UserPermission {
   user_id  Int?
   permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
   permission_id  Int?
+}
+
+model Alert {
+  id    Int     @id @default(autoincrement())
+  message String
+  url String
+  type String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  student_id Int?
 }
