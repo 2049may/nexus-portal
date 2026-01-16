@@ -9,23 +9,45 @@ import { LucideAngularModule } from "lucide-angular";
   styleUrl: './alert-item.css',
 })
 export class AlertItem {
-    color: string = '';
-    readonly redirectUrl = input<string>('https://example.com');
-    readonly icon = input<string>('alert-triangle');
+    readonly message = input<string>('');
+    readonly type = input<string>('');
+    readonly redirectUrl = input<string | undefined>(undefined);
+    
+    readonly icon = computed(() => {
+      switch (this.type()) {
+        case 'critical':
+          return 'triangle-alert';
+        case 'warning':
+          return 'triangle-alert';
+        case 'info':
+          return 'circle-alert';
+        default:
+          return 'circle-alert';
+      }
+    });
 
-    constructor() {
-        this.color = 'red';
-    }
+    readonly color = computed(() => {
+      switch (this.type()) {
+        case 'critical':
+          return 'red';
+        case 'warning':
+          return 'orange';
+        case 'info':
+          return 'blue';
+        default:
+          return 'blue';
+      }
+    });
 
   readonly textColor = computed(
-    () => COLOR_MAP[this.color]?.text ?? 'text-black'
+    () => COLOR_MAP[this.color()]?.text ?? 'text-black'
   );
 
   readonly backgroundColor = computed(
-    () => COLOR_MAP[this.color]?.bg ?? 'bg-white'
+    () => COLOR_MAP[this.color()]?.bg ?? 'bg-white'
   );
 
   readonly borderColor = computed(
-    () => COLOR_MAP[this.color]?.border ?? 'border-black'
+    () => COLOR_MAP[this.color()]?.border ?? 'border-black'
   );
 }
