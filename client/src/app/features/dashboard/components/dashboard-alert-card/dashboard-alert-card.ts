@@ -22,7 +22,6 @@ export class DashboardAlert {
       message: "Absence non justifiée",
       type: "warning",
       date: new Date('2024-05-02T12:30:00'),
-      redirectUrl: "https://example.com/document"
     },
     {
       id: 3,
