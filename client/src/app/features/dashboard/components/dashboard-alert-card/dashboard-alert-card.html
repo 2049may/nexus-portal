@@ -10,8 +10,16 @@
 
   @if (!isCollapsed) {
     <div class="flex flex-col p-3 gap-4">
-      <!-- mock alert pour tester -->
-      <app-alert-item [icon]="'triangle-alert'"></app-alert-item>
+
+      @for (alert of alerts; track alert.id) {
+        <app-alert-item 
+          [message]="alert.message"
+          [type]="alert.type"
+          [redirectUrl]="alert.redirectUrl"
+        >
+        </app-alert-item>
+      }
+
 
     </div>
     }

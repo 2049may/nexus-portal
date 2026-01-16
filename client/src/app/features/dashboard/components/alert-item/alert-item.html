@@ -6,16 +6,16 @@
         <div class="flex items-center px-2">
             <div class="flex items-center gap-4 px-4">
                 <lucide-icon [name]="icon()" class="w-6" [class]="textColor()" />
-                <span class="font-bold" [class]="textColor()">Nouvelle alerte importante</span>
+                <span class="font-bold" [class]="textColor()">{{ message() }}</span>
             </div>
 
-            <div class="ml-auto">
-                @if (redirectUrl()) {
-                <a [href]="redirectUrl()" class="underline text-sm" [class]="textColor()">
-                    <lucide-icon [name]="'eye'" class="w-5 inline-block mr-2" [class]="textColor()" />  
-                </a>
-                }
-            </div>
+            @if (redirectUrl()) {
+                <div class="ml-auto">
+                    <a [href]="redirectUrl()" class="underline text-sm" [class]="textColor()">
+                        <lucide-icon [name]="'eye'" class="w-5 inline-block mr-2" [class]="textColor()" />  
+                    </a>
+                </div>
+            }
 
         </div>
     </div>
