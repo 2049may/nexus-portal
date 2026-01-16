@@ -51,6 +51,8 @@ model Student {
   absences Absence[]
   alerts Alert[]
   averageMarks AverageMark[]
+  surveyStudent SurveyStudent[]
+  responses Response[]
 }
 
 model Teacher {
@@ -365,4 +367,71 @@ model Alert {
   updated_at DateTime @updatedAt
   student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id Int?
+}
+
+model Survey {
+  id    Int     @id @default(autoincrement())
+  name String
+  type SurveyType
+  limit_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  questions Question[]
+  surveyStudent SurveyStudent[]
+}
+
+enum SurveyType {
+  Optionnal
+  Mandatory
+}
+
+model SurveyStudent {
+  id    Int     @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  student    Student    @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  student_id  Int
+  survey    Survey    @relation(fields: [survey_id], references: [id], onDelete: Cascade)
+  survey_id  Int
+}
+
+model Question {
+  id    Int     @id @default(autoincrement())
+  label String
+  type QuestionType
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  survey    Survey    @relation(fields: [survey_id], references: [id], onDelete: Cascade)
+  survey_id  Int
+  options Option[]
+  responses Response[]
+}
+
+enum QuestionType {
+  Free
+  MultiChoices
+  SingleChoice
+}
+
+model Option {
+  id    Int     @id @default(autoincrement())
+  label String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  question    Question    @relation(fields: [question_id], references: [id], onDelete: Cascade)
+  question_id  Int
+  responses Response[]
+}
+
+model Response {
+  id    Int     @id @default(autoincrement())
+  content String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  question    Question?    @relation(fields: [question_id], references: [id], onDelete: Cascade)
+  question_id  Int?
+  option    Option?    @relation(fields: [option_id], references: [id], onDelete: Cascade)
+  option_id  Int?
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  student_id  Int?
 }

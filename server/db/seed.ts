@@ -832,6 +832,89 @@ const alertData: Prisma.AlertCreateInput[] = [
   },
 ]
 
+const surveyData: Prisma.SurveyCreateInput[] = [
+  {
+    name: "Choix parcours",
+    type: "Mandatory",
+    limit_date: new Date("2026-06-30"),
+  },
+]
+
+const surveyStudentData: Prisma.SurveyStudentCreateInput[] = [
+  {
+    survey:{
+      connect:{
+        id:1
+      }
+    },
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    
+  },
+]
+
+const questionData: Prisma.QuestionCreateInput[] = [
+  {
+    label: "Quel parcours choisissez vous ?",
+    type: "SingleChoice",
+    survey:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
+const optionData: Prisma.OptionCreateInput[] = [
+  {
+    label: "Parcours RA",
+    question:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    label: "Parcours AGED",
+    question:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    label: "Parcours DACS",
+    question:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
+const responseData: Prisma.ResponseCreateInput[] = [
+  {
+    option:{
+      connect:{
+        id:1
+      }
+    },
+    question:{
+      connect:{
+        id:1
+      }
+    },
+    student:{
+      connect:{
+        id:1
+      }
+    }
+  },
+]
+
 async function main() {
   console.log(`Start seeding ...`)
 
@@ -903,6 +986,56 @@ async function main() {
       data: s,
     })
     console.log(`Created student with id: ${student.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Surveys : `)
+  for (const s of surveyData) {
+    const survey = await prisma.survey.create({
+      data: s,
+    })
+    console.log(`Created survey with id: ${survey.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`SurveyStudents : `)
+  for (const ss of surveyStudentData) {
+    const surveyStudent = await prisma.surveyStudent.create({
+      data: ss,
+    })
+    console.log(`Created surveyStudent with id: ${surveyStudent.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Questions : `)
+  for (const q of questionData) {
+    const question = await prisma.question.create({
+      data: q,
+    })
+    console.log(`Created question with id: ${question.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Options : `)
+  for (const o of optionData) {
+    const option = await prisma.option.create({
+      data: o,
+    })
+    console.log(`Created option with id: ${option.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Response : `)
+  for (const r of responseData) {
+    const response = await prisma.response.create({
+      data: r,
+    })
+    console.log(`Created response with id: ${response.id}`)
   }
 
   console.log(`-----------------------------------------------------`)
