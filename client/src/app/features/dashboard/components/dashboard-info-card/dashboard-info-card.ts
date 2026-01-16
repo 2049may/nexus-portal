@@ -5,10 +5,10 @@ import { COLOR_MAP } from '../../../../shared/color-map';
 @Component({
   selector: 'app-dashboard-card',
   imports: [LucideAngularModule],
-  templateUrl: './dashboard-card.html',
-  styleUrl: './dashboard-card.css',
+  templateUrl: './dashboard-info-card.html',
+  styleUrl: './dashboard-info-card.css',
 })
-export class DashboardCard {
+export class DashboardInfoCard {
 
   readonly title = input<string>('meowwww');
   readonly value = input<number>(5);
