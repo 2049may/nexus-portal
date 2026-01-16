@@ -1,33 +1,14 @@
 <app-welcome-section /> 
 <section id="summary-section" class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
 
-    <app-dashboard-info-card
-        title="Enquêtes obligatoires"
-        [value]="3"
-        [icon]="'file'"
-        [color]="'red'"
-    />
-    <app-dashboard-info-card
-        title="Enquêtes facultatives"
-        [value]="5"
-        [icon]="'file'"
-        [color]="'green'"
-    />
-
-    <app-dashboard-info-card
-        title="Annotations"
-        [value]="4"
-        [icon]="'pencil'"
-        [color]="'blue'"
-    />
-    <app-dashboard-info-card 
-        title="Compétences critiques"
-        [value]="2"
-        [icon]="'circle-alert'"
-        [color]="'orange'"
-    />
-
-    
+    @for (info of infos; track $index) {
+        <app-dashboard-info-card
+            [title]="info.title"
+            [value]="info.value"
+            [icon]="info.icon"
+            [color]="info.color"
+        />
+    }
 
 </section>
 
