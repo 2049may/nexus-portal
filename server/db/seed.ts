@@ -838,6 +838,16 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
   },
+  {
+    name: "S4 à l'étranger",
+    type: "Mandatory",
+    limit_date: new Date("2026-06-30"),
+  },
+  {
+    name: "Evaluation des expériences d'apprentissage",
+    type: "Optionnal",
+    limit_date: new Date("2026-06-30"),
+  },
 ]
 
 const surveyStudentData: Prisma.SurveyStudentCreateInput[] = [
