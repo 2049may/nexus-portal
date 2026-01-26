@@ -1,19 +1,5 @@
-<div class="card">
-
-  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
-    <div class="flex items-center">
-      <lucide-icon [name]="'briefcase'" class="w-fit text-orange" />
-      <h2 class="px-4">Parcours professionnel</h2>
-    </div>
-    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-orange" />
-  </div>
-
-  @if (!isCollapsed) {
-    <div class="flex flex-col gap-4 p-4">
-      <app-internships />
-      <app-apprenticeships />
-      <app-projects />
-    </div>
-  }
-
+<div class="flex flex-col gap-4">
+  <app-internships />
+  <app-apprenticeships />
+  <app-projects />
 </div>
