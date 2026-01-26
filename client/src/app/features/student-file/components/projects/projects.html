@@ -1,0 +1,46 @@
+<div class="card">
+
+    <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+        <div class="flex items-center">
+            <lucide-icon [name]="'workflow'" class="w-fit text-orange" />
+            <h2 class="px-4">Projets</h2>
+        </div>
+        <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-orange" />
+    </div>
+
+    @if (!isCollapsed) {
+
+    <table class="w-full text-center">
+        <thead class="bg-white border-b border-border-grey">
+            <tr class="font-bold text-grey">
+                <th class="w-1/4 p-4 border-l border-r border-border-grey">PROJET</th>
+                <th class="w-1/4 p-4 border-l border-r border-border-grey">CREE LE</th>
+                <th class="w-1/4 p-4 border-l border-r border-border-grey">ROLE</th>
+                <th class="w-1/4 p-4 border-l border-r border-border-grey">ACCESSIBILITE</th>
+            </tr>
+        </thead>
+
+        <tbody class="font-bold text-grey">
+            @for (project of projects$ | async; track projects$) {
+            <tr class="border-b border-border-grey">
+                <th class="p-4 border-l border-r border-border-grey text-black">{{ project.name }}</th>
+                <td class="p-4 border-l border-r border-border-grey">{{ project.createdAt }}</td>
+                <td class="p-4 border-l border-r border-border-grey">
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="rounded-2xl px-2 bg-border-grey text-grey">{{ project.role}}</div>
+                    </div>
+                </td>
+                <td class="p-4 border-l border-r border-border-grey">
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="rounded-2xl px-2" [class]="isPrivateColor(project.private)">
+                            {{ project.private ? 'Privé' : 'Public' }}
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+
+</div>
