@@ -11,4 +11,8 @@ export class Header {
   title = input<string>('Suivi du Cursus Étudiant');
   readonly username = input<string>('User');
   readonly role = input<string>('Student');
+
+  loginWithGitlab() {
+    window.location.href = 'http://localhost:3000/auth/gitlab';
+  }
 }
