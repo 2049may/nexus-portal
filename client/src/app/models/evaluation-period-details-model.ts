@@ -1,5 +1,7 @@
 export interface EvaluationPeriodDetailsModel {
     name: string,
+    year: number,
+    order: number,
 
     teachingUnits: {
         id: number;

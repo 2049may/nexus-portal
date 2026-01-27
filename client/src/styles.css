@@ -45,10 +45,35 @@
 
     .card-title {
         @apply flex justify-between items-center;
-        @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
+        @apply p-6 bg-white rounded-t-2xl border-b border-solid border-border-grey;
         @apply font-bold text-xl;
         @apply select-none;
     }
+
+    .tabs-container {
+        @apply flex flex-row justify-between items-center gap-4;
+        @apply p-6 bg-white rounded-2xl border-b border-solid border-border-grey shadow-md ;
+        @apply font-bold text-xl;
+        @apply select-none;
+    }
+    .tab-label {
+        @apply flex-1 text-center;
+        @apply flex justify-center items-center gap-4;
+        @apply p-6 rounded-2xl border-b border-border-grey;
+        @apply font-bold text-xl cursor-pointer select-none shadow-md ;
+        @apply transition-all duration-300;
+    }
+    .tab-label.is-active {
+        @apply bg-black text-white;
+    }
+    .tab-label.is-inactive {
+        @apply bg-light-grey text-black;
+    }
+    .tab-label.is-inactive:hover {
+        @apply bg-border-grey transition-all duration-300;
+    }
+
+
     
 }
 

@@ -1,5 +1,54 @@
 <div class="flex flex-col gap-6">
+    
     <app-administrative-data />
-    <app-academic-background />
-    <app-professional-background />
+
+    <div class="tabs-container">
+        <div
+            (click)="activeTab = 'competencies'"
+            class="tab-label"
+            [class.is-active]="activeTab === 'competencies'"
+            [class.is-inactive]="activeTab !== 'competencies'"
+        >
+            <lucide-icon [name]="'cog'" class="w-fit" />
+            Compétences
+        </div>
+        <div
+            (click)="activeTab = 'results'"
+            class="tab-label"
+            [class.is-active]="activeTab === 'results'"
+            [class.is-inactive]="activeTab !== 'results'"
+        >
+            <lucide-icon [name]="'notebook-pen'" class="w-fit" />
+            Résultats
+        </div>
+        <div
+            (click)="activeTab = 'absences'"
+            class="tab-label"
+            [class.is-active]="activeTab === 'absences'"
+            [class.is-inactive]="activeTab !== 'absences'"
+        >
+            <lucide-icon [name]="'alarm-clock-off'" class="w-fit" />
+            Absences
+        </div>
+        <div
+            (click)="activeTab = 'professional-background'"
+            class="tab-label"
+            [class.is-active]="activeTab === 'professional-background'"
+            [class.is-inactive]="activeTab !== 'professional-background'"
+        >
+            <lucide-icon [name]="'briefcase'" class="w-fit" />
+            Parcours professionnel
+        </div>
+    </div>
+
+    @if (activeTab === 'absences') {
+        <app-absences />
+    } @else if (activeTab === 'competencies') {
+        <app-competencies />
+    } @else if (activeTab === 'results') {
+        <app-results />
+    } @else if (activeTab === 'professional-background') {
+        <app-professional-background />
+    }
+
 </div>
