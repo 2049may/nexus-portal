@@ -21,8 +21,8 @@ model User {
   type UserType?
   student Student?
   teacher Teacher?
-  userRole UserRole[]
-  userPermission UserPermission[]
+  roles Role[]
+  permissions Permission[]
 }
 
 model Annotation {
@@ -51,6 +51,8 @@ model Student {
   absences Absence[]
   alerts Alert[]
   averageMarks AverageMark[]
+  surveys Survey[]
+  responses Response[]
 }
 
 model Teacher {
@@ -122,18 +124,18 @@ model Specialization {
   classes Class[]
   department    Department?    @relation(fields: [department_id], references: [id], onDelete: Cascade)
   department_id  Int?
-  SpecializationCompetencies SpecializationCompetency[]
+  competencies Competency[]
 }
 
-model SpecializationCompetency {
-  id    Int     @id @default(autoincrement())
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-  specialization    Specialization?    @relation(fields: [specialization_id], references: [id], onDelete: Cascade)
-  specialization_id  Int?
-  competency    Competency?    @relation(fields: [competency_id], references: [id], onDelete: Cascade)
-  competency_id  Int?
-}
+// model SpecializationCompetency {
+//   id    Int     @id @default(autoincrement())
+//   created_at DateTime @default(now())
+//   updated_at DateTime @updatedAt
+//   specialization    Specialization?    @relation(fields: [specialization_id], references: [id], onDelete: Cascade)
+//   specialization_id  Int?
+//   competency    Competency?    @relation(fields: [competency_id], references: [id], onDelete: Cascade)
+//   competency_id  Int?
+// }
 
 model Department {
   id    Int     @id @default(autoincrement())
@@ -167,7 +169,7 @@ model Competency {
   description String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  SpecializationCompetencies SpecializationCompetency[]
+  specializations Specialization[]
   classCompetencies ClassCompetency[]
   teachingUnit TeachingUnit[]
 }
@@ -313,8 +315,8 @@ model Role {
   name String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  rolePermissions RolePermission[]
-  userRole UserRole[]
+  permissions Permission[]
+  users User[]
 }
 
 model Permission {
@@ -322,39 +324,39 @@ model Permission {
   name String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  rolePermissions RolePermission[]
-  userPermission UserPermission[]
+  roles Role[]
+  users User[]
 }
 
-model RolePermission {
-  id    Int     @id @default(autoincrement())
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-  role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
-  role_id  Int?
-  permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
-  permission_id  Int?
-}
+// model RolePermission {
+//   id    Int     @id @default(autoincrement())
+//   created_at DateTime @default(now())
+//   updated_at DateTime @updatedAt
+//   role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
+//   role_id  Int?
+//   permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+//   permission_id  Int?
+// }
 
-model UserRole {
-  id    Int     @id @default(autoincrement())
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-  role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
-  role_id  Int?
-  user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  user_id  Int?
-}
+// model UserRole {
+//   id    Int     @id @default(autoincrement())
+//   created_at DateTime @default(now())
+//   updated_at DateTime @updatedAt
+//   role    Role?    @relation(fields: [role_id], references: [id], onDelete: Cascade)
+//   role_id  Int?
+//   user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+//   user_id  Int?
+// }
 
-model UserPermission {
-  id    Int     @id @default(autoincrement())
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-  user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  user_id  Int?
-  permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
-  permission_id  Int?
-}
+// model UserPermission {
+//   id    Int     @id @default(autoincrement())
+//   created_at DateTime @default(now())
+//   updated_at DateTime @updatedAt
+//   user    User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+//   user_id  Int?
+//   permission    Permission?    @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+//   permission_id  Int?
+// }
 
 model Alert {
   id    Int     @id @default(autoincrement())
@@ -365,4 +367,73 @@ model Alert {
   updated_at DateTime @updatedAt
   student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id Int?
+}
+
+model Survey {
+  id    Int     @id @default(autoincrement())
+  name String
+  type SurveyType
+  limit_date DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  questions Question[]
+  students Student[]
+}
+
+enum SurveyType {
+  Optionnal
+  Mandatory
+}
+
+//refactor many2many
+
+// model SurveyStudent {
+//   id    Int     @id @default(autoincrement())
+//   created_at DateTime @default(now())
+//   updated_at DateTime @updatedAt
+//   student    Student    @relation(fields: [student_id], references: [id], onDelete: Cascade)
+//   student_id  Int
+//   survey    Survey    @relation(fields: [survey_id], references: [id], onDelete: Cascade)
+//   survey_id  Int
+// }
+
+model Question {
+  id    Int     @id @default(autoincrement())
+  label String
+  type QuestionType
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  survey    Survey    @relation(fields: [survey_id], references: [id], onDelete: Cascade)
+  survey_id  Int
+  options Option[]
+  responses Response[]
+}
+
+enum QuestionType {
+  Free
+  MultiChoices
+  SingleChoice
+}
+
+model Option {
+  id    Int     @id @default(autoincrement())
+  label String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  question    Question    @relation(fields: [question_id], references: [id], onDelete: Cascade)
+  question_id  Int
+  responses Response[]
+}
+
+model Response {
+  id    Int     @id @default(autoincrement())
+  content String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  question    Question?    @relation(fields: [question_id], references: [id], onDelete: Cascade)
+  question_id  Int?
+  option    Option?    @relation(fields: [option_id], references: [id], onDelete: Cascade)
+  option_id  Int?
+  student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  student_id  Int?
 }

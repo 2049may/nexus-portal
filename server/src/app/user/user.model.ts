@@ -1,3 +1,5 @@
+import { Survey } from "../survey/survey.model";
+
 export interface User {
   id: number;
   first_name: string;
@@ -13,4 +15,14 @@ export interface User {
 enum UserType {
   Student,
   Teacher
+}
+
+export interface Student {
+  id: number;
+  high_school?: String;
+  diploma?: String;
+  is_representative: Boolean;
+  user: User;
+  surveys?: Survey[]
+  responses?: Response[]
 }
