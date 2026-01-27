@@ -45,21 +45,21 @@
 
     .card-title {
         @apply flex justify-between items-center;
-        @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
+        @apply p-6 bg-white rounded-t-2xl border-b border-solid border-border-grey;
         @apply font-bold text-xl;
         @apply select-none;
     }
 
     .tabs-container {
         @apply flex flex-row justify-between items-center gap-4;
-        @apply p-6 bg-white rounded-full border-b border-solid border-border-grey shadow-md ;
+        @apply p-6 bg-white rounded-2xl border-b border-solid border-border-grey shadow-md ;
         @apply font-bold text-xl;
         @apply select-none;
     }
     .tab-label {
         @apply flex-1 text-center;
         @apply flex justify-center items-center gap-4;
-        @apply p-6 rounded-full border-b border-border-grey;
+        @apply p-6 rounded-2xl border-b border-border-grey;
         @apply font-bold text-xl cursor-pointer select-none shadow-md ;
         @apply transition-all duration-300;
     }
@@ -71,21 +71,6 @@
     }
     .tab-label.is-inactive:hover {
         @apply bg-border-grey transition-all duration-300;
-    }
-
-
-    .tab-label2 {
-        @apply p-6 bg-white rounded-t-xl border-b border-solid border-border-grey;
-        @apply font-bold text-xl text-black;
-        @apply cursor-pointer;
-        @apply select-none;
-    }
-
-    .active-tab-label2 {
-        @apply p-6 bg-black rounded-t-xl border-b border-solid border-border-grey;
-        @apply font-bold text-xl text-white;
-        @apply cursor-pointer;
-        @apply select-none;
     }
 
 

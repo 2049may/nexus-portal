@@ -13,5 +13,5 @@ import { Results } from '../components/results/results';
   styleUrl: './student-file-page.css',
 })
 export class StudentFilePage {
-  activeTab: 'absences' | 'competencies' | 'results' | 'professional-background' = 'absences';
+  activeTab: 'absences' | 'competencies' | 'results' | 'professional-background' = 'competencies';
 }

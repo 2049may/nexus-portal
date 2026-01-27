@@ -4,15 +4,6 @@
 
     <div class="tabs-container">
         <div
-            (click)="activeTab = 'absences'"
-            class="tab-label"
-            [class.is-active]="activeTab === 'absences'"
-            [class.is-inactive]="activeTab !== 'absences'"
-        >
-            <lucide-icon [name]="'alarm-clock-off'" class="w-fit" />
-            Absences
-        </div>
-        <div
             (click)="activeTab = 'competencies'"
             class="tab-label"
             [class.is-active]="activeTab === 'competencies'"
@@ -29,6 +20,15 @@
         >
             <lucide-icon [name]="'notebook-pen'" class="w-fit" />
             Résultats
+        </div>
+        <div
+            (click)="activeTab = 'absences'"
+            class="tab-label"
+            [class.is-active]="activeTab === 'absences'"
+            [class.is-inactive]="activeTab !== 'absences'"
+        >
+            <lucide-icon [name]="'alarm-clock-off'" class="w-fit" />
+            Absences
         </div>
         <div
             (click)="activeTab = 'professional-background'"
