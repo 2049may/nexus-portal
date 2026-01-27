@@ -15,6 +15,14 @@ const userData: Prisma.UserCreateInput[] = [
     type: 'Student',
   },
   {
+    first_name: 'Feyza',
+    last_name: 'Tinasteppe',
+    personal_email: 'feyza.tinasteppe@gmail.com',
+    school_email: 'feyza.tinasteppe@etu.univ-smb.fr',
+    password: '123password',
+    type: 'Student',
+  },
+  {
     first_name: 'Alice',
     last_name: 'Berger',
     personal_email: 'alice@prisma.io',
@@ -39,6 +47,16 @@ const studentData: Prisma.StudentCreateInput[] = [
     user: {
       connect: {
         school_email:'willy.alaprod@etu.univ-lyon1.fr'
+      }
+    },
+  },
+   {
+    high_school: 'Colbert',
+    diploma: 'Baccalauréat Général, spécialités : HGGSP, HLP, NSI',
+    is_representative: true,
+    user: {
+      connect: {
+        school_email:'feyza.tinasteppe@etu.univ-smb.fr'
       }
     },
   },
@@ -286,12 +304,22 @@ const competencyData: Prisma.CompetencyCreateInput[] = [
   {
     name: "Réaliser",
     code: "C1",
-    description: "Développer — c’est-à-dire concevoir, coder, tester et intégrer — une solution informatique pour un client."
+    description: "Développer — c’est-à-dire concevoir, coder, tester et intégrer — une solution informatique pour un client.",
+    specializations:{
+      connect:{
+        code:"RA"
+      }
+    }
   },
   {
     name: "Optimiser",
     code: "C2",
-    description: "Proposer des applications informatiques optimisées en fonction de critères spécifiques : temps d’exécution, précision, consommation de ressources."
+    description: "Proposer des applications informatiques optimisées en fonction de critères spécifiques : temps d’exécution, précision, consommation de ressources.",
+    specializations:{
+      connect:{
+        code:"RA"
+      }
+    }
   },
   {
     name: "Administrer",
@@ -315,32 +343,32 @@ const competencyData: Prisma.CompetencyCreateInput[] = [
   },
 ]
 
-const specializationCompetencyData: Prisma.SpecializationCompetencyCreateInput[] = [
-  {
-    specialization:{
-      connect:{
-        code: "RA"
-      }
-    },
-    competency: {
-      connect: {
-        id: 1
-      }
-    }
-  },
-  {
-    specialization:{
-      connect:{
-        code: "RA"
-      }
-    },
-    competency: {
-      connect: {
-        id: 2
-      }
-    }
-  },
-]
+// const specializationCompetencyData: Prisma.SpecializationCompetencyCreateInput[] = [
+//   {
+//     specialization:{
+//       connect:{
+//         code: "RA"
+//       }
+//     },
+//     competency: {
+//       connect: {
+//         id: 1
+//       }
+//     }
+//   },
+//   {
+//     specialization:{
+//       connect:{
+//         code: "RA"
+//       }
+//     },
+//     competency: {
+//       connect: {
+//         id: 2
+//       }
+//     }
+//   },
+// ]
 
 const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
   {
@@ -746,7 +774,12 @@ const teacherClassModuleData: Prisma.TeacherClassModuleCreateInput[] = [
 
 const roleData: Prisma.RoleCreateInput[] = [
   {
-    name: "Responsable Pédagogique"
+    name: "Responsable Pédagogique",
+    users:{
+      connect:{
+        id:4
+      }
+    }
   },
   {
     name: "Secrétaire Pédagogique"
@@ -755,69 +788,84 @@ const roleData: Prisma.RoleCreateInput[] = [
 
 const permissionData: Prisma.PermissionCreateInput[] = [
   {
-    name: "Gestion campagnes"
-  },
-  {
-    name: "Import données"
-  },
-]
-
-const rolePermissionData: Prisma.RolePermissionCreateInput[] = [
-  {
-    role:{
+    name: "Gestion campagnes",
+    roles:{
       connect:{
-        id: 1
-      }
-    },
-    permission:{
-      connect:{
-        id: 1
+        id:1
       }
     }
   },
   {
-    role:{
+    name: "Import données",
+    roles:{
       connect:{
-        id: 2
+        id:2
       }
     },
-    permission:{
+    users:{
       connect:{
-        id: 2
+        id:4
       }
     }
   },
 ]
 
-const userRoleData: Prisma.UserRoleCreateInput[] = [
-  {
-    user:{
-      connect:{
-        id: 3
-      }
-    },
-    role:{
-      connect:{
-        id: 1
-      }
-    }
-  },
-]
+// const rolePermissionData: Prisma.RolePermissionCreateInput[] = [
+//   {
+//     role:{
+//       connect:{
+//         id: 1
+//       }
+//     },
+//     permission:{
+//       connect:{
+//         id: 1
+//       }
+//     }
+//   },
+//   {
+//     role:{
+//       connect:{
+//         id: 2
+//       }
+//     },
+//     permission:{
+//       connect:{
+//         id: 2
+//       }
+//     }
+//   },
+// ]
 
-const userPermissionData: Prisma.UserPermissionCreateInput[] = [
-  {
-    user:{
-      connect:{
-        id: 3
-      }
-    },
-    permission:{
-      connect:{
-        id: 2
-      }
-    }
-  },
-]
+// const userRoleData: Prisma.UserRoleCreateInput[] = [
+//   {
+//     user:{
+//       connect:{
+//         id: 3
+//       }
+//     },
+//     role:{
+//       connect:{
+//         id: 1
+//       }
+//     }
+//   },
+// ]
+
+// const userPermissionData: Prisma.UserPermissionCreateInput[] = [
+//   {
+//     user:{
+//       connect:{
+//         id: 3
+//       }
+//     },
+//     permission:{
+//       connect:{
+//         id: 2
+//       }
+//     }
+//   },
+// ]
 
 const alertData: Prisma.AlertCreateInput[] = [
   {
@@ -837,11 +885,24 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     name: "Choix parcours",
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
+    students:{
+      connect:[{
+        id:1
+      },
+      {
+        id:2
+      }]
+    }
   },
   {
     name: "S4 à l'étranger",
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
+    students:{
+      connect:{
+        id:1
+      }
+    }
   },
   {
     name: "Evaluation des expériences d'apprentissage",
@@ -849,22 +910,23 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     limit_date: new Date("2026-06-30"),
   },
 ]
+// refactor many2many
 
-const surveyStudentData: Prisma.SurveyStudentCreateInput[] = [
-  {
-    survey:{
-      connect:{
-        id:1
-      }
-    },
-    student:{
-      connect:{
-        id:1
-      }
-    },
+// const surveyStudentData: Prisma.SurveyStudentCreateInput[] = [
+//   {
+//     survey:{
+//       connect:{
+//         id:1
+//       }
+//     },
+//     student:{
+//       connect:{
+//         id:1
+//       }
+//     },
     
-  },
-]
+//   },
+// ]
 
 const questionData: Prisma.QuestionCreateInput[] = [
   {
@@ -968,6 +1030,26 @@ async function main() {
     console.log(`Created company with id: ${company.id}`)
   }
 
+    console.log(`-----------------------------------------------------`)
+  
+  console.log(`Department : `)
+  for (const d of demartmentData) {
+    const department = await prisma.department.create({
+      data: d,
+    })
+    console.log(`Created department with id: ${department.id}`)
+  }
+
+  console.log(`-----------------------------------------------------`)
+  
+  console.log(`Specializations : `)
+  for (const s of specializationData) {
+    const specialization = await prisma.specialization.create({
+      data: s,
+    })
+    console.log(`Created specialization with id: ${specialization.id}`)
+  }
+
   console.log(`-----------------------------------------------------`)
   
   console.log(`Competencies : `)
@@ -1008,15 +1090,17 @@ async function main() {
     console.log(`Created survey with id: ${survey.id}`)
   }
 
-  console.log(`-----------------------------------------------------`)
+  // refactor many2many
+
+  // console.log(`-----------------------------------------------------`)
   
-  console.log(`SurveyStudents : `)
-  for (const ss of surveyStudentData) {
-    const surveyStudent = await prisma.surveyStudent.create({
-      data: ss,
-    })
-    console.log(`Created surveyStudent with id: ${surveyStudent.id}`)
-  }
+  // console.log(`SurveyStudents : `)
+  // for (const ss of surveyStudentData) {
+  //   const surveyStudent = await prisma.surveyStudent.create({
+  //     data: ss,
+  //   })
+  //   console.log(`Created surveyStudent with id: ${surveyStudent.id}`)
+  // }
 
   console.log(`-----------------------------------------------------`)
   
@@ -1088,35 +1172,17 @@ async function main() {
     console.log(`Created WorkExperience with id: ${workExperience.id}`)
   }
 
-  console.log(`-----------------------------------------------------`)
-  
-  console.log(`Department : `)
-  for (const d of demartmentData) {
-    const department = await prisma.department.create({
-      data: d,
-    })
-    console.log(`Created department with id: ${department.id}`)
-  }
 
-  console.log(`-----------------------------------------------------`)
-  
-  console.log(`Specializations : `)
-  for (const s of specializationData) {
-    const specialization = await prisma.specialization.create({
-      data: s,
-    })
-    console.log(`Created specialization with id: ${specialization.id}`)
-  }
 
-  console.log(`-----------------------------------------------------`)
+  // console.log(`-----------------------------------------------------`)
   
-  console.log(`SpecializationCompetencies : `)
-  for (const s of specializationCompetencyData) {
-    const specializationCompetency = await prisma.specializationCompetency.create({
-      data: s,
-    })
-    console.log(`Created specializationCompetency with id: ${specializationCompetency.id}`)
-  }
+  // console.log(`SpecializationCompetencies : `)
+  // for (const s of specializationCompetencyData) {
+  //   const specializationCompetency = await prisma.specializationCompetency.create({
+  //     data: s,
+  //   })
+  //   console.log(`Created specializationCompetency with id: ${specializationCompetency.id}`)
+  // }
 
   console.log(`-----------------------------------------------------`)
   
@@ -1238,35 +1304,35 @@ async function main() {
     console.log(`Created permission with id: ${permission.id}`)
   }
 
-  console.log(`-----------------------------------------------------`)
+  // console.log(`-----------------------------------------------------`)
   
-  console.log(`RolePermissions : `)
-  for (const rp of rolePermissionData) {
-    const rolePermission = await prisma.rolePermission.create({
-      data: rp,
-    })
-    console.log(`Created rolePermission with id: ${rolePermission.id}`)
-  }
+  // console.log(`RolePermissions : `)
+  // for (const rp of rolePermissionData) {
+  //   const rolePermission = await prisma.rolePermission.create({
+  //     data: rp,
+  //   })
+  //   console.log(`Created rolePermission with id: ${rolePermission.id}`)
+  // }
 
-  console.log(`-----------------------------------------------------`)
+  // console.log(`-----------------------------------------------------`)
   
-  console.log(`UserRoles : `)
-  for (const ur of userRoleData) {
-    const userRole = await prisma.userRole.create({
-      data: ur,
-    })
-    console.log(`Created userRole with id: ${userRole.id}`)
-  }
+  // console.log(`UserRoles : `)
+  // for (const ur of userRoleData) {
+  //   const userRole = await prisma.userRole.create({
+  //     data: ur,
+  //   })
+  //   console.log(`Created userRole with id: ${userRole.id}`)
+  // }
 
-  console.log(`-----------------------------------------------------`)
+  // console.log(`-----------------------------------------------------`)
   
-  console.log(`UserPermissions : `)
-  for (const up of userPermissionData) {
-    const userPermission = await prisma.userPermission.create({
-      data: up,
-    })
-    console.log(`Created userPermission with id: ${userPermission.id}`)
-  }
+  // console.log(`UserPermissions : `)
+  // for (const up of userPermissionData) {
+  //   const userPermission = await prisma.userPermission.create({
+  //     data: up,
+  //   })
+  //   console.log(`Created userPermission with id: ${userPermission.id}`)
+  // }
 
   console.log(`Seeding finished.`)
 }
