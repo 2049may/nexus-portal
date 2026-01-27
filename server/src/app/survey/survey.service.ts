@@ -13,12 +13,15 @@ console.log(surveys)
   return surveys.map((survey: any) => surveyMapper(survey));
 };
 
-//! Y'A QUE LE GET ALL QUI MARCHE
-export const getSurveyById = async (id: number) => {
-  const existingSurvey = await prisma.survey.findFirst({
+export const getSurveysByStudentId = async (id: number) => {
+  const existingSurvey = await prisma.survey.findMany({
     where: {
-      id,
-    },
+      students:{
+        some:{
+          id:id
+        }
+      }
+    }
   });
 
   if (!existingSurvey) {

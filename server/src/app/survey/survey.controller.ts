@@ -1,10 +1,8 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import {
-    // createSurvey,
   getAllSurveys,
-  getSurveyById,
-  // updateSurvey,
   deleteSurvey,
+  getSurveysByStudentId,
 } from './survey.service';
 
 const router = Router();
@@ -12,8 +10,7 @@ const router = Router();
 /**
  * Get surveys
  * @route {GET} /surveys
- * @returns surveys: list of surveys
- * @returns surveyCount: number of surveys
+ * @returns list of surveys
  */
 router.get('/surveys', async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -25,18 +22,18 @@ router.get('/surveys', async (req: Request, res: Response, next: NextFunction) =
 });
 
 
-// Y'A QUE LE GET ALL QUI MARCHE
 
 /**
- * Get survey
+ * Get surveys
  * @route {GET} /survey/:id
- * @param id id of the survey
+ * @param id id of the student
+ * @returns list of surveys
  */
 router.get(
-  '/survey/:id',
+  '/surveys/student/:id',
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const result = await getSurveyById(+req.params.id);
+      const result = await getSurveysByStudentId(+req.params.id);
       res.json(result);
     } catch (error) {
       next(error);
