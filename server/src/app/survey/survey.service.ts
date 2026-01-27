@@ -28,9 +28,7 @@ export const getSurveysByStudentId = async (id: number) => {
     throw new HttpException(404, {});
   }
 
-  return {
-      survey: existingSurvey
-    };
+  return existingSurvey.map((survey: any) => surveyMapper(survey));
 };
 
 // export const createSurvey = async (survey: any) => {
