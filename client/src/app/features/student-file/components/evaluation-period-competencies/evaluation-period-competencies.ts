@@ -13,7 +13,7 @@ import { CompetencyModel } from '../../../../models/competency-model';
 export class EvaluationPeriodCompetencies {
   isCollapsed = false;
   @Input() period: CompetencyResultsModel[] = [];
-  @Input() competencies?: CompetencyModel[];
+  @Input() competencies: CompetencyModel[] | null = [];
   @Input() nbCompetencies: number = 0;
 
   toggleCollapse() {
