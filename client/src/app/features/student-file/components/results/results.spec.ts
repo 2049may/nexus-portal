@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AcademicBackground } from './academic-background';
+import { AcademicBackground } from './results';
 
 describe('AcademicBackground', () => {
   let component: AcademicBackground;
