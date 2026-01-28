@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EvaluationPeriod } from './evaluation-period';
+import { EvaluationPeriodResults } from './evaluation-period-results';
 
 describe('EvaluationPeriod', () => {
-  let component: EvaluationPeriod;
-  let fixture: ComponentFixture<EvaluationPeriod>;
+  let component: EvaluationPeriodResults;
+  let fixture: ComponentFixture<EvaluationPeriodResults>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EvaluationPeriod]
+      imports: [EvaluationPeriodResults]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EvaluationPeriod);
+    fixture = TestBed.createComponent(EvaluationPeriodResults);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
