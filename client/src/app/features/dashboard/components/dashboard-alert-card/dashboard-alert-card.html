@@ -11,11 +11,11 @@
   @if (!isCollapsed) {
     <div class="flex flex-col p-3 gap-4">
 
-      @for (alert of alerts; track alert.id) {
+      @for (alert of alerts$ | async; track alert.id) {
         <app-alert-item 
           [message]="alert.message"
           [type]="alert.type"
-          [redirectUrl]="alert.redirectUrl"
+          [redirectUrl]="alert.url"
         >
         </app-alert-item>
       }
