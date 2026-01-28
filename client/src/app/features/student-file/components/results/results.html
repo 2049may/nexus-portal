@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-4">
     @if (evaluationPeriodDetails$ | async; as table) {
       @for (period of table; track period.name) {
-        <app-evaluation-period [period]="period" />
+        <app-evaluation-period-results [period]="period" />
       }
     }
 </div>
