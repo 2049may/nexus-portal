@@ -366,3 +366,9 @@ model Alert {
   student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id Int?
 }
+
+enum AlertType {
+  Info
+  Warning
+  Critical
+}
