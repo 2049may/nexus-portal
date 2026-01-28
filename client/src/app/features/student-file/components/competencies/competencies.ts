@@ -13,7 +13,6 @@ import { EvaluationPeriodCompetencies } from '../evaluation-period-competencies/
   styleUrl: './competencies.css',
 })
 export class Competencies {
-  isCollapsed = false;
 
   competencies$!: Observable<CompetencyModel[]>;
   competencyResults$!: Observable<CompetencyResultsModel[]>;
@@ -34,7 +33,7 @@ export class Competencies {
     this.competencyResults$ = of<CompetencyResultsModel[]>([
       {
         type: 'AGGREGATE',
-        name: 'B.U.T. 1',
+        label: 'B.U.T. 1',
         year: 1,
         values: [
           { competencyId: 1, value: 12.9579 },
@@ -47,7 +46,7 @@ export class Competencies {
       },
       {
         type: 'AGGREGATE',
-        name: 'B.U.T. 2 R.A.',
+        label: 'B.U.T. 2 R.A.',
         year: 2,
         values: [
           { competencyId: 1, value: 9.905 },
@@ -60,7 +59,7 @@ export class Competencies {
       },
       {
         type: 'AGGREGATE',
-        name: 'B.U.T. 3 R.A.',
+        label: 'B.U.T. 3 R.A.',
         year: 3,
         values: [
           { competencyId: 1, value: null },
@@ -73,7 +72,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 1',
+        label: 'Semestre 1',
         year: 1,
         semester: 1,
         values: [
@@ -87,7 +86,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 2',
+        label: 'Semestre 2',
         year: 1,
         semester: 2,
         values: [
@@ -101,7 +100,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 3',
+        label: 'Semestre 3',
         year: 2,
         semester: 3,
         values: [
@@ -115,7 +114,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 4',
+        label: 'Semestre 4',
         year: 2,
         semester: 4,
         values: [
@@ -129,7 +128,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 5',
+        label: 'Semestre 5',
         year: 3,
         semester: 5,
         values: [
@@ -143,7 +142,7 @@ export class Competencies {
       },
       {
         type: 'SEMESTER',
-        name: 'Semestre 6',
+        label: 'Semestre 6',
         year: 3,
         semester: 6,
         values: [
@@ -190,11 +189,5 @@ export class Competencies {
         }
       });
     });
-
-    console.log(this.results);
-  }
-  
-  toggleCollapse() {
-    this.isCollapsed = !this.isCollapsed;
   }
 }

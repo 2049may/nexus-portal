@@ -1,20 +1,16 @@
 <div class="flex flex-col gap-4">
 
-    @for (row of period; track period) {
-
-    @if (row.type === 'AGGREGATE') {
-
     <div class="card">
 
         <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
             <div class="flex items-center">
                 <lucide-icon [name]="'file'" class="w-fit text-green" />
-                <h2 class="px-4">{{ row.name }}</h2>
+                <h2 class="px-4">{{ period[0].label }}</h2>
             </div>
             <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
         </div>
 
-        @if (isCollapsed === false) {
+        @if (!isCollapsed) {
         <table class="w-full text-center">
 
             <thead class="bg-white border-b border-border-grey">
@@ -30,8 +26,10 @@
 
             <tbody class="font-bold text-grey">
 
+                @for (row of period; track period) {
+
                 <tr [class]="lineTextStyle(row.type)">
-                    <th class="p-4 border-l border-r border-border-grey text-black">{{ row.name }}</th>
+                    <th class="p-4 border-l border-r border-border-grey text-black">{{ row.label }}</th>
                     @for (value of row.values; track value.competencyId) {
                     @let val = value.value;
                     <td [class]="cellStyle(row.type)">
@@ -39,23 +37,6 @@
                     </td>
                     }
                 </tr>
-
-                @for (rowTmp of period; track period) {
-
-                @if (rowTmp.type === 'SEMESTER' && rowTmp.year === row.year) {
-
-                <tr [class]="lineTextStyle(row.type)">
-                    <th class="p-4 border-l border-r border-border-grey text-black">{{ rowTmp.name }}</th>
-                    @for (value of rowTmp.values; track value.competencyId) {
-                    @let val = value.value;
-                    <td [class]="cellStyle(rowTmp.type)">
-                        <div [class]="valueStyle(rowTmp.type, val)">{{ val ?? 'N/A' }}</div>
-                    </td>
-                    }
-                </tr>
-
-                }
-
                 }
             </tbody>
 
@@ -64,7 +45,5 @@
 
 
     </div>
-    }
-    }
 
 </div>
