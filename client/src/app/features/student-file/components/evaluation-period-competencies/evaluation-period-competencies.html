@@ -4,10 +4,10 @@
 
         <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
             <div class="flex items-center">
-                <lucide-icon [name]="'file'" class="w-fit text-green" />
+                <lucide-icon [name]="'file'" class="w-fit text-blue" />
                 <h2 class="px-4">{{ period[0].label }}</h2>
             </div>
-            <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
+            <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
         </div>
 
         @if (!isCollapsed) {
