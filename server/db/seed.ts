@@ -823,7 +823,17 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Concert de l2b à Chatelet",
     url: "https://l2b-concerts.fr",
-    type: "rappel",
+    type: "info",
+    student:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    message: "Lock in !! 8 de moyenne t'abuses",
+    url: "",
+    type: "warning",
     student:{
       connect:{
         id:1
