@@ -14,7 +14,7 @@ export class AlertItem {
     readonly redirectUrl = input<string | undefined>(undefined);
     
     readonly icon = computed(() => {
-      switch (this.type()) {
+      switch (this.type().toLowerCase()) {
         case 'critical':
           return 'triangle-alert';
         case 'warning':
@@ -27,7 +27,7 @@ export class AlertItem {
     });
 
     readonly color = computed(() => {
-      switch (this.type()) {
+      switch (this.type().toLowerCase()) {
         case 'critical':
           return 'red';
         case 'warning':
