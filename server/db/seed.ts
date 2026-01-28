@@ -886,12 +886,9 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
     students:{
-      connect:[{
-        id:1
-      },
-      {
+      connect:{
         id:2
-      }]
+      }
     }
   },
   {
@@ -905,9 +902,17 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     }
   },
   {
-    name: "Evaluation des expériences d'apprentissage",
+    name: "Questionnaire confort salles de classe",
     type: "Optionnal",
     limit_date: new Date("2026-06-30"),
+    students:{
+      connect:[{
+        id:1
+      },
+      {
+        id:2
+      }]
+    }
   },
 ]
 // refactor many2many
@@ -938,6 +943,33 @@ const questionData: Prisma.QuestionCreateInput[] = [
       }
     }
   },
+  {
+    label: "Dans quelles salles avez vous étudié ?",
+    type: "MultiChoices",
+    survey:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    label: "A combien estimez vous votre confort dans les salles ?",
+    type: "SingleChoice",
+    survey:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    label: "Avez vous des suggestions ?",
+    type: "Free",
+    survey:{
+      connect:{
+        id:3
+      }
+    }
+  },
 ]
 
 const optionData: Prisma.OptionCreateInput[] = [
@@ -962,6 +994,90 @@ const optionData: Prisma.OptionCreateInput[] = [
     question:{
       connect:{
         id:1
+      }
+    }
+  },
+  {
+    label: "S1",
+    question:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "S2",
+    question:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "S3",
+    question:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "S4",
+    question:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "S5",
+    question:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "1",
+    question:{
+      connect:{
+        id:3
+      }
+    }
+  },
+
+  {
+    label: "2",
+    question:{
+      connect:{
+        id:3
+      }
+    }
+  },
+
+  {
+    label: "3",
+    question:{
+      connect:{
+        id:3
+      }
+    }
+  },
+
+  {
+    label: "4",
+    question:{
+      connect:{
+        id:3
+      }
+    }
+  },
+
+  {
+    label: "5",
+    question:{
+      connect:{
+        id:3
       }
     }
   },
