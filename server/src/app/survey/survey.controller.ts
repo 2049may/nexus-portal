@@ -3,6 +3,7 @@ import {
   getAllSurveys,
   deleteSurvey,
   getSurveysByStudentId,
+  getQuestionsBySurveyId,
 } from './survey.service';
 
 const router = Router();
@@ -24,7 +25,7 @@ router.get('/surveys', async (req: Request, res: Response, next: NextFunction) =
 
 
 /**
- * Get surveys
+ * Get surveys by student id
  * @route {GET} /survey/:id
  * @param id id of the student
  * @returns list of surveys
@@ -34,6 +35,24 @@ router.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const result = await getSurveysByStudentId(+req.params.id);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Get questions by survey id
+ * @route {GET} /survey/questions/:id
+ * @param id id of the survey
+ * @returns list of questions
+ */
+router.get(
+  '/surveys/questions/:id',
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await getQuestionsBySurveyId(+req.params.id);
       res.json(result);
     } catch (error) {
       next(error);
