@@ -360,7 +360,7 @@ model Alert {
   id    Int     @id @default(autoincrement())
   message String
   url String
-  type String
+  type AlertType
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)

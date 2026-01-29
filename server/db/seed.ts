@@ -1,5 +1,5 @@
 import { connect } from 'node:http2'
-import { PrismaClient, Prisma } from './generated/client'
+import { PrismaClient, Prisma, AlertType } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
@@ -834,7 +834,7 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Concert de l2b à Chatelet",
     url: "https://l2b-concerts.fr",
-    type: "info",
+    type: AlertType.Info,
     student:{
       connect:{
         id:1
@@ -844,7 +844,7 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Lock in !! 8 de moyenne t'abuses",
     url: "",
-    type: "warning",
+    type: AlertType.Warning,
     student:{
       connect:{
         id:1
@@ -854,7 +854,7 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Compétence C3 non validée, rendez-vous avec le responsable pédagogique obligatoire",
     url: "",
-    type: "critical",
+    type: AlertType.Critical,
     student:{
       connect:{
         id:1
@@ -864,7 +864,7 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Absence injustifiée",
     url: "",
-    type: "warning",
+    type: AlertType.Warning,
     student:{
       connect:{
         id:2
