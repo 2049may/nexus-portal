@@ -14,6 +14,6 @@ export class SidebarItem {
 
   readonly title = input.required<string>();
   readonly icon = input.required<string>();
-  readonly route? = input<string>();
+  readonly route = input.required<string>();
   // readonly active = input.required<boolean>();
 }
