@@ -1,14 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { AlertModel } from '../../models/alert-model';
+import { AlertModel } from '../../../models/alert-model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AlertService {
 
-  private apiUrl = 'http://localhost:3000/api/alerts';   
+  private apiUrl = 'http://localhost:3000/api/alerts'; 
 
   constructor(private http: HttpClient) {}
 
