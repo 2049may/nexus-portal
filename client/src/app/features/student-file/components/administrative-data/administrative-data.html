@@ -2,7 +2,7 @@
 
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
     <div class="flex items-center">
-      <lucide-icon [name]="'file'" class="w-fit text-blue" />
+      <lucide-icon [name]="'user-round'" class="w-fit text-blue" />
       <h2 class="px-4">Données administratives</h2>
     </div>
     <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
@@ -24,6 +24,16 @@
         <tr>
           <th class="w-1/5 p-4 font-bold">Baccalauréat</th>
           <td class="text-grey">{{ baccalaureate() }}</td>
+        </tr>
+
+        <tr>
+          <th class="w-1/5 p-4 font-bold">Mail étudiant</th>
+          <td class="text-grey">{{ eMail() }}</td>
+        </tr>
+
+        <tr>
+          <th class="w-1/5 p-4 font-bold">Code étudiant</th>
+          <td class="text-grey">{{ userCode() }}</td>
         </tr>
       </tbody>
     </table>

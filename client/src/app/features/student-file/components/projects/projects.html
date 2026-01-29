@@ -13,10 +13,11 @@
     <table class="w-full text-center">
         <thead class="bg-white border-b border-border-grey">
             <tr class="font-bold text-grey">
-                <th class="w-1/4 p-4 border-l border-r border-border-grey">PROJET</th>
-                <th class="w-1/4 p-4 border-l border-r border-border-grey">CREE LE</th>
-                <th class="w-1/4 p-4 border-l border-r border-border-grey">ROLE</th>
-                <th class="w-1/4 p-4 border-l border-r border-border-grey">ACCESSIBILITE</th>
+                <th class="w-1/5 p-4 border-l border-r border-border-grey">PROJET</th>
+                <th class="w-1/5 p-4 border-l border-r border-border-grey">CREE LE</th>
+                <th class="w-1/5 p-4 border-l border-r border-border-grey">ROLE</th>
+                <th class="w-1/5 p-4 border-l border-r border-border-grey">ACCESSIBILITE</th>
+                <th class="w-1/5 p-4 border-l border-r border-border-grey">LIEN GITLAB</th>
             </tr>
         </thead>
 
@@ -27,7 +28,7 @@
                 <td class="p-4 border-l border-r border-border-grey">{{ project.createdAt }}</td>
                 <td class="p-4 border-l border-r border-border-grey">
                     <div class="flex items-center justify-center gap-4">
-                        <div class="rounded-2xl px-2 bg-border-grey text-grey">{{ project.role}}</div>
+                        <div class="rounded-2xl px-2 bg-light-blue text-blue">{{ project.role}}</div>
                     </div>
                 </td>
                 <td class="p-4 border-l border-r border-border-grey">
@@ -36,6 +37,9 @@
                             {{ project.private ? 'Privé' : 'Public' }}
                         </div>
                     </div>
+                </td>
+                <td class="p-4 border-l border-r border-border-grey">
+                    <a href="{{ project.link }}"><lucide-icon [name]="'external-link'" class="mx-auto text-blue" /></a>
                 </td>
             </tr>
             }

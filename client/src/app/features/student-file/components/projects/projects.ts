@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { Observable, of } from 'rxjs';
-import { ProjectsModel } from '../../../../models/projects-model';
+import { ProjectModel } from '../../../../models/project-model';
 
 @Component({
   selector: 'app-projects',
@@ -13,7 +13,7 @@ import { ProjectsModel } from '../../../../models/projects-model';
 export class Projects {
   isCollapsed = false;
   
-  projects$!: Observable<ProjectsModel[]>;
+  projects$!: Observable<ProjectModel[]>;
   
   ngOnInit(): void {
     this.projects$ = of([
@@ -21,13 +21,15 @@ export class Projects {
         name: 'SAE Cursus Étudiant',
         role: 'Développeur',
         createdAt: '20/11/2025',
-        private: false
+        private: false,
+        link: 'https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git'
       },
       { 
         name: 'E-Portofolio',
         role: 'Propriétaire',
         createdAt: '19/02/2025',
-        private: false
+        private: false,
+        link: 'https://forge.univ-lyon1.fr/p2302844/portfolio.git'
       }
     ]);
   }
