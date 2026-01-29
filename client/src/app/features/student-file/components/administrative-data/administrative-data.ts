@@ -12,11 +12,15 @@ export class AdministrativeData {
   identity = signal<string>('');
   highSchool = signal<string>('');
   baccalaureate = signal<string>('');
+  eMail = signal<string>('');
+  userCode = signal<string>('');
 
   ngOnInit(): void {
     this.identity.set("Jean Dupont");
     this.highSchool.set("Lycée général Blaise Pascal");
     this.baccalaureate.set("Baccalauréat général | Spécialités : Mathématiques, NSI | Options : Théâtre");
+    this.eMail.set('jean.dupont@etu.univ-lyon1.fr');
+    this.userCode.set('p2302844');
   }
 
   toggleCollapse() {

@@ -2,7 +2,7 @@
 
     <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
         <div class="flex items-center">
-            <lucide-icon [name]="'workflow'" class="w-fit text-blue" />
+            <lucide-icon [name]="'briefcase-business'" class="w-fit text-blue" />
             <h2 class="px-4">Emplois Post-B.U.T.</h2>
         </div>
         <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
@@ -26,7 +26,11 @@
             <tr class="border-b border-border-grey">
                 <th class="p-4 border-l border-r border-border-grey text-black">{{ job.company }}</th>
                 <td class="p-4 border-l border-r border-border-grey">{{ job.post }}</td>
-                <td class="p-4 border-l border-r border-border-grey">{{ job.contract }}</td>
+                <td class="p-4 border-l border-r border-border-grey">
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="rounded-2xl px-2 bg-light-blue text-blue">{{ job.contract}}</div>
+                    </div>
+                </td>
                 <td class="p-4 border-l border-r border-border-grey">{{ job.startDate }}</td>
                 <td class="p-4 border-l border-r border-border-grey">{{ job.endDate }}</td>
             </tr>
