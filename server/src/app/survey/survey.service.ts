@@ -1,7 +1,7 @@
 import prisma from '../../client';
 import HttpException from '../http_exception/http-exception.model';
-import { Question } from "../../../db/generated/client";
-import { questionMapper, surveyMapper } from './survey.mapper';
+import { Option, Question, Survey } from "../../../db/generated/client";
+import { surveyMapper } from './survey.mapper';
 
 export const getAllSurveys = async () => {
   console.log("recherche des enquêtes");
@@ -11,7 +11,7 @@ export const getAllSurveys = async () => {
     },
   });
 console.log(surveys)
-  return surveys.map((survey: any) => surveyMapper(survey));
+  return surveys.map((survey: Survey) => surveyMapper(survey));
 };
 
 export const getSurveysByStudentId = async (id: number) => {
@@ -29,23 +29,65 @@ export const getSurveysByStudentId = async (id: number) => {
     throw new HttpException(404, {});
   }
 
-  return existingSurveys.map((survey: any) => surveyMapper(survey));
+  return existingSurveys.map((survey: Survey) => surveyMapper(survey));
 };
 
-export const getQuestionsBySurveyId = async (id: number) => {
-  const existingQuestions = await prisma.question.findMany({
+export const getOngoingSurveysByStudentId = async (studentId: number) => {
+  const surveys = await prisma.survey.findMany({
     where: {
-      survey:{
-          id:id
-      }
-    }
+      students: {
+        some: { id: studentId },
+      },
+      questions: {
+        none: {
+          responses: {
+            some: {
+              student_id: studentId,
+            },
+          },
+        },
+      },
+    },
   });
 
-  if (!existingQuestions) {
+  return surveys.map(surveyMapper);
+};
+
+
+export const getCompletedSurveysByStudentId = async (studentId: number) => {
+  const surveys = await prisma.survey.findMany({
+    where: {
+      students: {
+        some: { id: studentId },
+      },
+      questions: {
+        some: {
+          responses: {
+            some: {
+              student_id: studentId,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return surveys.map(surveyMapper);
+};
+
+
+export const getSurveyById = async (id: number) => {
+  const existingSurvey = await prisma.survey.findFirst({
+    where: {
+      id,
+    },
+  });
+
+  if (!existingSurvey) {
     throw new HttpException(404, {});
   }
 
-  return existingQuestions.map((question: Question) => questionMapper(question));
+  return existingSurvey;
 };
 
 // export const createSurvey = async (survey: any) => {
