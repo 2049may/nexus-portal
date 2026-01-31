@@ -1,0 +1,41 @@
+@if (question()?.type == 'SingleChoice'){
+  @for (stat of options(); track stat.label) {
+    <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
+          rounded-md overflow-hidden">
+
+<tbody class="text-grey bg-grey" [class.bg-grey]="stat.id != selectedOptionId()" [class.bg-black]="stat.id == selectedOptionId()">          
+          <tr class="border-b border-border-grey">
+            <th class="p-4 border-l border-r border-border-grey " [class.text-black]="stat.id != selectedOptionId()" [class.text-grey]="stat.id == selectedOptionId()" (click)="!readonly && selectOption(stat)">{{ stat.label }}</th>
+          </tr>
+      </tbody>
+    </table>
+  }
+}
+@else if ((question()?.type == 'MultiChoices')) {
+    @for (stat of options(); track stat.label) {
+      <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
+            rounded-md overflow-hidden">
+
+        <tbody class="text-grey bg-grey" [class.bg-grey]="!selectedOptionIds().includes(stat.id)" [class.bg-black]="selectedOptionIds().includes(stat.id)">          
+            <tr class="border-b border-border-grey">
+              <th class="p-4 border-l border-r border-border-grey" [class.text-black]="!selectedOptionIds().includes(stat.id)" [class.text-grey]="selectedOptionIds().includes(stat.id)" (click)="!readonly && selectOption(stat)">{{ stat.label }}</th>
+            </tr>
+        </tbody>
+      </table>
+  }
+}
+@else {
+  <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
+            rounded-md overflow-hidden">
+
+        <tbody class="text-grey">
+            <tr class="border-b border-border-grey">
+              <th >
+                <input type="text" class="w-full p-4 border-2 border-solid border-black text-black" [disabled]="readonly()" [value]="freeText()">
+              </th>
+            </tr>
+        </tbody>
+  </table>
+}
+
+

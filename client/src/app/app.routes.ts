@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { StudentFilePage } from './features/student-file/student-file-page/student-file-page';
 import { Dashboard } from './features/dashboard/dashboard';
-import { StudentSurvey } from './features/student-survey/student-survey';
+import { StudentSurvey } from './features/student-survey/student-survey-page/student-survey-page';
+import { StudentSurveyAnswer } from './features/student-survey/student-survey-answer-page/student-survey-answer-page';
 
 export const routes: Routes = [
     {
@@ -17,6 +18,11 @@ export const routes: Routes = [
     {
         path: 'student-survey',
         component: StudentSurvey,
+        title: 'Enquêtes Étudiant'
+    },
+    {
+        path: 'student-survey-answer/:id/:readonly',
+        component: StudentSurveyAnswer,
         title: 'Enquêtes Étudiant'
     }
 ];

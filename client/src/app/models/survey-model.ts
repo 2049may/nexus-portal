@@ -1,4 +1,4 @@
-export interface OngoingSurveyModel {
+export interface SurveyModel {
     id: number;
     name: string;
     limit_date: Date;
