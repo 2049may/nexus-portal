@@ -1,5 +1,5 @@
 export interface SurveyModel {
-    id: number;
+    id?: number;
     name: string;
     limit_date: Date;
     type: 'optionnal' | 'mandatory';

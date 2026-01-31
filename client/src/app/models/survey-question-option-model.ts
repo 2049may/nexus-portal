@@ -1,4 +1,4 @@
 export interface SurveyQuestionOptionModel {
-    id: number;
+    id?: number;
     label: string;
 }
