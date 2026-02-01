@@ -362,7 +362,7 @@ model Alert {
   id    Int     @id @default(autoincrement())
   message String
   url String
-  type String
+  type AlertType
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   student   Student? @relation(fields: [student_id], references: [id], onDelete: Cascade)
@@ -436,4 +436,10 @@ model Response {
   option_id  Int?
   student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
   student_id  Int?
+}
+
+enum AlertType {
+  Info
+  Warning
+  Critical
 }

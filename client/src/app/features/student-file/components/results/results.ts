@@ -4,12 +4,12 @@ import { Absences } from '../absences/absences';
 import { Competencies } from "../competencies/competencies";
 import { map, Observable, of } from 'rxjs';
 import { EvaluationPeriodDetailsModel } from '../../../../models/evaluation-period-details-model';
-import { EvaluationPeriod } from '../evaluation-period/evaluation-period';
+import { EvaluationPeriodResults } from '../evaluation-period-results/evaluation-period-results';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-results',
-  imports: [LucideAngularModule, CommonModule, EvaluationPeriod],
+  imports: [LucideAngularModule, CommonModule, EvaluationPeriodResults],
   templateUrl: './results.html',
   styleUrl: './results.css',
 })

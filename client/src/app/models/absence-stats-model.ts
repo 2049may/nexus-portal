@@ -1,5 +1,8 @@
 export interface AbsenceStatsModel {
-    label: string;
+    type: 'SEMESTER' | 'AGGREGATE',
+    label: string,
+    year: number,
+    semester?: number,
     totalHours: number;
     absenceHours: number;
     absenceCount: number;

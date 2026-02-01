@@ -4,10 +4,11 @@ import { LucideAngularModule } from 'lucide-angular';
 import { Internships } from '../internships/internships';
 import { Apprenticeships } from '../apprenticeships/apprenticeships';
 import { Projects } from '../projects/projects';
+import { Jobs } from '../jobs/jobs';
 
 @Component({
   selector: 'app-professional-background',
-  imports: [LucideAngularModule, CommonModule, Internships, Apprenticeships, Projects],
+  imports: [LucideAngularModule, CommonModule, Internships, Apprenticeships, Projects, Jobs],
   templateUrl: './professional-background.html',
   styleUrl: './professional-background.css',
 })

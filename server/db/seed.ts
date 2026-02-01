@@ -1,5 +1,5 @@
 import { connect } from 'node:http2'
-import { PrismaClient, Prisma } from './generated/client'
+import { PrismaClient, Prisma, AlertType } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
@@ -27,7 +27,8 @@ const userData: Prisma.UserCreateInput[] = [
     last_name: 'Berger',
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
-    password: '123azerty'
+    password: '123azerty',
+    type: 'Student'
   },
   {
     first_name: 'Rayan',
@@ -60,6 +61,16 @@ const studentData: Prisma.StudentCreateInput[] = [
       }
     },
   },
+  {
+    high_school: 'Henri IV',
+    diploma: 'Baccalauréat Général, spécialités : Numérique et Sciences Informatiques, Mathématiques, options : Mathématiques Expertes',
+    is_representative: false,
+    user: {
+      connect: {
+        school_email:'alice.berger@etu.univ-lyon1.fr'
+      }
+    },
+  }
 ]
 
 const teacherData: Prisma.TeacherCreateInput[] = [
@@ -871,13 +882,43 @@ const alertData: Prisma.AlertCreateInput[] = [
   {
     message: "Concert de l2b à Chatelet",
     url: "https://l2b-concerts.fr",
-    type: "rappel",
+    type: AlertType.Info,
     student:{
       connect:{
         id:1
       }
     }
   },
+  {
+    message: "Lock in !! 8 de moyenne t'abuses",
+    url: "",
+    type: AlertType.Warning,
+    student:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    message: "Compétence C3 non validée, rendez-vous avec le responsable pédagogique obligatoire",
+    url: "",
+    type: AlertType.Critical,
+    student:{
+      connect:{
+        id:1
+      }
+    },
+  },
+  {
+    message: "Absence injustifiée",
+    url: "",
+    type: AlertType.Warning,
+    student:{
+      connect:{
+        id:2
+      }
+    },
+  }
 ]
 
 const surveyData: Prisma.SurveyCreateInput[] = [

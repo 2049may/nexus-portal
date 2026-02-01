@@ -1,0 +1,47 @@
+<div class="flex flex-col gap-4">
+
+    <div class="card">
+
+        <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+            <div class="flex items-center">
+                <lucide-icon [name]="'file'" class="w-fit text-blue" />
+                <h2 class="px-4">{{ period[0].label }}</h2>
+            </div>
+            <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+        </div>
+
+        @if (!isCollapsed) {
+        <table class="w-full text-center">
+
+            <thead class="bg-white border-b border-border-grey">
+                <tr class="font-bold text-grey">
+                <th class="w-1/3"></th>
+                <th class="w-1/3 p-4 border-l border-r border-border-grey">PART ABSENCES (VOLUME ABSENCES / VOLUME TOTAL)</th>
+                <th class="w-1/3 p-4 border-l border-r border-border-grey">NOMBRE ABSENCES</th>
+                </tr>
+            </thead>
+
+            <tbody class="font-bold text-grey">
+                @for (stat of period; track stat.label) {
+                <tr class="border-b border-border-grey">
+                    <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.label }}</th>
+                    <td class="p-4 border-l border-r border-border-grey text-black" [class]="absenceRateColor(stat.label, stat.absenceRate)">
+                    {{ stat.absenceRate | number:'1.2-2' }}% ({{ stat.absenceHours }}h / {{ stat.totalHours }}h)
+                    </td>
+                    <td class="p-4 border-l border-r border-border-grey flex items-center justify-center gap-4">
+                    {{ stat.absenceCount }}
+                    <div class="rounded-2xl px-2" [class]="unjustifiedAbsenceCountColor(stat.label, stat.unjustifiedAbsenceCount)">
+                        {{ stat.unjustifiedAbsenceCount }} Non just.
+                    </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+
+        </table>
+        }
+
+
+    </div>
+
+</div>

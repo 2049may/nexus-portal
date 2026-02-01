@@ -1,46 +1,6 @@
-<div class="card">
-
-  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
-    <div class="flex items-center">
-      <lucide-icon [name]="'file'" class="w-fit text-green" />
-      <h2 class="px-4">Compétences</h2>
-    </div>
-    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
-  </div>
-
-  @if (!isCollapsed) {
-
-    @if (competencyResults$ | async; as table) {
-
-      <table class="w-full text-center">
-
-        <thead class="bg-white border-b border-border-grey">
-          <tr class="font-bold text-grey">
-            <th class="w-1/{{ nbCompetencies()+1 }}"></th>
-            @for (competency of table.competencies; track competency.id) {
-              <th class="w-1/{{ nbCompetencies()+1 }} p-4 border-l border-r border-border-grey">
-                {{ competency.label }}
-              </th>
-            }
-          </tr>
-        </thead>
-
-        <tbody class="font-bold text-grey">
-
-          @for (row of table.rows; track row.id) {
-            <tr [class]="lineTextStyle(row.type)">
-              <th class="p-4 border-l border-r border-border-grey text-black">{{ row.label }}</th>
-              @for (competency of table.competencies; track competency.id) {
-                @let value = getValue(row, competency.id);
-                <td [class]="cellStyle(row.type)"><div [class]="valueStyle(row.type, value)">{{ value ?? 'N/A' }}</div></td>
-              }
-            </tr>
-          }
-
-        </tbody>
-      </table>
-
-    }
+<div class="flex flex-col gap-4">
+  @for (row of results; track results) {
+    <app-evaluation-period-competencies [period]="row" [competencies]="competencies$ | async" [nbCompetencies]="nbCompetencies()" />
   }
-
 </div>
+  

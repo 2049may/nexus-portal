@@ -4,12 +4,12 @@ import { LucideAngularModule } from 'lucide-angular';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-evaluation-period',
+  selector: 'app-evaluation-period-results',
   imports: [LucideAngularModule, CommonModule],
-  templateUrl: './evaluation-period.html',
-  styleUrl: './evaluation-period.css',
+  templateUrl: './evaluation-period-results.html',
+  styleUrl: './evaluation-period-results.css',
 })
-export class EvaluationPeriod {
+export class EvaluationPeriodResults {
   isCollapsed = false;
   @Input() period?: EvaluationPeriodDetailsModel;
   nbTeachingUnits = signal<number>(0);

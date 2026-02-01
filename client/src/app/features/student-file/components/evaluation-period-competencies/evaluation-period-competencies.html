@@ -1,0 +1,49 @@
+<div class="flex flex-col gap-4">
+
+    <div class="card">
+
+        <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+            <div class="flex items-center">
+                <lucide-icon [name]="'file'" class="w-fit text-blue" />
+                <h2 class="px-4">{{ period[0].label }}</h2>
+            </div>
+            <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+        </div>
+
+        @if (!isCollapsed) {
+        <table class="w-full text-center">
+
+            <thead class="bg-white border-b border-border-grey">
+                <tr class="font-bold text-grey">
+                    <th class="w-1/{{ nbCompetencies + 1 }}"></th>
+                    @for (competency of competencies; track competency.id) {
+                    <th class="w-1/{{ nbCompetencies + 1 }} p-4 border-l border-r border-border-grey">
+                        {{ competency.code }}
+                    </th>
+                    } 
+                </tr>
+            </thead>
+
+            <tbody class="font-bold text-grey">
+
+                @for (row of period; track period) {
+
+                <tr [class]="lineTextStyle(row.type)">
+                    <th class="p-4 border-l border-r border-border-grey text-black">{{ row.label }}</th>
+                    @for (value of row.values; track value.competencyId) {
+                    @let val = value.value;
+                    <td [class]="cellStyle(row.type)">
+                        <div [class]="valueStyle(row.type, val)">{{ val ?? 'N/A' }}</div>
+                    </td>
+                    }
+                </tr>
+                }
+            </tbody>
+
+        </table>
+        }
+
+
+    </div>
+
+</div>

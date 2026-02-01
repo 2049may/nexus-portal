@@ -1,7 +1,11 @@
+import { AlertType } from '@server/db/generated/enums';
+
 export interface AlertModel {
     id: number;
     message: string;
-    type: string;
-    date: Date;
-    redirectUrl?: string;
+    url?: string;
+    type: AlertType;
+    created_at: Date;
+    updated_at: Date;
+    student_id?: number;
 }

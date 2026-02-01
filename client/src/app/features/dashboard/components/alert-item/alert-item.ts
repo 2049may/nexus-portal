@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { COLOR_MAP } from '../../../../shared/color-map';
 import { LucideAngularModule } from "lucide-angular";
+import { AlertType } from '@server/db/generated/enums';
 
 @Component({
   selector: 'app-alert-item',
@@ -14,12 +15,12 @@ export class AlertItem {
     readonly redirectUrl = input<string | undefined>(undefined);
     
     readonly icon = computed(() => {
-      switch (this.type()) {
-        case 'critical':
+      switch (this.type().toLowerCase()) {
+        case AlertType.Critical:
           return 'triangle-alert';
-        case 'warning':
+        case AlertType.Warning:
           return 'triangle-alert';
-        case 'info':
+        case AlertType.Info:
           return 'circle-alert';
         default:
           return 'circle-alert';
@@ -27,7 +28,7 @@ export class AlertItem {
     });
 
     readonly color = computed(() => {
-      switch (this.type()) {
+      switch (this.type().toLowerCase()) {
         case 'critical':
           return 'red';
         case 'warning':

@@ -51,7 +51,8 @@
     }
 
     .tabs-container {
-        @apply flex flex-row justify-between items-center gap-4;
+        /* @apply flex flex-row justify-between items-center gap-4; */
+        @apply grid grid-cols-[auto_auto_auto_auto] gap-4;
         @apply p-6 bg-white rounded-2xl border-b border-solid border-border-grey shadow-md ;
         @apply font-bold text-xl;
         @apply select-none;
@@ -73,7 +74,14 @@
         @apply bg-border-grey transition-all duration-300;
     }
 
+    app-sidebar-item span {
+        @apply text-gray-300 hover:bg-gray-800 hover:text-white cursor-pointer transition-colors;
+    }
 
+    app-sidebar-item.active-nav span,
+    app-sidebar-item a.active-nav span {
+        @apply bg-[#141F3B] text-blue; /* plutot 60a5fa pour le texte ? c'est trop foncé imo*/
+    }
     
 }
 
