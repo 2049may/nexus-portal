@@ -928,7 +928,7 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     limit_date: new Date("2026-06-30"),
     students:{
       connect:{
-        id:2
+        id:1
       }
     }
   },
@@ -985,7 +985,7 @@ const questionData: Prisma.QuestionCreateInput[] = [
     }
   },
   {
-    label: "Dans quelles salles avez vous étudié ?",
+    label: "Quel Dans quelles salles avez vous étudié ?",
     type: "MultiChoices",
     survey:{
       connect:{
@@ -1008,6 +1008,24 @@ const questionData: Prisma.QuestionCreateInput[] = [
     survey:{
       connect:{
         id:3
+      }
+    }
+  },
+  {
+    label: "Souhaitez vous effectuer votre S4 à l'étranger ?",
+    type: "SingleChoice",
+    survey:{
+      connect:{
+        id:2
+      }
+    }
+  },
+  {
+    label: "Si oui, quels pays envisagez vous ?",
+    type: "MultiChoices",
+    survey:{
+      connect:{
+        id:2
       }
     }
   },
@@ -1086,7 +1104,6 @@ const optionData: Prisma.OptionCreateInput[] = [
       }
     }
   },
-
   {
     label: "2",
     question:{
@@ -1095,7 +1112,6 @@ const optionData: Prisma.OptionCreateInput[] = [
       }
     }
   },
-
   {
     label: "3",
     question:{
@@ -1104,7 +1120,6 @@ const optionData: Prisma.OptionCreateInput[] = [
       }
     }
   },
-
   {
     label: "4",
     question:{
@@ -1113,12 +1128,75 @@ const optionData: Prisma.OptionCreateInput[] = [
       }
     }
   },
-
   {
     label: "5",
     question:{
       connect:{
         id:3
+      }
+    }
+  },
+  {
+    label: "Oui",
+    question:{
+      connect:{
+        id:5
+      }
+    }
+  },
+  {
+    label: "Non",
+    question:{
+      connect:{
+        id:5
+      }
+    }
+  },
+  {
+    label: "Royaume-Uni",
+    question:{
+      connect:{
+        id:6
+      }
+    }
+  },
+  {
+    label: "Irlande",
+    question:{
+      connect:{
+        id:6
+      }
+    }
+  },
+  {
+    label: "Pays-Bas",
+    question:{
+      connect:{
+        id:6
+      }
+    }
+  },
+  {
+    label: "Etats-Unis",
+    question:{
+      connect:{
+        id:6
+      }
+    }
+  },
+  {
+    label: "Singapour",
+    question:{
+      connect:{
+        id:6
+      }
+    }
+  },
+  {
+    label: "Taiwan",
+    question:{
+      connect:{
+        id:6
       }
     }
   },
