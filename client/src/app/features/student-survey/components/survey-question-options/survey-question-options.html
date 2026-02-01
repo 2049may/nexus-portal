@@ -1,11 +1,21 @@
 @if (question()?.type == 'SingleChoice'){
   @for (stat of options(); track stat.label) {
-    <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
+    <table class="w-1/2 m-4 mx-auto border-separate border-spacing-0 
           rounded-md overflow-hidden">
 
 <tbody class="text-grey bg-grey" [class.bg-grey]="stat.id != selectedOptionId()" [class.bg-black]="stat.id == selectedOptionId()">          
           <tr class="border-b border-border-grey">
-            <th class="p-4 border-l border-r border-border-grey " [class.text-black]="stat.id != selectedOptionId()" [class.text-grey]="stat.id == selectedOptionId()" (click)="!readonly && selectOption(stat)">{{ stat.label }}</th>
+            <th>
+              <button
+                class="w-full btn btn-soft btn-primary"
+                [class.btn-active]="stat.id == selectedOptionId()"
+                [class.pointer-events-none]="readonly()"
+                [class.cursor-default]="readonly()"
+                (click)="selectOption(stat)"
+              >
+              {{ stat.label }}
+              </button>
+            </th>
           </tr>
       </tbody>
     </table>
@@ -13,25 +23,34 @@
 }
 @else if ((question()?.type == 'MultiChoices')) {
     @for (stat of options(); track stat.label) {
-      <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
+      <table class="w-1/2 m-4 mx-auto border-separate border-spacing-0 
             rounded-md overflow-hidden">
 
-        <tbody class="text-grey bg-grey" [class.bg-grey]="!selectedOptionIds().includes(stat.id)" [class.bg-black]="selectedOptionIds().includes(stat.id)">          
+        <tbody class="text-grey bg-grey">          
             <tr class="border-b border-border-grey">
-              <th class="p-4 border-l border-r border-border-grey" [class.text-black]="!selectedOptionIds().includes(stat.id)" [class.text-grey]="selectedOptionIds().includes(stat.id)" (click)="!readonly && selectOption(stat)">{{ stat.label }}</th>
+              <th>
+                <button
+                  class="w-full btn btn-soft btn-primary"
+                  [class.btn-active]="selectedOptionIds().includes(stat.id!)"
+                  [class.pointer-events-none]="readonly()"
+                  [class.cursor-default]="readonly()"
+                  (click)="selectOption(stat)"
+                >
+                {{ stat.label }}
+                </button>
+              </th>
             </tr>
         </tbody>
       </table>
   }
 }
 @else {
-  <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
-            rounded-md overflow-hidden">
+  <table class="w-96/100 m-4 mx-auto rounded-md ">
 
         <tbody class="text-grey">
-            <tr class="border-b border-border-grey">
+            <tr class="border-border-grey">
               <th >
-                <input type="text" class="w-full p-4 border-2 border-solid border-black text-black" [disabled]="readonly()" [value]="freeText()">
+                <input type="text" placeholder="Votre réponse" class="input" [disabled]="readonly()" [value]="freeText()" (input)="onFreeTextChange($any($event.target).value)" [class.text-center]="readonly()">
               </th>
             </tr>
         </tbody>

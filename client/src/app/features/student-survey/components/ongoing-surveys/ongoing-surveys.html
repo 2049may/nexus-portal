@@ -27,16 +27,10 @@
             <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.type }}</td>
             <td class="p-4 border-l border-r border-border-grey">
-              <!-- <a
-              [routerLink]="['/student-survey-response', stat.id]"
-              class="text-blue-600 hover:underline cursor-pointer"
-            >
-              Répondre
-            </a> -->
-            <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="text-blue-600 hover:underline cursor-pointer">
-              Répondre
-            </a>
-          </td>
+              <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="btn btn-info">
+                Répondre
+              </a>
+            </td>
 
           </tr>
         }

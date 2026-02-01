@@ -25,7 +25,7 @@
             <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.name }}</th>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
             <td class="p-4 border-l border-r border-border-grey">
-            <a [routerLink]="['/student-survey-answer', stat.id, 'true']" class="text-blue-600 hover:underline cursor-pointer">
+            <a [routerLink]="['/student-survey-answer', stat.id, 'true']" class="btn btn-info">
               Consulter réponse
             </a>
           </td>

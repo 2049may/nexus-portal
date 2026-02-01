@@ -1,41 +1,78 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, effect } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
-import { Observable, of, pipe, take } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { SurveyModel } from '../../../../models/survey-model';
-import { SurveyService } from '../../../../core/services/survey-service';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SurveyQuestionModel } from '../../../../models/survey-question-model';
 import { SurveyQuestionOptions } from "../survey-question-options/survey-question-options";
+import { QuestionService } from '../../../../core/services/question-service';
+import { SurveyService } from '../../../../core/services/survey-service';
+import { SurveyQuestionResponseModel } from '../../../../models/survey-question-response-model';
+import { ResponseService } from '../../../../core/services/response-service';
 
 @Component({
   selector: 'app-survey-questions',
-  imports: [RouterLink, LucideAngularModule, CommonModule, SurveyQuestionOptions],
+  imports: [LucideAngularModule, CommonModule, SurveyQuestionOptions],
   templateUrl: './survey-questions.html',
   styleUrl: './survey-questions.css',
 })
-
 export class SurveyQuestions {
   isCollapsed = false;
 
-  private surveyId: number | null = null;
+  private router = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
+  private surveyService = inject(SurveyService);
+  private questionService = inject(QuestionService);
+  private responseService = inject(ResponseService);
+
+  surveyId = signal<number | null>(null);
+  readonly = signal(false);
   survey$!: Observable<SurveyModel>;
   surveyQuestions$!: Observable<SurveyQuestionModel[]>;
-  private surveyService = inject(SurveyService);
-  readonly = signal(false);
+  allResponses = signal<Record<number, SurveyQuestionResponseModel[]>>({});
 
-  constructor(private activatedRoute: ActivatedRoute) {}
+  constructor() {
+    effect(() => {
+      this.activatedRoute.paramMap.subscribe(params => {
+        const id = +params.get('id')!;
+        this.surveyId.set(id);
+        this.readonly.set(params.get('readonly') === 'true');
+      });
+    });
 
+    effect(() => {
+      const id = this.surveyId();
+      if (id !== null) {
+        this.survey$ = this.surveyService.GetSurveyById(id);
+        this.surveyQuestions$ = this.questionService.GetQuestionsBySurveyId(id);
 
-  ngOnInit(): void {
-    this.activatedRoute.paramMap.subscribe((params) => {
-            this.surveyId = +params.get('id')!; // on arrive ici uniquement après avoir cliqué sur répondre à un sondage donc on l'aura toujours.
-            this.readonly.set(params.get('readonly') == 'true');
-        });
-    
-    this.survey$ = this.surveyService.GetSurveyById(this.surveyId);
-    this.surveyQuestions$ = this.surveyService.GetQuestionsBySurveyId(this.surveyId);
-    this.surveyQuestions$.subscribe(pipe(value => console.log(value)))
+        this.surveyQuestions$.subscribe(value => console.log(value));
+      }
+    });
   }
 
+  answerSurvey(responses: SurveyQuestionResponseModel[]): void {
+    const requests = responses.map(response =>
+      this.responseService.AddResponse(response)
+    );
+
+    forkJoin(requests).subscribe({
+      next: () => {
+        this.router.navigate(['/student-survey']);
+      },
+    });
+  }
+
+  onQuestionResponsesChange(questionId: number, responses: SurveyQuestionResponseModel[]) {
+    this.allResponses.update(current => ({
+      ...current,
+      [questionId]: responses
+    }));
+  }
+
+  submitSurvey() {
+    const responses = Object.values(this.allResponses()).flat();
+    this.answerSurvey(responses);
+  }
 }

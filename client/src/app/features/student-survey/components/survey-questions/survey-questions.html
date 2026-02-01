@@ -1,14 +1,13 @@
 <div class="card ">
 
-  <div class="card-title cursor-pointer justify-center" [class.rounded-2xl]="isCollapsed">
+  <div class="card-title cursor-pointer justify-center">
     <div class="flex items-center ">
       <h2 class="px-4 ">{{ (survey$ | async)?.name }}</h2>
     </div>
   </div>
 
-  @if (!isCollapsed) {
 
-        @for (stat of surveyQuestions$ | async; track stat.label) {
+  @for (stat of surveyQuestions$ | async; track stat.label) {
     <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
          rounded-md overflow-hidden">
       <thead class="bg-white border-b border-border-grey ">
@@ -17,11 +16,16 @@
         </tr>
       </thead>
 
-      <app-survey-question-options [question]="stat" [readonly]="readonly()"/>
+      <app-survey-question-options [question]="stat" [readonly]="readonly()" (responsesChange)="onQuestionResponsesChange(stat.id!, $event)"/>
     </table>
-        }
+  }
 
-    <p class="w-full justify-center">valider le formulaire</p>
+  @if (!readonly()) {
+    <div class="flex justify-center">
+      <a class="btn btn-soft btn-wide btn-success" (click)="submitSurvey()">
+        valider le formulaire
+      </a>
+    </div> 
   }
 
 </div>
