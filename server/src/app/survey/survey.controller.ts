@@ -3,7 +3,11 @@ import {
   getAllSurveys,
   deleteSurvey,
   getSurveysByStudentId,
+  getSurveyById,
+  getOngoingSurveysByStudentId,
+  getCompletedSurveysByStudentId,
 } from './survey.service';
+import { getCompileCacheDir } from 'module';
 
 const router = Router();
 
@@ -24,7 +28,7 @@ router.get('/surveys', async (req: Request, res: Response, next: NextFunction) =
 
 
 /**
- * Get surveys
+ * Get surveys by student id
  * @route {GET} /survey/:id
  * @param id id of the student
  * @returns list of surveys
@@ -34,6 +38,57 @@ router.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const result = await getSurveysByStudentId(+req.params.id);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Get ongoing surveys by student id
+ * @route {GET} /survey/ongoing/student/:id
+ * @param id id of the student
+ * @returns list of surveys
+ */
+router.get(
+  '/surveys/ongoing/student/:id',
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await getOngoingSurveysByStudentId(+req.params.id);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Get completed surveys by student id
+ * @route {GET} /surveys/completed/student/:id
+ * @param id id of the student
+ * @returns list of surveys
+ */
+router.get(
+  '/surveys/completed/student/:id',
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await getCompletedSurveysByStudentId(+req.params.id);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Get survey
+ * @route {GET} /survey/:id
+ * @param id id of the survey
+ */
+router.get('/survey/:id', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await getSurveyById(+req.params.id);
       res.json(result);
     } catch (error) {
       next(error);

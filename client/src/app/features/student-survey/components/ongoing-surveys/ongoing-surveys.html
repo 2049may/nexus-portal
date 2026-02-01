@@ -2,10 +2,10 @@
 
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
     <div class="flex items-center">
-      <lucide-icon [name]="'file'" class="w-fit text-green" />
+      <lucide-icon [name]="'file'" class="w-fit text-orange" />
       <h2 class="px-4">Enquêtes en cours</h2>
     </div>
-    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-green" />
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-orange" />
   </div>
 
   @if (!isCollapsed) {
@@ -21,12 +21,17 @@
       </thead>
 
       <tbody class="font-bold text-grey">
-        @for (stat of ongoingSurveys$ | async; track stat.name) {
+        @for (stat of surveys(); track stat.name) {
           <tr class="border-b border-border-grey">
             <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.name }}</th>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.type }}</td>
-            <td class="p-4 border-l border-r border-border-grey">Répondre</td>
+            <td class="p-4 border-l border-r border-border-grey">
+              <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="btn btn-info">
+                Répondre
+              </a>
+            </td>
+
           </tr>
         }
       </tbody>

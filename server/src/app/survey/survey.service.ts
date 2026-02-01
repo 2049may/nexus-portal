@@ -1,6 +1,7 @@
 import prisma from '../../client';
-import surveyMapper from './survey.mapper';
 import HttpException from '../http_exception/http-exception.model';
+import { Option, Question, Survey } from "../../../db/generated/client";
+import { surveyMapper } from './survey.mapper';
 
 export const getAllSurveys = async () => {
   console.log("recherche des enquêtes");
@@ -10,11 +11,11 @@ export const getAllSurveys = async () => {
     },
   });
 console.log(surveys)
-  return surveys.map((survey: any) => surveyMapper(survey));
+  return surveys.map((survey: Survey) => surveyMapper(survey));
 };
 
 export const getSurveysByStudentId = async (id: number) => {
-  const existingSurvey = await prisma.survey.findMany({
+  const existingSurveys = await prisma.survey.findMany({
     where: {
       students:{
         some:{
@@ -24,11 +25,69 @@ export const getSurveysByStudentId = async (id: number) => {
     }
   });
 
+  if (!existingSurveys) {
+    throw new HttpException(404, {});
+  }
+
+  return existingSurveys.map((survey: Survey) => surveyMapper(survey));
+};
+
+export const getOngoingSurveysByStudentId = async (studentId: number) => {
+  const surveys = await prisma.survey.findMany({
+    where: {
+      students: {
+        some: { id: studentId },
+      },
+      questions: {
+        none: {
+          responses: {
+            some: {
+              student_id: studentId,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return surveys.map(surveyMapper);
+};
+
+
+export const getCompletedSurveysByStudentId = async (studentId: number) => {
+  const surveys = await prisma.survey.findMany({
+    where: {
+      students: {
+        some: { id: studentId },
+      },
+      questions: {
+        some: {
+          responses: {
+            some: {
+              student_id: studentId,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return surveys.map(surveyMapper);
+};
+
+
+export const getSurveyById = async (id: number) => {
+  const existingSurvey = await prisma.survey.findFirst({
+    where: {
+      id,
+    },
+  });
+
   if (!existingSurvey) {
     throw new HttpException(404, {});
   }
 
-  return existingSurvey.map((survey: any) => surveyMapper(survey));
+  return existingSurvey;
 };
 
 // export const createSurvey = async (survey: any) => {

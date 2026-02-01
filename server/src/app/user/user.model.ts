@@ -1,4 +1,3 @@
-import { Survey } from "../survey/survey.model";
 
 export interface User {
   id: number;
@@ -23,6 +22,5 @@ export interface Student {
   diploma?: String;
   is_representative: Boolean;
   user: User;
-  surveys?: Survey[]
   responses?: Response[]
 }

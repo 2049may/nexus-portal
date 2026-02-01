@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { OngoingSurveyModel } from '../../models/ongoing-survey-model';
+import { SurveyModel } from '../../models/survey-model';
 
 @Injectable({
   providedIn: 'root'
@@ -12,9 +12,33 @@ export class SurveyService {
 
   constructor(private http: HttpClient) { }
 
-  get_surveys(): Observable<OngoingSurveyModel[]> {
-    return this.http.get<OngoingSurveyModel[]>(
+  GetSurveys(): Observable<SurveyModel[]> {
+    return this.http.get<SurveyModel[]>(
       'http://localhost:3000/api/surveys'
+    );
+  }
+
+  GetSurveyById(id:number | null): Observable<SurveyModel> {
+    return this.http.get<SurveyModel>(
+      'http://localhost:3000/api/survey/' + id
+    );
+  }
+
+  GetSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
+    return this.http.get<SurveyModel[]>(
+      'http://localhost:3000/api/surveys/student/' + id
+    );
+  }
+
+  GetOngoingSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
+    return this.http.get<SurveyModel[]>(
+      'http://localhost:3000/api/surveys/ongoing/student/' + id
+    );
+  }
+
+  GetCompletedSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
+    return this.http.get<SurveyModel[]>(
+      'http://localhost:3000/api/surveys/completed/student/' + id
     );
   }
 }
