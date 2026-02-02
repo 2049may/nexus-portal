@@ -1,7 +1,7 @@
 <app-welcome-section /> 
 <section id="summary-section" class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
 
-    @for (info of infos; track $index) {
+    @for (info of infos(); track $index) {
         <app-dashboard-info-card
             [title]="info.title"
             [value]="info.value"
