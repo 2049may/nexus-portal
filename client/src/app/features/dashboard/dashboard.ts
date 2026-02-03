@@ -8,6 +8,7 @@ import { SurveyService } from '../../core/services/survey-service';
 import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
 import { SurveyType } from '@server/db/generated/enums';
+import { AnnotationService } from '../../core/services/annotation/annotation-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,10 +19,11 @@ import { SurveyType } from '@server/db/generated/enums';
 export class Dashboard {
 
   private readonly surveyService = inject(SurveyService)
+  private readonly annotationService = inject(AnnotationService)
   private mandatorySurveysCount = signal<number>(0);
   private optionalSurveysCount = signal<number>(0);
-  readonly annotationsCount = input.required<number>()
-  readonly criticalSkillsCount = input.required<number>();
+  private annotationsCount = signal<number>(0);
+  readonly criticalSkillsCount = signal<number>(0);
   surveys$: Observable<SurveyModel[]> | undefined; // TODO : remplacer par l'id de l'user co
 
   infos = computed<InfoCardModel[]>(() => [
@@ -39,13 +41,13 @@ export class Dashboard {
     },
     {
       title: 'Annotations',
-      value: 4,
+      value: this.annotationsCount(),
       icon: 'pencil',
       color: 'blue'
     },
     {
       title: 'Compétences critiques',
-      value: 2,
+      value: this.criticalSkillsCount(),
       icon: 'settings',
       color: 'orange'
     },
@@ -53,6 +55,10 @@ export class Dashboard {
 
   constructor() {
     effect(() => {
+      this.annotationService.getAnnotationCountByRecipientId(1).subscribe(count => {
+        this.annotationsCount.set(count);
+      });
+
       this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(1);
       this.surveys$.subscribe((surveys) => {
         this.mandatorySurveysCount.set(0);
