@@ -32,6 +32,8 @@ model Annotation {
   recipient    User?    @relation(name:"recipient", fields: [recipient_id], references: [id], onDelete: Cascade)
   recipient_id  Int?
   content   String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
 }
 
 enum UserType {
