@@ -19,9 +19,6 @@ export class DashboardAlert {
 
   ngOnInit(): void {
     this.alerts$ = this.alertsService.getAlertsByUserId(1); // TODO : remplacer par l'id de l'user co apres auth lol..
-    this.alerts$.subscribe((alerts) => {
-      console.log('Alerts received in dashboard alert card:', alerts);
-    });
   }
 
   toggleCollapse() {

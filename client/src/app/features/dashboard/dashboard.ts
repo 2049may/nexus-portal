@@ -23,7 +23,7 @@ export class Dashboard {
   private mandatorySurveysCount = signal<number>(0);
   private optionalSurveysCount = signal<number>(0);
   private annotationsCount = signal<number>(0);
-  readonly criticalSkillsCount = signal<number>(0);
+  private criticalSkillsCount = signal<number>(0);
   surveys$: Observable<SurveyModel[]> | undefined; // TODO : remplacer par l'id de l'user co
 
   infos = computed<InfoCardModel[]>(() => [
