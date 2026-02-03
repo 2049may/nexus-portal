@@ -5,6 +5,7 @@ import alertController from './alert/alert.controller';
 import questionController from './question/question.controller';
 import optionController from './option/option.controller';
 import responseController from './response/response.controller';
+import annotationController from './annotation/annotation.controller';
 
 const api = Router()
   .use(userController)
@@ -12,6 +13,7 @@ const api = Router()
   .use(surveyController)
   .use(questionController)
   .use(optionController)
-  .use(responseController);
+  .use(responseController)
+  .use(annotationController);
 
 export default Router().use('/api', api);
