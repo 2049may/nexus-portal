@@ -1,5 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
+import { AuthService } from '../../../core/services/auth-service';
 
 @Component({
   selector: 'app-header',
@@ -9,9 +10,11 @@ import { LucideAngularModule } from "lucide-angular";
   styleUrl: './header.css',
 })
 export class Header {
+  private readonly authService = inject(AuthService);
+  
   title = input<string>('Suivi du Cursus Étudiant');
-  readonly username = input<string>('User');
-  readonly role = input<string>('Student');
+  username = this.authService.getCurrentUser;
+  role = this.authService.getUserRole();
 
   loginWithGitlab() {
     window.location.href = 'http://localhost:3000/auth/gitlab';
