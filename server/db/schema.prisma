@@ -48,6 +48,7 @@ model Student {
   is_representative Boolean
   user_id Int      @unique
   user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  studentCode String @unique
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
   absences Absence[]
