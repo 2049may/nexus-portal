@@ -13,6 +13,8 @@ export class WelcomeSection implements OnInit {
   role = this.authService.getUserRole
 
   ngOnInit(): void {
+    this.authService.logout();
     this.authService.login('jean.dupont@etu.univ-lyon1.fr', 'password').subscribe();
+
   }
 }
