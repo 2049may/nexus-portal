@@ -2,6 +2,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <section id="ongoing-surveys-section" class="flex flex-col gap-6">
-    <app-ongoing-surveys />
-    <app-completed-surveys />
+    <a [routerLink]="['/create-survey-page', 1]">
+        <button class="btn btn-accent">
+                Créer une enquête
+        </button>
+    </a>    
 </section>
