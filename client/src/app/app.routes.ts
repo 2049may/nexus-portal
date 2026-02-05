@@ -3,6 +3,8 @@ import { StudentFilePage } from './features/student-file/student-file-page/stude
 import { Dashboard } from './features/dashboard/dashboard';
 import { StudentSurvey } from './features/student-survey/student-survey-page/student-survey-page';
 import { StudentSurveyAnswer } from './features/student-survey/student-survey-answer-page/student-survey-answer-page';
+import { RespPedaSurvey } from './features/resp-peda-survey/resp-peda-survey-page/resp-peda-survey-page';
+import { CreateSurvey } from './features/resp-peda-survey/create-survey/create-survey-page';
 
 export const routes: Routes = [
     {
@@ -24,5 +26,15 @@ export const routes: Routes = [
         path: 'student-survey-answer/:id/:readonly',
         component: StudentSurveyAnswer,
         title: 'Enquêtes Étudiant'
-    }
+    },
+    {
+        path: 'resp-peda-survey',
+        component: RespPedaSurvey,
+        title: 'Enquêtes Responsable Pédagogique'
+    },
+    {
+        path: 'create-survey-page/:id',
+        component: CreateSurvey,
+        title: 'Création d\'enquête'
+    },
 ];
