@@ -12,7 +12,7 @@ app.use(cors({
 app.use(express.json())
 app.use(routes);
 
-const GITLAB_BASE_URL="https://forge.univ-lyon1.fr/"
+const GITLAB_BASE_URL="https://forge.univ-lyon1.fr"
 const CLIENT_ID = process.env.GITLAB_APPLICATION_ID!;
 const CLIENT_SECRET = process.env.GITLAB_SECRET!;
 const REDIRECT_URI = "http://localhost:3000/auth/gitlab/callback"
