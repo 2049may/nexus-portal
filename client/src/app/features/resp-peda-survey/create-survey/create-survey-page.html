@@ -1,0 +1,28 @@
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+      <div class="space-y-4 lg:col-span-2">
+        <div class="flex justify-between items-center">
+          <button class="btn btn-primary btn-sm" (click)="AddQuestion()">
+            Ajouter une question
+          </button>
+        </div>
+        @if (activeQuestion())
+        {
+          <app-edit-question [question]="activeQuestion()" (savedQuestion)="SaveQuestion($event!)" (changeQuestion)="ChangeQuestion($event!)" />
+        }
+       
+      </div>
+
+      <div class="space-y-4 lg:col-span-3">
+        <app-survey-preview [survey]="survey()" [questions]="questions()" (surveyTitle)="UpdateSurveyTitle($event!)" (deleteQuestion)="RemoveQuestion($event!)" (changeActiveQuestion)="ChangeQuestion($event!)"/>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <button class="btn btn-outline">Annuler</button>
+      <button class="btn btn-success">Enregistrer l'enquête</button>
+    </div>
