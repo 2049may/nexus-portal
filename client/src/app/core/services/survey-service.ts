@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
+import { CreateSurveyPayload } from '../../models/create-survey-payload';
 
 @Injectable({
   providedIn: 'root'
@@ -39,6 +40,13 @@ export class SurveyService {
   GetCompletedSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
     return this.http.get<SurveyModel[]>(
       'http://localhost:3000/api/surveys/completed/student/' + id
+    );
+  }
+
+  CreateSurvey(payload: CreateSurveyPayload): Observable<SurveyModel> {
+    return this.http.post<SurveyModel>(
+      `http://localhost:3000/api/survey`,
+      payload
     );
   }
 }
