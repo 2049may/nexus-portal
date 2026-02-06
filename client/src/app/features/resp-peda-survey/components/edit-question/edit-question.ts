@@ -21,10 +21,7 @@ export class EditQuestion {
   constructor() {
     effect(() => {
 
-      // this.options.set([
-      //   { label: 'oui' },
-      //   { label: 'non' }
-      // ]);
+      this.options.set(this.question()!.options || []);
 
     });
   }
@@ -44,7 +41,6 @@ export class EditQuestion {
       ...options,
       { uid: crypto.randomUUID(),
         label: '',
-        question_id: this.question()!.id!
        }
     ]);
   }
@@ -65,7 +61,9 @@ export class EditQuestion {
 
     this.savedQuestion.emit({
       ...this.question()!,
+      options: this.options()
     });
+
   }
 
   UpdateQuestionLabel(label:string){
