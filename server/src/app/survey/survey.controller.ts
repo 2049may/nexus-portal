@@ -6,6 +6,7 @@ import {
   getSurveyById,
   getOngoingSurveysByStudentId,
   getCompletedSurveysByStudentId,
+  createSurvey,
 } from './survey.service';
 import { getCompileCacheDir } from 'module';
 
@@ -99,17 +100,17 @@ router.get('/survey/:id', async (req: Request, res: Response, next: NextFunction
 
 /**
  * Create survey
- * @route {POST} /surveys
+ * @route {POST} /survey
  * @returns survey :  created survey
  */
-// router.post('/surveys', async (req: Request, res: Response, next: NextFunction) => {
-//   try {
-//     const survey = await createSurvey(req.body.survey);
-//     res.status(201).json({ survey });
-//   } catch (error) {
-//     next(error);
-//   }
-// });
+router.post('/survey', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const survey = await createSurvey(req.body);
+    res.status(201).json(survey);
+  } catch (err) {
+    next(err);
+  }
+});
 
 /**
  * Update survey

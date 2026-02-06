@@ -90,56 +90,6 @@ export const getSurveyById = async (id: number) => {
   return existingSurvey;
 };
 
-// export const createSurvey = async (survey: any) => {
-//   const { first_name, last_name, personal_email, school_email, password, type } = survey;
-
-//   if (!first_name) {
-//     throw new HttpException(422, { errors: { first_name: ["can't be blank"] } });
-//   }
-
-//   if (!last_name) {
-//     throw new HttpException(422, { errors: { last_name: ["can't be blank"] } });
-//   }
-
-//   if (!personal_email) {
-//     throw new HttpException(422, { errors: { personal_email: ["can't be blank"] } });
-//   }
-
-//   if (!school_email) {
-//     throw new HttpException(422, { errors: { school_email: ["can't be blank"] } });
-//   }
-
-//   if (!password) {
-//     throw new HttpException(422, { errors: { password: ["can't be blank"] } });
-//   }
-
-
-//   const existingPersonalEmail = await prisma.survey.findUnique({
-//     where: {
-//       personal_email,
-//     }
-//   });
-
-//   if (existingPersonalEmail) {
-//     throw new HttpException(422, { errors: { personal_email: ['must be unique'] } });
-//   }
-
-//   const {
-//     ...createdSurvey
-//   } = await prisma.survey.create({
-//     data: {
-//       first_name, 
-//       last_name, 
-//       personal_email, 
-//       school_email, 
-//       password, 
-//       type
-//     }
-//   });
-
-//   return surveyMapper(createdSurvey);
-// };
-
 export const deleteSurvey = async (id: number) => {
   const existingSurvey = await prisma.survey.findFirst({
     where: {
@@ -157,6 +107,52 @@ export const deleteSurvey = async (id: number) => {
     },
   });
 };
+
+export const createSurvey = async (data: any) => {
+  if (!data.studentIds || data.studentIds.length === 0) {
+    throw new HttpException(400, { message: 'Aucun étudiant sélectionné' });
+  }
+
+  const survey = await prisma.$transaction(async (tx) => {
+    return await tx.survey.create({
+      data: {
+        name: data.name,
+        type: data.type,
+        limit_date: new Date(data.limit_date),
+
+        students: {
+          connect: data.studentIds.map((id: number) => ({ id })),
+        },
+
+        questions: {
+          create: data.questions.map((q: any) => ({
+            label: q.label,
+            type: q.type,
+            ...(q.type !== 'Free'
+              ? {
+                  options: {
+                    create: q.options.map((o: any) => ({
+                      label: o.label,
+                    })),
+                  },
+                }
+              : {}),
+          })),
+        },
+      },
+
+      include: {
+        students: true,
+        questions: {
+          include: { options: true },
+        },
+      },
+    });
+  });
+
+  return surveyMapper(survey);
+};
+
 
 // export const updateSurvey = async (survey: any, id: number) => {
 
