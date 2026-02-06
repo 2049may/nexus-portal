@@ -1,0 +1,41 @@
+import { NextFunction, Request, Response, Router } from "express";
+import { getAnnotationCountByRecipientId, getAnnotationsByRecipientId } from "./annotation.service";
+
+const router = Router();
+
+/**
+ * 
+ */
+router.get('/annotations', (req: Request, res: Response, next: NextFunction) => {
+    try {
+        res.send('Annotations endpoint works!');
+    } catch (error) {
+        next(error);
+    }
+});
+
+/**
+ * Get annotations by recipient id
+ * @route {GET} /annotations/:recipientId
+ * @param recipientId id of the recipient
+ * @returns list of annotations
+ */
+router.get('/annotations/:recipientId', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const result = await getAnnotationsByRecipientId(+req.params.recipientId);
+        res.json(result);
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.get('/annotations/count/:recipientId', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const result = await getAnnotationCountByRecipientId(+req.params.recipientId);
+        res.json(result);
+    } catch (error) {
+        next(error);
+    }
+});
+
+export default router;

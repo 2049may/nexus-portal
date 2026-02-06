@@ -1,0 +1,7 @@
+import { QuestionType } from "@server/db/generated/enums";
+
+export interface SurveyQuestionModel {
+    id?: number;
+    label: string;
+    type: QuestionType;
+}

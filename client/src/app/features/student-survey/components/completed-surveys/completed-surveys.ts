@@ -1,0 +1,30 @@
+import { Component, effect, inject, signal } from '@angular/core';
+import { LucideAngularModule } from 'lucide-angular';
+import { Observable, of, pipe, take } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { SurveyModel } from '../../../../models/survey-model';
+import { SurveyService } from '../../../../core/services/survey-service';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-completed-surveys',
+  imports: [RouterLink, LucideAngularModule, CommonModule],
+  templateUrl: './completed-surveys.html',
+  styleUrl: './completed-surveys.css',
+})
+
+export class CompletedSurveys {
+  isCollapsed = false;
+  private surveyService = inject(SurveyService);
+  surveys = signal<SurveyModel[]>([]);
+
+  constructor() {
+    effect(() => {
+      this.surveyService.GetCompletedSurveysByStudentId(1).subscribe(foundSurveys => this.surveys.set(foundSurveys));
+    });
+  }
+  toggleCollapse() {
+    this.isCollapsed = !this.isCollapsed;
+  }
+
+}

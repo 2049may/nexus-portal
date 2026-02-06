@@ -10,7 +10,8 @@
     "@prisma/adapter-pg": "^7.0.0",
     "@prisma/client": "^7.0.1",
     "@types/cors": "^2.8.19",
-    "cors": "^2.8.6",
+    "axios": "^1.13.3",
+    "cors": "^2.8.5",
     "express": "5.1.0",
     "pg": "^8.16.3"
   },
