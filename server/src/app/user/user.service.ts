@@ -19,9 +19,11 @@ export const getAllUsers = async () => {
 
 export const getUserById = async (id: number) => {
   const existingUser = await prisma.user.findFirst({
-    where: {
-      id,
-    },
+    where: { id },
+    include: {
+      student: true,
+      teacher: true
+    }
   });
 
   if (!existingUser) {

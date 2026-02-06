@@ -1,26 +1,30 @@
-import { Component, input, signal } from '@angular/core';
-import { LucideAngularModule } from 'lucide-angular';
+import { Component, inject, input, signal } from '@angular/core';
+import { LucideAngularModule, User } from 'lucide-angular';
+import { UserService } from '../../../../core/services/user/user-service';
+import { Observable } from 'rxjs';
+import { UserModel } from '../../../../models/user-model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-administrative-data',
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, CommonModule],
   templateUrl: './administrative-data.html',
   styleUrl: './administrative-data.css',
 })
 export class AdministrativeData {
+  private readonly userService = inject(UserService);
+  user$!: Observable<UserModel>;
   isCollapsed = false;
-  identity = signal<string>('');
-  highSchool = signal<string>('');
-  baccalaureate = signal<string>('');
-  eMail = signal<string>('');
+
   userCode = signal<string>('');
 
   ngOnInit(): void {
-    this.identity.set("Jean Dupont");
-    this.highSchool.set("Lycée général Blaise Pascal");
-    this.baccalaureate.set("Baccalauréat général | Spécialités : Mathématiques, NSI | Options : Théâtre");
-    this.eMail.set('jean.dupont@etu.univ-lyon1.fr');
     this.userCode.set('p2302844');
+
+    this.user$ = this.userService.getUserById(1); // TODO : remplacer par l'id de l'user co apres auth lol..
+    this.user$.subscribe((user) => {
+      console.log('User received in administrative data card:', user);
+    });
   }
 
   toggleCollapse() {

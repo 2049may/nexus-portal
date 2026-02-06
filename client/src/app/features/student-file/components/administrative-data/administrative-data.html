@@ -9,34 +9,37 @@
   </div>
 
   @if (!isCollapsed) {
-    <table class="w-full text-left">
-      <tbody>
-        <tr class="border-b border-border-grey">
-          <th class="w-1/5 p-4 font-bold">Identité</th>
-          <td class="text-grey">{{ identity() }}</td>
-        </tr>
-        
-        <tr class="border-b border-border-grey">
-          <th class="w-1/5 p-4 font-bold">Lycée d'origine</th>
-          <td class="text-grey">{{ highSchool() }}</td>
-        </tr>
+  @if (user$ | async; as user) {
+  <table class="w-full text-left">
+    <tbody>
+      <tr class="border-b border-border-grey">
+        <th class="w-1/5 p-4 font-bold">Identité</th>
+        <td class="text-grey">{{ user.first_name }} {{ user.last_name }}</td>
+      </tr>
 
-        <tr>
-          <th class="w-1/5 p-4 font-bold">Baccalauréat</th>
-          <td class="text-grey">{{ baccalaureate() }}</td>
-        </tr>
+      <tr class="border-b border-border-grey">
+        <th class="w-1/5 p-4 font-bold">Lycée d'origine</th>
+        <td class="text-grey">{{ user.student?.high_school }}</td>
+      </tr>
 
-        <tr>
-          <th class="w-1/5 p-4 font-bold">Mail étudiant</th>
-          <td class="text-grey">{{ eMail() }}</td>
-        </tr>
+      <tr>
+        <th class="w-1/5 p-4 font-bold">Baccalauréat</th>
+        <td class="text-grey">{{ user.student?.diploma }}</td>
+      </tr>
 
-        <tr>
-          <th class="w-1/5 p-4 font-bold">Code étudiant</th>
-          <td class="text-grey">{{ userCode() }}</td>
-        </tr>
-      </tbody>
-    </table>
+      <tr>
+        <th class="w-1/5 p-4 font-bold">Mail étudiant</th>
+        <td class="text-grey">{{ user.school_email }}</td>
+      </tr>
+
+      <tr>
+        <th class="w-1/5 p-4 font-bold">Code étudiant</th>
+        <td class="text-grey">{{ userCode() }}</td>
+      </tr>
+    </tbody>
+  </table>
+  }
+
   }
 
 </div>
