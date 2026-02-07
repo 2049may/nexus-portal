@@ -47,8 +47,8 @@ export class EditQuestion {
 
   SaveQuestion(){
     if (!this.question()?.label) {
-    this.error.set("L'intitulé de la question est obligatoire.");
-    return;
+      this.error.set("L'intitulé de la question est obligatoire.");
+      return;
     }
 
     if ((this.question()?.type !== 'Free' && (this.options().length < 2 || this.options().some(o => !o.label?.trim())))) {
@@ -58,12 +58,10 @@ export class EditQuestion {
 
     this.error.set(null);
 
-
     this.savedQuestion.emit({
       ...this.question()!,
       options: this.options()
     });
-
   }
 
   UpdateQuestionLabel(label:string){

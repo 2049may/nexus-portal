@@ -1,10 +1,14 @@
-import { Component, effect, inject, signal, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { EditQuestion } from '../components/edit-question/edit-question';
 import { SurveyPreview } from '../components/survey-preview/survey-preview';
 import { SurveyQuestionModel } from '../../../models/survey-question-model';
 import { SurveyModel } from '../../../models/survey-model';
 import { SurveyService } from '../../../core/services/survey-service';
 import { DatePipe } from '@angular/common';
+import { StudentModel } from '../../../models/student-model';
+import { GroupSearchModel } from '../dto/group-search-model';
+import { Group } from 'lucide-angular';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-survey',
@@ -12,29 +16,24 @@ import { DatePipe } from '@angular/common';
   templateUrl: './create-survey-page.html',
   styleUrl: './create-survey-page.css',
 })
+
 export class CreateSurvey {
   activeQuestion = signal<SurveyQuestionModel | null>(null);
   survey = signal<SurveyModel>({name: '', limit_date: new Date(), type: 'Optionnal'});
   questions = signal<SurveyQuestionModel[]>([]);
   private surveyService = inject(SurveyService);
-
-  constructor(){
-    effect(() => {
-      // this.activeQuestion.set({
-      //   label:'ça va ?',
-      //   type:'SingleChoice'
-      // });
-    })
-  }
+  searchResults = signal<GroupSearchModel[]>([]);
+  selectedGroups = signal<GroupSearchModel[]>([]);
+  selectedStudents = signal<StudentModel[]>([]);
+  searchQuery: string = '';
+  private router = inject(Router);
 
   SaveQuestion(q: SurveyQuestionModel) {
-    console.log('save')
     this.questions.update(list => {
       const i = list.findIndex(x => x.uid === q.uid);
-      // si la question existe on la modifie sinon on l'ajoute
       return i === -1 ? [...list, q] : list.map(x => x.uid === q.uid ? q : x);
     });
-
+    console.log(this.questions())
     this.activeQuestion.set(null);
   }
 
@@ -43,11 +42,7 @@ export class CreateSurvey {
   }
 
   UpdateSurveyTitle(title: string){
-    this.survey.set({
-      ...this.survey(),
-      name: title
-    });
-
+    this.survey.update(s => ({ ...s, name: title }));
   }
 
   ChangeQuestion(question: SurveyQuestionModel){
@@ -58,38 +53,126 @@ export class CreateSurvey {
     this.activeQuestion.set(question)
   }
 
-  RemoveQuestion(question:SurveyQuestionModel){
-    this.questions.update(questions =>
-      questions.filter(q => q !== question)
-    );
+  RemoveQuestion(question: SurveyQuestionModel){
+    this.questions.update(list => list.filter(q => q !== question));
   }
 
   UpdateLimitDate(value: string) {
-    console.log("update")
-    this.survey.update(s => ({
-      ...s,
-      limit_date: new Date(value)
-    }));
+    this.survey.update(s => ({ ...s, limit_date: new Date(value) }));
+  }
+
+  OnSearch(query: string) {
+    this.searchQuery = query;
+
+    if (!query || query.length < 2) {
+      this.searchResults.set([]);
+      return;
+    }
+
+    this.surveyService.SearchSurveyGroups(query).subscribe(results => {
+      // filtrer les groupes déjà sélectionnés
+      this.searchResults.set(
+        results.filter(r => 
+          !this.selectedGroups().some(g => g.id === r.id && g.type === r.type && g.students === r.students)
+        )
+      );
+    });
+  }
+
+  AddGroup(group: GroupSearchModel) {
+    console.log(group)
+    // ajouter le groupe s'il n'est pas déjà sélectionné
+    if (!this.selectedGroups().some(g => g.id === group.id && g.type === group.type)) {
+      this.selectedGroups.update(list => [...list, group]);
+    }
+
+    // fusionner les étudiants du groupe avec ceux déjà sélectionnés
+    if (group.students?.length) {
+      const mergedStudents = [
+        ...this.selectedStudents(),
+        ...group.students
+      ].filter((student, index, self) =>
+        index === self.findIndex(s => s.id === student.id)
+      );
+      this.selectedStudents.set(mergedStudents);
+    }
+  }
+
+  RemoveGroup(group: GroupSearchModel) {
+    // retirer le groupe
+    this.selectedGroups.update(list => 
+      list.filter(g => !(g.id === group.id && g.type === group.type))
+    );
+
+    // retirer les étudiants liés à ce groupe
+    if (group.students?.length) {
+      this.selectedStudents.update(students => 
+        students.filter(s => !group.students!.some(gs => gs.id === s.id))
+      );
+    }
   }
 
   CreateSurvey() {
+    const uniqueStudentIds = Array.from(new Set(this.selectedStudents().map(s => s.id)));
+
+    if (uniqueStudentIds.length == 0) {
+      alert('Aucun étudiant sélectionné');
+      return;
+    }
+
+    if (!this.survey().name || this.survey().name.trim() == '') {
+      alert('Le titre de l\'enquête est requis');
+      return;
+    }
+
+    if (!this.questions() || this.questions().length == 0) {
+      alert('Veuillez ajouter au moins une question');
+      return;
+    }
+
+    if ( this.survey().limit_date < new Date()) {
+      alert('La date limite doit être dans le futur');
+      return;
+    }
+
     const payload = {
       name: this.survey().name,
       type: this.survey().type,
       limit_date: this.survey().limit_date,
-      questions: this.questions().map(q => ({
-        label: q.label,
-        type: q.type,
-        options:
-          q.type !== 'Free'
-            ? q.options.map(o => ({ label: o.label }))
-            : undefined
-      }))
+
+      questions: this.questions().map(q => {
+        const base = {
+          label: q.label,
+          type: q.type,
+        };
+
+        if (q.type != 'Free') {
+          return {
+            ...base,
+            options: q.options.map(o => ({ label: o.label })),
+          };
+        }
+
+        return base;
+      }),
+
+      studentIds: uniqueStudentIds
     };
 
-    console.log(payload)
+    console.log('Payload envoyé :', payload);
 
-    this.surveyService.CreateSurvey(payload).subscribe();
+    this.surveyService.CreateSurvey(payload).subscribe({
+      next: res => { 
+        console.log('Enquête créée :', res),
+        alert(`L'enquête "${res.name}" a été créée avec succès !`);
+        this.router.navigate(['/resp-peda-survey']);
+        
+      },
+      error: err => {
+        console.error(err);
+        alert(err);
+      }
+    });
   }
 
 }

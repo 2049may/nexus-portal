@@ -1,6 +1,62 @@
 <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+<div class="form-control w-full mt-5">
+  <label class="label">
+    <span class="label-text">Groupes d’étudiants concernés</span>
+  </label>
+
+  <div class="flex flex-wrap gap-2 mb-2">
+    @for (group of selectedGroups(); track group.id + group.type) {
+      <div class="badge badge-primary gap-2">
+        {{ group.label }}
+        <button class="btn btn-xs btn-circle btn-ghost" (click)="RemoveGroup(group)">
+          X
+        </button>
+      </div>
+    }
+  </div>
+
+  <input
+    type="text"
+    class="input input-bordered w-full"
+    placeholder="Rechercher une classe, promo, parcours..."
+    (input)="OnSearch($event.target.value)"
+    (focus)="OnSearch($event.target.value)"
+    (blur)="searchResults.set([])"
+  />
+
+  @if (searchResults().length > 0) {
+    <div class="border rounded-box mt-1 max-h-60 overflow-y-auto bg-base-100" (mousedown)="$event.preventDefault()">
+      @for (result of searchResults(); track result.id + result.type) {
+        <div class="p-2 hover:bg-base-200 cursor-pointer" (click)="AddGroup(result)">
+          <span class="badge badge-outline mr-2">
+             @switch (result.type) {
+                @case ('class') {
+                    Classe
+                }
+                @case ('promotion') {
+                    Promotion
+                }
+                @case ('specialization') {
+                    Parcours
+                }
+                @case ('department') {
+                    Département
+                }
+                @case ('halfGroup') {
+                    Demi-groupe
+                }
+              }
+          </span>
+          {{ result.label }}
+        </div>
+      }
+    </div>
+  }
+</div>
+
+
     <div class="form-control w-full">
       <label class="label">
         <span class="label-text">Date limite de l'enquête</span>
@@ -27,10 +83,12 @@
        
       </div>
 
-      <div class="space-y-4 lg:col-span-3">
-        <app-survey-preview [survey]="survey()" [questions]="questions()" (surveyTitle)="UpdateSurveyTitle($event!)" (deleteQuestion)="RemoveQuestion($event!)" (changeActiveQuestion)="ChangeQuestion($event!)"/>
+        <div class="space-y-4 lg:col-span-3">
+          <app-survey-preview [survey]="survey()" [questions]="questions()" (surveyTitle)="UpdateSurveyTitle($event!)" (deleteQuestion)="RemoveQuestion($event!)" (changeActiveQuestion)="ChangeQuestion($event!)"/>
+        </div>
       </div>
-    </div>
+
+
 
       <div class="flex justify-end gap-2 mt-5">
         <button class="btn btn-success" (click)="CreateSurvey()">Enregistrer l'enquête</button>
