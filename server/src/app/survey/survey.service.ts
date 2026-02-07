@@ -285,14 +285,14 @@ export const SearchSurveyGroups = async (query: string, semesterId?: number) => 
     ...classes.map(c => ({
       type: "class" as const,
       id: c.id,
-      label: `Classe ${c.name}`,
+      label: `${c.name}`,
       students: extractStudents(c.HalfGroups),
     })),
 
     ...promotions.map(p => ({
       type: "promotion" as const,
       id: p.id,
-      label: `Promotion ${p.name}`,
+      label: `${p.name}`,
       students: p.classes.flatMap(c => extractStudents(c.HalfGroups)),
     })),
 
@@ -306,14 +306,14 @@ export const SearchSurveyGroups = async (query: string, semesterId?: number) => 
     ...departments.map(d => ({
       type: "department" as const,
       id: d.id,
-      label: `Département ${d.name}`,
+      label: `${d.name}`,
       students: extractStudentsFromDepartment(d),
     })),
 
     ...halfGroups.map(h => ({
       type: "halfGroup" as const,
       id: h.id,
-      label: `Demi-groupe ${h.name}`,
+      label: `${h.name}`,
       students: extractStudents([h]),
     })),
   ];
