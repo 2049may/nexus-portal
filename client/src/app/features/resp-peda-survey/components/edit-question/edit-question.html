@@ -1,0 +1,34 @@
+<div class="card bg-base-100 shadow">
+  <div class="card-body space-y-4">
+
+
+    <input type="text" class="input input-bordered w-full" placeholder="Intitulé de la question" [value]="question()?.label" (input)="UpdateQuestionLabel($any($event.target).value)"/>
+
+    <select class="select select-bordered w-full" [value]="question()?.type" (change)="ChangeQuestionType($any($event.target).value)">
+      <option value="Free">Réponse libre</option>
+      <option value="SingleChoice">Choix unique</option>
+      <option value="MultiChoices">Choix multiple</option>
+    </select>
+    @if (question()?.type != 'Free'){
+      <button class="btn btn-soft btn-outline btn-sm " (click)="AddOption()">
+          Ajouter une option
+      </button>
+      @for (option of options(); track option.uid) {
+        <div class="flex items-center gap-2">
+          <input type="text" class="input input-bordered flex-1" placeholder="Option" [value]="option.label" (input)="UpdateOptionLabel($any($event.target).value, option.uid!)"/>
+          <button class="btn btn-ghost btn-sm text-error" (click)="RemoveOption(option)">
+            ✕
+          </button>
+        </div>
+      }
+    }
+    <button class="btn btn-soft btn-secondary btn-sm" (click)="SaveQuestion()">
+          Enregistrer la question
+    </button>
+    @if (error()) {
+      <div class="alert alert-error text-sm">
+        {{ error() }}
+      </div>
+    }
+  </div>
+</div>

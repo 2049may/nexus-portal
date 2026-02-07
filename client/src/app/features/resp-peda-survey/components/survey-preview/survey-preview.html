@@ -1,0 +1,41 @@
+<div class="space-y-3">
+  <input type="text" class="input input-bordered flex-1 w-full" placeholder="Titre de l'enquête" (input)="onTitleChange($any($event.target).value)"/>
+
+  @for (question of questions(); track question.uid)
+  {
+    <div class="card bg-base-100 shadow">
+      <div class="card-body justify-between">
+
+        <div class="flex items-center gap-4">
+          <p class="font-medium text-gray-800">{{ question.label }}</p>
+          @switch (question.type) {
+            @case ('Free') {
+              <span class="badge badge-outline text-sm">
+                Réponse libre
+              </span>
+            }
+            @case ('SingleChoice') {
+              <span class="badge badge-outline text-sm">
+                Choix unique
+              </span>
+            }
+            @case ('MultiChoices') {
+              <span class="badge badge-outline text-sm">
+                Choix multiple
+              </span>
+            }
+          }
+          
+
+          <button class="btn btn-ghost btn-sm " (click)="ModifyQuestion(question)">
+            Modifier
+          </button>
+          <button class="btn btn-ghost btn-sm text-error" (click)="RemoveQuestion(question)">
+            ✕
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+</div>
