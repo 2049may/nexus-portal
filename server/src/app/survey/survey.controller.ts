@@ -7,6 +7,7 @@ import {
   getOngoingSurveysByStudentId,
   getCompletedSurveysByStudentId,
   createSurvey,
+  SearchSurveyGroups,
 } from './survey.service';
 import { getCompileCacheDir } from 'module';
 
@@ -111,6 +112,25 @@ router.post('/survey', async (req: Request, res: Response, next: NextFunction) =
     next(err);
   }
 });
+
+/**
+ * Search groups of student
+ * @route {GET} /surveys/groups/search
+ * @returns list of surveys
+ * exemple : http://localhost:3000/api/surveys/groups/search?search=RA1?semester=5
+ */
+router.get('/surveys/groups/search', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const search = String(req.query.search ?? '')
+      const semester = Number(req.query.semester ?? false)
+      const result = await SearchSurveyGroups(search,semester)
+      res.json(result)
+    } catch (error) {
+      next(error)
+    }
+  },
+)
+
 
 /**
  * Update survey
