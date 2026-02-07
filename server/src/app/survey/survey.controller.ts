@@ -6,6 +6,8 @@ import {
   getSurveyById,
   getOngoingSurveysByStudentId,
   getCompletedSurveysByStudentId,
+  createSurvey,
+  SearchSurveyGroups,
 } from './survey.service';
 import { getCompileCacheDir } from 'module';
 
@@ -99,17 +101,36 @@ router.get('/survey/:id', async (req: Request, res: Response, next: NextFunction
 
 /**
  * Create survey
- * @route {POST} /surveys
+ * @route {POST} /survey
  * @returns survey :  created survey
  */
-// router.post('/surveys', async (req: Request, res: Response, next: NextFunction) => {
-//   try {
-//     const survey = await createSurvey(req.body.survey);
-//     res.status(201).json({ survey });
-//   } catch (error) {
-//     next(error);
-//   }
-// });
+router.post('/survey', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const survey = await createSurvey(req.body);
+    res.status(201).json(survey);
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * Search groups of student
+ * @route {GET} /surveys/groups/search
+ * @returns list of surveys
+ * exemple : http://localhost:3000/api/surveys/groups/search?search=RA1?semester=5
+ */
+router.get('/surveys/groups/search', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const search = String(req.query.search ?? '')
+      const semester = Number(req.query.semester ?? false)
+      const result = await SearchSurveyGroups(search,semester)
+      res.json(result)
+    } catch (error) {
+      next(error)
+    }
+  },
+)
+
 
 /**
  * Update survey
