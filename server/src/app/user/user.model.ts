@@ -9,6 +9,7 @@ export interface User {
   created_at: Date;
   updated_at: Date;
   type?: UserType;
+  student?: Student | null;
 }
 
 enum UserType {
@@ -18,9 +19,10 @@ enum UserType {
 
 export interface Student {
   id: number;
-  high_school?: String;
-  diploma?: String;
-  is_representative: Boolean;
+  high_school?: string;
+  diploma?: string;
+  is_representative: boolean;
   user: User;
+  studentCode?: string; 
   responses?: Response[]
 }

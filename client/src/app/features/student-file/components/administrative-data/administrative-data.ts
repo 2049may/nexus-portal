@@ -16,11 +16,7 @@ export class AdministrativeData {
   user$!: Observable<UserModel>;
   isCollapsed = false;
 
-  userCode = signal<string>('');
-
   ngOnInit(): void {
-    this.userCode.set('p2302844');
-
     this.user$ = this.userService.getUserById(1); // TODO : remplacer par l'id de l'user co apres auth lol..
     this.user$.subscribe((user) => {
       console.log('User received in administrative data card:', user);
