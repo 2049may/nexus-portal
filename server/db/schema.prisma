@@ -93,7 +93,6 @@ model Semester {
 
 model StudentHalfGroup {
   id    Int     @id @default(autoincrement())
-  name String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   student    Student?    @relation(fields: [student_id], references: [id], onDelete: Cascade)
