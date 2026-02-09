@@ -5,7 +5,16 @@ import { PrismaPg } from '@prisma/adapter-pg'
 const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
 const prisma = new PrismaClient({ adapter: pool })
 
+// Fait
 const userData: Prisma.UserCreateInput[] = [
+  {
+    first_name: 'Arthur',
+    last_name: 'Fourel',
+    personal_email: 'arthur.fourel@gmail.com',
+    school_email: 'arthur.fourel@etu.univ-lyon1.fr',
+    password: 'arthurfpassword',
+    type: 'Student',
+  },
   {
     first_name: 'Willy',
     last_name: 'Alaprod',
@@ -37,15 +46,43 @@ const userData: Prisma.UserCreateInput[] = [
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
     password: '123azerty',
     type: 'Teacher'
+  },
+  {
+    first_name: 'Adrien',
+    last_name: 'Peytavie',
+    personal_email: 'adrien.peytavie@gmail.com',
+    school_email: 'adrien.peytavie@univ-lyon1.fr',
+    password: '123azerty',
+    type: 'Teacher'
+  },
+  {
+    first_name: 'Isabelle',
+    last_name: 'Goncalves',
+    personal_email: 'isabelle.goncalves@gmail.com',
+    school_email: 'isabelle.goncalves@univ-lyon1.fr',
+    password: '123azerty',
+    type: 'Teacher'
   }
 ]
 
+// Fait
 const studentData: Prisma.StudentCreateInput[] = [
+  {
+    high_school: 'Lycée général Blaise Pascal',
+    diploma: 'Baccalauréat Général | Spécialités : Mathématiques, NSI | Options : Mathématiques Expertes',
+    is_representative: true,
+    studentCode: 'p2302844',
+    user: {
+      connect: {
+        school_email:'arthur.fourel@etu.univ-lyon1.fr'
+      }
+    },
+  },
   {
     high_school: 'Louis le grand',
     diploma: 'Baccalauréat Général, spécialités : Mathématiques, Physique-Chimie, options : Mathématiques Expertes',
     is_representative: true,
-    studentCode: 'p2302844',
+    studentCode: 'p2302843',
     user: {
       connect: {
         school_email:'willy.alaprod@etu.univ-lyon1.fr'
@@ -76,6 +113,7 @@ const studentData: Prisma.StudentCreateInput[] = [
   }
 ]
 
+// Fait
 const teacherData: Prisma.TeacherCreateInput[] = [
   {
     phone: '0669696969',
@@ -85,8 +123,25 @@ const teacherData: Prisma.TeacherCreateInput[] = [
       }
     }
   },
+  {
+    phone: '0669696969',
+    user: {
+      connect: {
+        school_email:'adrien.peytavie@univ-lyon1.fr'
+      }
+    }
+  },
+  {
+    phone: '0669696969',
+    user: {
+      connect: {
+        school_email:'isabelle.goncalves@univ-lyon1.fr'
+      }
+    }
+  },
 ]
 
+// Fait
 const annotationData: Prisma.AnnotationCreateInput[] = [
   {
     content: 'Maire de la ville de Paris',
@@ -103,9 +158,10 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
   }
 ]
 
+// Fait
 const halfGroupData: Prisma.HalfGroupCreateInput [] = [
   {
-    name: "RA1A",
+    name: "INFO3 RA1 A",
     class:{
       connect:{
         id:1
@@ -113,15 +169,48 @@ const halfGroupData: Prisma.HalfGroupCreateInput [] = [
     }
   },
   {
-    name: "RA1B",
+    name: "INFO3 RA1 B",
     class:{
       connect:{
         id:1
+      }
+    }
+  },
+  {
+    name: "INFO1 G1 A",
+    class:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    name: "INFO1 G1 B",
+    class:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    name: "INFO2 RA1 A",
+    class:{
+      connect:{
+        id:4
+      }
+    }
+  },
+  {
+    name: "INFO2 RA1 B",
+    class:{
+      connect:{
+        id:4
       }
     }
   },
 ]
 
+// Fait
 const SemesterData: Prisma.SemesterCreateInput [] = [
   {
     name: "Semestre 1",
@@ -177,20 +266,142 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
       }
     }
   },
+  {
+    name: "Semestre 1",
+    hourly_amount: 298,
+    promotion:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    name: "Semestre 2",
+    hourly_amount: 297,
+    promotion:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    name: "Semestre 3",
+    hourly_amount: 289,
+    promotion:{
+      connect:{
+        id:4
+      }
+    }
+  },
+  {
+    name: "Semestre 4",
+    hourly_amount: 181,
+    promotion:{
+      connect:{
+        id:4
+      }
+    }
+  },
+  {
+    name: "Semestre 5",
+    hourly_amount: 208,
+    promotion:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    name: "Semestre 6",
+    hourly_amount: 60,
+    promotion:{
+      connect:{
+        id:1
+      }
+    }
+  },
 ]
 
+// Fait
 const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
   {
-    name: "RA1A",
     student:{
       connect:{
         id:1
       }
     },
     semester:{
+      connect:{
+        id:7
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:8
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:3
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:9
+      }
+    },
+    halfGroup:{
       connect:{
         id:5
       }
+    }
+  },
+  {
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:10
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:5
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        id:1
+      }
+    },
+    semester:{
+      connect:{
+        id:11
+      }
     },
     halfGroup:{
       connect:{
@@ -199,7 +410,6 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
     }
   },
   {
-    name: "RA1A",
     student:{
       connect:{
         id:1
@@ -207,7 +417,7 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
     },
     semester:{
       connect:{
-        id:6
+        id:12
       }
     },
     halfGroup:{
@@ -218,9 +428,10 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
   },
 ]
 
+// Fait
 const classData: Prisma.ClassCreateInput [] = [
   {
-    name: "RA1",
+    name: "INFO3 RA1",
     specialization: {
       connect: {
         code: "RA"
@@ -233,15 +444,37 @@ const classData: Prisma.ClassCreateInput [] = [
     }
   },
   {
-    name: "INFO1G1",
+    name: "INFO1 G1",
     promotion: {
       connect: {
         id:2
       }
     }
-  }
+  },
+  {
+    name: "INFO1 G1",
+    promotion: {
+      connect: {
+        id:3
+      }
+    }
+  },
+  {
+    name: "INFO2 RA1",
+    specialization: {
+      connect: {
+        code: "RA"
+      }
+    },
+    promotion: {
+      connect: {
+        id:4
+      }
+    }
+  },
 ]
 
+// Fait
 const specializationData: Prisma.SpecializationCreateInput[] = [
   {
     name: "Réalisation d'applications",
@@ -281,6 +514,7 @@ const specializationData: Prisma.SpecializationCreateInput[] = [
   },
 ]
 
+// Fait
 const demartmentData: Prisma.DepartmentCreateInput[] = [
   {
     name: "Informatique",
@@ -289,9 +523,10 @@ const demartmentData: Prisma.DepartmentCreateInput[] = [
   },
 ]
 
+// Fait
 const promotionData: Prisma.PromotionCreateInput[] = [
   {
-    name: "INFO3RA 2025-2026",
+    name: "INFO3 RA 2025-2026",
     diploma: "BUT Informatique",
     start_date: new Date('2025-09-01'),
     end_date: new Date('2026-08-31'),
@@ -312,8 +547,31 @@ const promotionData: Prisma.PromotionCreateInput[] = [
       }
     }
   },
+  {
+    name: "INFO1 2023-2024",
+    diploma: "BUT Informatique",
+    start_date: new Date('2023-09-01'),
+    end_date: new Date('2024-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
+  {
+    name: "INFO2 RA 2024-2025",
+    diploma: "BUT Informatique",
+    start_date: new Date('2024-09-01'),
+    end_date: new Date('2025-08-31'),
+    department:{
+      connect:{
+        code: "INFO"
+      }
+    }
+  },
 ]
 
+// Fait
 const competencyData: Prisma.CompetencyCreateInput[] = [
   {
     name: "Réaliser",
@@ -353,7 +611,12 @@ const competencyData: Prisma.CompetencyCreateInput[] = [
   {
     name: "Collaborer",
     code: "C6",
-    description: "Acquérir, développer et exploiter les aptitudes nécessaires pour travailler efficacement dans une équipe informatique"
+    description: "Acquérir, développer et exploiter les aptitudes nécessaires pour travailler efficacement dans une équipe informatique",
+    specializations:{
+      connect:{
+        code:"RA"
+      }
+    }
   },
 ]
 
@@ -384,210 +647,163 @@ const competencyData: Prisma.CompetencyCreateInput[] = [
 //   },
 // ]
 
+// Fait
 const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
+  // INFO1 S1
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 1
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:7}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 2
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:7}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 3
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 3}},
+    semester:{connect:{id:7}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 4
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 4}},
+    semester:{connect:{id:7}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 5
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 5}},
+    semester:{connect:{id:7}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 6
-      }
-    },
-    semester:{
-      connect:{
-        id:1
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:7}}
+  },
+  // INFO1 S2
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:8}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 1
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:8}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 2
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 3}},
+    semester:{connect:{id:8}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 3
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 4}},
+    semester:{connect:{id:8}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 4
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 5}},
+    semester:{connect:{id:8}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 5
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:3}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:8}}
+  },
+  // INFO2 S3
+  {
+    class:{connect:{id:4}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:9}}
   },
   {
-    class:{
-      connect:{
-        id:2
-      }
-    },
-    competency:{
-      connect:{
-        id: 6
-      }
-    },
-    semester:{
-      connect:{
-        id:2
-      }
-    }
+    class:{connect:{id:4}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:9}}
+  },
+  {
+    class:{connect:{id:4}},
+    competency:{connect:{id: 3}},
+    semester:{connect:{id:9}}
+  },
+  {
+    class:{connect:{id:4}},
+    competency:{connect:{id: 4}},
+    semester:{connect:{id:9}}
+  },
+  {
+    class:{connect:{id:4}},
+    competency:{connect:{id: 5}},
+    semester:{connect:{id:9}}
+  },
+  {
+    class:{connect:{id:4}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:9}}
+  },
+  // INFO2 S4
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:10}}
+  },
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:10}}
+  },
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 3}},
+    semester:{connect:{id:10}}
+  },
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 4}},
+    semester:{connect:{id:10}}
+  },
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 5}},
+    semester:{connect:{id:10}}
+  },
+  {
+    class:{connect:{id:3}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:10}}
+  },
+  // INFO3 S5
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:11}}
+  },
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:11}}
+  },
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:11}}
+  },
+  // INFO3 S6
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 1}},
+    semester:{connect:{id:12}}
+  },
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 2}},
+    semester:{connect:{id:12}}
+  },
+  {
+    class:{connect:{id:1}},
+    competency:{connect:{id: 6}},
+    semester:{connect:{id:12}}
   },
 ]
 
@@ -597,11 +813,52 @@ const companyData: Prisma.CompanyCreateInput[] = [
     siret: "553 279 879 00672" ,
     business_sector: "supermarket",
     email: "contact@lidl.de",
-    phone: "0469696969" ,
+    phone: "04 69 69 69 69" ,
     adress: "22 rue Joseph Chapelle Lyon 69008 CEDEX" 
+  },
+  {
+    name: "Domaine viticole Martin",
+    siret: "327 360 772 00013" ,
+    business_sector: "Culture de la vigne",
+    email: "martin@domaine-martin.com",
+    phone: "04 90 37 23 20" ,
+    adress: "439 Rte de Vaison, 84850 Travaillan" 
+  },
+  {
+    name: "Vulcania",
+    siret: "423 556 356 00024" ,
+    business_sector: "Gestion des sites et monuments historiques et des attractions touristiques similaires",
+    email: "bienvenue@vulcania.com",
+    phone: "04 73 19 70 00" ,
+    adress: "2 route de Mazayes, 63230 Saint Ours Les Roches" 
+  },
+  {
+    name: "Picard Surgelés",
+    siret: "784 939 688 10915" ,
+    business_sector: "Commerce de détail de produits surgelés",
+    email: "publication@picard.fr",
+    phone: "09 70 82 11 00" ,
+    adress: "12 boulevard Garibaldi – 92130 Issy les Moulineaux" 
+  },
+  {
+    name: "Hexatio",
+    siret: "819 173 022 00016" ,
+    business_sector: "Édition de logiciels applicatifs",
+    email: "contact@hexatio.fr",
+    phone: "09 70 46 60 00" ,
+    adress: "15, place Jules Ferry, 69006 Lyon" 
+  },
+  {
+    name: "Région Auvergne-Rhône-Alpes",
+    siret: "200 053 767 00014" ,
+    business_sector: "Administration publique générale",
+    email: "contact@auvergnerhonealpes.fr",
+    phone: "04 26 73 40 00" ,
+    adress: "101 cours Charlemagne - CS 20033, 69269 LYON CEDEX 02, France" 
   },
 ]
 
+// Fait
 const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
   {
     type: "Stage",
@@ -626,36 +883,161 @@ const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
       }
     } 
   },
+  {
+    type: "Stage",
+    professional_tutor: "Bernard LACOSTE",
+    position: "Développeur",
+    mission: "Développement en PHP/Symfony au sein de l'équipe de développement du service T.M.R. de la D.S.I.",
+    start_date: new Date('2025-04-22'),
+    end_date: new Date('2025-06-28'),
+    company:{connect:{id: 6}},
+    student:{connect:{id: 1}},
+    academic_tutor:{connect:{id: 2}} 
+  },
+  {
+    type: "Alternance",
+    professional_tutor: "François RIVET",
+    position: "Analyste/développeur",
+    mission: "Développement en WLangage au sein de l'équipe de développement.",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    company:{connect:{id: 5}},
+    student:{connect:{id: 1}},
+    academic_tutor:{connect:{id: 3}} 
+  },
+  {
+    type: "Alternance",
+    professional_tutor: "François RIVET",
+    position: "Analyste/développeur",
+    mission: "Développement en WLangage au sein de l'équipe de développement.",
+    start_date: new Date('2025-09-01'),
+    end_date: new Date('2026-08-31'),
+    company:{connect:{id: 5}},
+    student:{connect:{id: 1}},
+    academic_tutor:{connect:{id: 3}} 
+  },
 ]
 
+// Fait
 const moduleTypeData: Prisma.ModuleTypeCreateInput[] = [
   {
     name:"Situation d'apprentissage et d'évaluation",
-    diminutive: "sae",
+    diminutive: "SAE"
   },
   {
     name:"Portfolio",
   },
   {
     name:"Ressource",
+    diminutive: "R."
   },
 ]
 
+// Fait
 const moduleData: Prisma.ModuleCreateInput[] = [
   {
-    name:"Ressource R5.Real.10 : Nouveaux paradigmes de base de donnée",
-    code: "R.Real.10",
+    name:"Implémentation d'un besoin client",
+    code: "S1.01",
+    moduleType:{connect:{id:1}}
   },
   {
-    name:"Ressource R5.01 : Initiation au management d’une équipe de projet informatique",
-    code: "R.01",
+    name:"Comparaison d'approches algorithmiques",
+    code: "S1.02",
+    moduleType:{connect:{id:1}}
   },
   {
-    name:"Ressource R5.02 : Projet personnel et professionnel",
-    code: "R.02",
+    name:"Installation d'un poste pour le développement",
+    code: "S1.03",
+    moduleType:{connect:{id:1}}
+  },
+  {
+    name:"Création d'une base de données",
+    code: "S1.04",
+    moduleType:{connect:{id:1}}
+  },
+  {
+    name:"Recueil des besoins",
+    code: "S1.05",
+    moduleType:{connect:{id:1}}
+  },
+  {
+    name:"Découverte de l'environnement économique et écologique",
+    code: "S1.06",
+    moduleType:{connect:{id:1}}
+  },
+  {
+    name:"Algorithmique",
+    code: "R1.01-1",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"C et GIT (4h)",
+    code: "R1.01-2",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Développement d'interfaces web",
+    code: "R1.02",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Introduction à l'architecture des ordinateurs",
+    code: "R1.03",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Introduction aux systèmes d'exploitation et à leur fonctionnement",
+    code: "R1.04",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Conception BD",
+    code: "R1.05-1",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"SQL",
+    code: "R1.05-2",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Mathématiques discrètes",
+    code: "R1.06",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Outils mathématiques fondamentaux",
+    code: "R1.07",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Gestion des organisations",
+    code: "R1.08",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Économie durable et numérique",
+    code: "R1.09",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Anglais technique",
+    code: "R1.10",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Bases de la communication",
+    code: "R1.11",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Projet Professionnel et Personnel",
+    code: "R1.12",
+    moduleType:{connect:{id:3}}
   },
 ]
 
+// Fait
 const absenceData: Prisma.AbsenceCreateInput[] = [
   {
     date: new Date('2025-12-16T08:00Z'),
@@ -699,73 +1081,481 @@ const absenceData: Prisma.AbsenceCreateInput[] = [
   },
 ]
 
+// Fait
 const teachingUnitData: Prisma.TeachingUnitCreateInput[] = [
   {
-    name: "Unité d'enseignement 1",
-    code: "UE1",
-    competency:{
-      connect:{
-        id:1
-      }
-    }
+    name: "Unité d'enseignement 11",
+    code: "UE11",
+    competency:{connect:{id:1}}
   },
   {
-    name: "Unité d'enseignement 2",
-    code: "UE2",
-    competency:{
-      connect:{
-        id:2
-      }
-    }
+    name: "Unité d'enseignement 12",
+    code: "UE12",
+    competency:{connect:{id:2}}
   },
   {
-    name: "Unité d'enseignement 3",
-    code: "UE3",
-    competency:{
-      connect:{
-        id:3
-      }
-    }
+    name: "Unité d'enseignement 13",
+    code: "UE13",
+    competency:{connect:{id:3}}
+  },
+
+  {
+    name: "Unité d'enseignement 14",
+    code: "UE14",
+    competency:{connect:{id:4}}
+  },
+
+  {
+    name: "Unité d'enseignement 15",
+    code: "UE15",
+    competency:{connect:{id:5}}
+  },
+
+  {
+    name: "Unité d'enseignement 16",
+    code: "UE16",
+    competency:{connect:{id:6}}
+  },
+
+  {
+    name: "Unité d'enseignement 21",
+    code: "UE21",
+    competency:{connect:{id:1}}
+  },
+
+  {
+    name: "Unité d'enseignement 22",
+    code: "UE22",
+    competency:{connect:{id:2}}
+  },
+
+  {
+    name: "Unité d'enseignement 23",
+    code: "UE23",
+    competency:{connect:{id:3}}
+  },
+
+  {
+    name: "Unité d'enseignement 24",
+    code: "UE24",
+    competency:{connect:{id:4}}
+  },
+
+  {
+    name: "Unité d'enseignement 25",
+    code: "UE25",
+    competency:{connect:{id:5}}
+  },
+
+  {
+    name: "Unité d'enseignement 26",
+    code: "UE26",
+    competency:{connect:{id:6}}
+  },
+
+  {
+    name: "Unité d'enseignement 31",
+    code: "UE31",
+    competency:{connect:{id:1}}
+  },
+
+  {
+    name: "Unité d'enseignement 32",
+    code: "UE32",
+    competency:{connect:{id:2}}
+  },
+
+  {
+    name: "Unité d'enseignement 33",
+    code: "UE33",
+    competency:{connect:{id:3}}
+  },
+
+  {
+    name: "Unité d'enseignement 34",
+    code: "UE4",
+    competency:{connect:{id:4}}
+  },
+
+  {
+    name: "Unité d'enseignement 35",
+    code: "UE35",
+    competency:{connect:{id:5}}
+  },
+
+  {
+    name: "Unité d'enseignement 36",
+    code: "UE36",
+    competency:{connect:{id:6}}
+  },
+
+  {
+    name: "Unité d'enseignement 41",
+    code: "UE41",
+    competency:{connect:{id:1}}
+  },
+
+  {
+    name: "Unité d'enseignement 42",
+    code: "UE42",
+    competency:{connect:{id:2}}
+  },
+
+  {
+    name: "Unité d'enseignement 43",
+    code: "UE43",
+    competency:{connect:{id:3}}
+  },
+
+  {
+    name: "Unité d'enseignement 44",
+    code: "UE44",
+    competency:{connect:{id:4}}
+  },
+
+  {
+    name: "Unité d'enseignement 45",
+    code: "UE45",
+    competency:{connect:{id:5}}
+  },
+
+  {
+    name: "Unité d'enseignement 46",
+    code: "UE46",
+    competency:{connect:{id:6}}
+  },
+
+  {
+    name: "Unité d'enseignement 51",
+    code: "UE51",
+    competency:{connect:{id:1}}
+  },
+
+  {
+    name: "Unité d'enseignement 52",
+    code: "UE52",
+    competency:{connect:{id:2}}
+  },
+
+  {
+    name: "Unité d'enseignement 56",
+    code: "UE56",
+    competency:{connect:{id:6}}
+  },
+
+  {
+    name: "Unité d'enseignement 61",
+    code: "UE61",
+    competency:{connect:{id:1}}
+  },
+
+  {
+    name: "Unité d'enseignement 62",
+    code: "UE62",
+    competency:{connect:{id:2}}
+  },
+
+  {
+    name: "Unité d'enseignement 66",
+    code: "UE66",
+    competency:{connect:{id:6}}
   },
 ]
 
+// Fait
 const averageMarkData: Prisma.AverageMarkCreateInput[] = [
   {
-    value: 12.5,
-    module:{
-      connect:{
-        id:1
-      }
-    },
-    student:{
-      connect:{
-        id:1
-      }
-    },
-    teacher:{
-      connect:{
-        id:1
-      }
-    },
+    value: 12,
+    module:{connect:{id:1}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 12,
+    module:{connect:{id:2}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.9,
+    module:{connect:{id:3}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.75,
+    module:{connect:{id:4}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 11.481,
+    module:{connect:{id:5}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 9.375,
+    module:{connect:{id:6}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.43,
+    module:{connect:{id:7}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 12.25,
+    module:{connect:{id:8}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.75,
+    module:{connect:{id:9}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.25,
+    module:{connect:{id:10}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 7.5,
+    module:{connect:{id:11}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 16.9,
+    module:{connect:{id:12}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.5,
+    module:{connect:{id:13}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 15.8,
+    module:{connect:{id:14}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.6,
+    module:{connect:{id:15}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.75,
+    module:{connect:{id:16}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 11.375,
+    module:{connect:{id:17}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.09,
+    module:{connect:{id:18}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.766,
+    module:{connect:{id:19}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 18.25,
+    module:{connect:{id:20}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
   },
 ]
 
+// Fait
 const averageMarkTeachingUnitData: Prisma.AverageMarkTeachingUnitCreateInput[] = [
   {
-    coefficient: 2,
-    averageMark:{
-      connect:{
-        id:1
-      }
-    },
-    teachingUnit:{
-      connect:{
-        id:1
-      }
-    }
+    coefficient: 40,
+    averageMark:{connect:{id:1}},
+    teachingUnit:{connect:{id:1}}
+  },
+  {
+    coefficient: 40,
+    averageMark:{connect:{id:2}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 40,
+    averageMark:{connect:{id:3}},
+    teachingUnit:{connect:{id:3}}
+  },
+  {
+    coefficient: 40,
+    averageMark:{connect:{id:4}},
+    teachingUnit:{connect:{id:4}}
+  },
+  {
+    coefficient: 40,
+    averageMark:{connect:{id:5}},
+    teachingUnit:{connect:{id:5}}
+  },
+  {
+    coefficient: 40,
+    averageMark:{connect:{id:6}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 18,
+    averageMark:{connect:{id:7}},
+    teachingUnit:{connect:{id:1}}
+  },
+  {
+    coefficient: 10,
+    averageMark:{connect:{id:7}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 24,
+    averageMark:{connect:{id:8}},
+    teachingUnit:{connect:{id:1}}
+  },
+  {
+    coefficient: 14,
+    averageMark:{connect:{id:8}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 12,
+    averageMark:{connect:{id:9}},
+    teachingUnit:{connect:{id:1}}
+  },
+  {
+    coefficient: 18,
+    averageMark:{connect:{id:9}},
+    teachingUnit:{connect:{id:5}}
+  },
+  {
+    coefficient: 5,
+    averageMark:{connect:{id:9}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 3,
+    averageMark:{connect:{id:10}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 21,
+    averageMark:{connect:{id:10}},
+    teachingUnit:{connect:{id:3}}
+  },
+  {
+    coefficient: 3,
+    averageMark:{connect:{id:11}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 21,
+    averageMark:{connect:{id:11}},
+    teachingUnit:{connect:{id:3}}
+  },
+  {
+    coefficient: 14,
+    averageMark:{connect:{id:12}},
+    teachingUnit:{connect:{id:4}}
+  },
+  {
+    coefficient: 22,
+    averageMark:{connect:{id:13}},
+    teachingUnit:{connect:{id:4}}
+  },
+  {
+    coefficient: 15,
+    averageMark:{connect:{id:14}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 18,
+    averageMark:{connect:{id:14}},
+    teachingUnit:{connect:{id:4}}
+  },
+  {
+    coefficient: 15,
+    averageMark:{connect:{id:15}},
+    teachingUnit:{connect:{id:2}}
+  },
+  {
+    coefficient: 27,
+    averageMark:{connect:{id:16}},
+    teachingUnit:{connect:{id:5}}
+  },
+  {
+    coefficient: 11,
+    averageMark:{connect:{id:16}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:17}},
+    teachingUnit:{connect:{id:5}}
+  },
+  {
+    coefficient: 11,
+    averageMark:{connect:{id:17}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:18}},
+    teachingUnit:{connect:{id:1}}
+  },
+  {
+    coefficient: 12,
+    averageMark:{connect:{id:18}},
+    teachingUnit:{connect:{id:3}}
+  },
+  {
+    coefficient: 11,
+    averageMark:{connect:{id:18}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:19}},
+    teachingUnit:{connect:{id:3}}
+  },
+  {
+    coefficient: 15,
+    averageMark:{connect:{id:19}},
+    teachingUnit:{connect:{id:5}}
+  },
+  {
+    coefficient: 11,
+    averageMark:{connect:{id:19}},
+    teachingUnit:{connect:{id:6}}
+  },
+  {
+    coefficient: 11,
+    averageMark:{connect:{id:20}},
+    teachingUnit:{connect:{id:6}}
   },
 ]
 
+// Fait
 const teacherClassModuleData: Prisma.TeacherClassModuleCreateInput[] = [
   {
     teacher:{
