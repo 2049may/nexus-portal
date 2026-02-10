@@ -3,26 +3,60 @@ import { StudentFilePage } from './features/student-file/student-file-page/stude
 import { Dashboard } from './features/dashboard/dashboard';
 import { StudentSurvey } from './features/student-survey/student-survey-page/student-survey-page';
 import { StudentSurveyAnswer } from './features/student-survey/student-survey-answer-page/student-survey-answer-page';
+import { LoginComponent } from './features/auth/login.component';
+import { Layout } from './shared/components/layout/layout/layout';
+import { authGuard, roleGuard } from './core/guards/auth.guard';
+import { UserType } from '@server/db/generated/enums';
 
 export const routes: Routes = [
     {
-        path: 'dashboard',
-        component: Dashboard,
-        title: 'Tableau de Bord',
+        path: 'login',
+        component: LoginComponent,
+        title: 'Connexion'
     },
     {
-        path: 'student-file',
-        component: StudentFilePage,
-        title: 'Dossier Étudiant'
+        path: 'auth/callback',
+        loadComponent: () => import('./features/auth/auth-callback.component').then(m => m.AuthCallbackComponent),
+    },
+    
+    {
+        path: '',
+        component: Layout,
+        canActivate: [authGuard],
+        children: [
+            {
+                path: 'dashboard',
+                component: Dashboard,
+                title: 'Tableau de Bord',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'student-file',
+                component: StudentFilePage,
+                title: 'Dossier Étudiant',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'student-survey',
+                component: StudentSurvey,
+                title: 'Enquêtes Étudiant',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'student-survey-answer/:id/:readonly',
+                component: StudentSurveyAnswer,
+                title: 'Enquêtes Étudiant',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: '',
+                redirectTo: '/dashboard',
+                pathMatch: 'full'
+            }
+        ]
     },
     {
-        path: 'student-survey',
-        component: StudentSurvey,
-        title: 'Enquêtes Étudiant'
-    },
-    {
-        path: 'student-survey-answer/:id/:readonly',
-        component: StudentSurveyAnswer,
-        title: 'Enquêtes Étudiant'
+        path: '**',
+        redirectTo: '/login'
     }
 ];
