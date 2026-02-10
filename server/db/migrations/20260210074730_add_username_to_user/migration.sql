@@ -8,12 +8,9 @@
   - Added the required column `username` to the `User` table without a default value. This is not possible if the table is not empty.
 
 */
--- DropIndex
-DROP INDEX "Student_studentCode_key";
 
 -- AlterTable
-ALTER TABLE "Student" DROP COLUMN "studentCode",
-ADD COLUMN     "student_code" TEXT NOT NULL;
+ALTER TABLE "Student" ADD COLUMN     "student_code" TEXT NOT NULL;
 
 -- AlterTable
 ALTER TABLE "User" ADD COLUMN     "username" TEXT NOT NULL;
