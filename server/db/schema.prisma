@@ -9,16 +9,18 @@ datasource db {
 
 model User {
   id    Int     @id @default(autoincrement())
+  gitlab_id Int @unique
   first_name String
   last_name String
+  username String @unique
   personal_email String @unique
   school_email String @unique
-  password String
+  avatar_url String?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
+  type UserType
   annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
-  type UserType?
   student Student?
   teacher Teacher?
   roles Role[]
@@ -47,6 +49,7 @@ model Student {
   diploma String?
   is_representative Boolean
   user_id Int      @unique
+  student_code String @unique
   user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
@@ -60,8 +63,8 @@ model Student {
 model Teacher {
   id         Int      @id @default(autoincrement())
   phone String?
-  userId Int      @unique
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user_id Int      @unique @map("userId")
+  user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
   workExperiences WorkExperience[]
   averageMarks AverageMark[]
   teacherClassModules TeacherClassModule[]
