@@ -1,4 +1,3 @@
-// server/src/config/gitlab.config.ts
 export const GITLAB_CONFIG = {
   baseUrl: 'https://forge.univ-lyon1.fr',
   clientId: process.env.GITLAB_APPLICATION_ID!,
