@@ -11,14 +11,16 @@
         <tbody>
             <tr class="border-b border-border-grey">
                 <th class="w-1/5 p-4 font-bold">Identité</th>
-                <td class="text-grey">{{ identity() }}</td>
+                <td class="text-grey">{{ firstName() |titlecase}} {{ lastName() }}</td>
             </tr>
 
 
             <tr>
                 <th class="w-1/5 p-4 font-bold">Mail étudiant</th>
-                <td class="text-grey">{{ email() }}</td>
+                <td class="text-grey">{{ schoolEmail() }}</td>
             </tr>
+
+
 
             @if (alumniEmail()) {
             <tr>
