@@ -12,7 +12,7 @@
         <div class="flex items-center space-x-4">
             @if (user$ | async; as user) {
                 <div class="text-right">
-                    <p class="text-sm font-medium text-dark-blue">{{ user.first_name }} {{ user.last_name }}</p>
+                    <p class="text-sm font-medium text-dark-blue">{{ user.first_name | titlecase }} {{ user.last_name }}</p>
                     <p class="text-xs text-gray-500">{{ user.type }}</p>
                 </div>
                 
@@ -22,7 +22,7 @@
                   class="cursor-pointer">
                     <img [src]="user.avatar_url || 'https://i.pinimg.com/736x/71/8c/59/718c59085be93a4af47c41faf24a75e2.jpg'" 
                          alt="Profile" 
-                         class="w-10 h-10 rounded-full">
+                         class="w-10 h-10 rounded-full border-2 border-dark-blue">
                 </button>
                 
                 <ul class="dropdown menu w-52 rounded-box bg-base-100 shadow-sm"
