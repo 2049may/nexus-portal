@@ -9,68 +9,75 @@ const userData: Prisma.UserCreateInput[] = [
   {
     first_name: 'Willy',
     last_name: 'Alaprod',
+    username: 'p2306986',
     personal_email: 'maire2paname@gmail.com',
     school_email: 'willy.alaprod@etu.univ-lyon1.fr',
-    password: 'maire2paname',
+    gitlab_id: 123456,
     type: 'Student',
   },
   {
     first_name: 'Feyza',
     last_name: 'Tinasteppe',
+    username: 'p2306987',
     personal_email: 'feyza.tinasteppe@gmail.com',
+    gitlab_id: 654321,
     school_email: 'feyza.tinasteppe@etu.univ-smb.fr',
-    password: '123password',
     type: 'Student',
   },
   {
     first_name: 'Alice',
     last_name: 'Berger',
+    username: 'p2306988',
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
-    password: '123azerty',
+    gitlab_id: 111222,
     type: 'Student'
   },
   {
     first_name: 'Rayan',
     last_name: 'Cerfia',
+    username: 'rayan.cerfia',
     personal_email: 'rayan@prisma.io',
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
-    password: '123azerty',
+    gitlab_id: 333444,
     type: 'Teacher'
   }
 ]
 
 const studentData: Prisma.StudentCreateInput[] = [
   {
+    student_code: 'p2306986',
     high_school: 'Louis le grand',
     diploma: 'Baccalauréat Général, spécialités : Mathématiques, Physique-Chimie, options : Mathématiques Expertes',
     is_representative: true,
     studentCode: 'p2302844',
     user: {
       connect: {
-        school_email:'willy.alaprod@etu.univ-lyon1.fr'
+        school_email: 'willy.alaprod@etu.univ-lyon1.fr',
       }
     },
   },
    {
-    high_school: 'Colbert',
-    diploma: 'Baccalauréat Général, spécialités : HGGSP, HLP, NSI',
-    is_representative: true,
-    studentCode: 'p2302845',
-    user: {
-      connect: {
-        school_email:'feyza.tinasteppe@etu.univ-smb.fr'
-      }
-    },
-  },
+    
+     student_code: 'p2306987',
+     high_school: 'Colbert',
+     diploma: 'Baccalauréat Général, spécialités : HGGSP, HLP, NSI',
+     is_representative: true,
+     user: {
+       connect: {
+         school_email: 'feyza.tinasteppe@etu.univ-smb.fr'
+       }
+     },
+   },
   {
+    student_code: 'p2306988',
     high_school: 'Henri IV',
     diploma: 'Baccalauréat Général, spécialités : Numérique et Sciences Informatiques, Mathématiques, options : Mathématiques Expertes',
     is_representative: false,
     studentCode: 'p2302846',
     user: {
       connect: {
-        school_email:'alice.berger@etu.univ-lyon1.fr'
+        school_email: 'alice.berger@etu.univ-lyon1.fr'
       }
     },
   }

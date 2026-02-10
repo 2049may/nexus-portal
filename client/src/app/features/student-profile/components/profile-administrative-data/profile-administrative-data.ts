@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { AuthService } from '../../../../core/services/auth-service';
 import { LucideAngularModule } from "lucide-angular";
+import { AuthService } from '../../../../core/auth-service';
 
 @Component({
   selector: 'app-profile-administrative-data',
@@ -15,7 +15,8 @@ export class ProfileAdministrativeData {
   identity = signal<string>(`${this.user()?.first_name} ${this.user()?.last_name}`);
   email = signal<string>(this.user()?.school_email || '');
   alumniEmail = signal<string>(this.user() && 'alumniEmail' in this.user()! ? (this.user() as any).alumniEmail : '');
-  studentCode = signal<string>(this.user() && 'studentCode' in this.user()! ? (this.user() as any).studentCode : '');
+  studentCode = signal<string>(this.user()?.username || '');
+  avatarUrl = signal<string>(this.user()?.avatar_url || '');
 
   ngOnInit(): void {
     }

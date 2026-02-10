@@ -1,20 +1,20 @@
 import { Component, inject, input, OnInit } from '@angular/core';
-import { AuthService } from '../../../../core/services/auth-service';
+import { AuthService } from '../../../../core/auth-service';
+import { Observable } from 'rxjs/internal/Observable';
+import { UserModel } from '../../../../models/user-model';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-welcome-section',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './welcome-section.html',
   styleUrl: './welcome-section.css',
 })
-export class WelcomeSection implements OnInit {
+export class WelcomeSection {
   private readonly authService = inject(AuthService)
-  user = this.authService.getCurrentUser
-  role = this.authService.getUserRole
+  user$: Observable<UserModel | null> = this.authService.currentUser$;
 
   ngOnInit(): void {
-    this.authService.logout();
-    this.authService.login('jean.dupont@etu.univ-lyon1.fr', 'password').subscribe();
-
+    this.user$.subscribe();
   }
 }

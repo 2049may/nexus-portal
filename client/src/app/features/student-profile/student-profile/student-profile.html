@@ -3,12 +3,8 @@
 
         <div class="w-1/2 flex flex-col items-center justify-center">
             <div class="relative">
-                <img src="https://i.pinimg.com/736x/71/8c/59/718c59085be93a4af47c41faf24a75e2.jpg" alt="Profile"
-                    class="w-28 h-28 rounded-full border-4 border-blue" />
-                <button
-                    class="absolute bottom-0 right-0 bg-white rounded-full p-2 border border-border-grey hover:shadow-md">
-                    <lucide-icon [name]="'pencil'" class="w-5 text-gray-600" />
-                </button>
+                <img [src]="avatarUrl" alt="Profile"
+                    class="w-28 h-28 rounded-full border-3 border-dark-blue" />
             </div>
             <h2 class="mt-4 text-2xl font-semibold text-dark-blue">
                 {{ user?.first_name }} {{ user?.last_name }}

@@ -1,0 +1,10 @@
+<div class="flex h-screen">
+    <app-sidebar />
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden"></div>
+    <div class="flex-1 lg:ml-0 ml-0 lg:pl-64">
+        <app-header [title]="title()" />
+        <main id="main-content" class="p-6 lg:p-8 space-y-6">
+            <router-outlet />
+        </main>
+    </div>
+</div>
