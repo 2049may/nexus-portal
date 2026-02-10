@@ -1,11 +1,14 @@
 import { Component, input, inject } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
-import { AuthService } from '../../../core/services/auth-service';
+import { AuthService } from '../../../core/auth-service';
+import { AsyncPipe } from '@angular/common';
+import { Observable } from 'rxjs';
+import { UserModel } from '../../../models/user-model';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, AsyncPipe],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -13,10 +16,13 @@ export class Header {
   private readonly authService = inject(AuthService);
   
   title = input<string>('Suivi du Cursus Étudiant');
-  username = this.authService.getCurrentUser;
-  role = this.authService.getUserRole();
+  user$: Observable<UserModel | null> = this.authService.currentUser$;
 
-  loginWithGitlab() {
-    window.location.href = 'http://localhost:3000/auth/gitlab';
+  logout(): void {
+    this.authService.logout();
+  }
+
+  ngOnInit(): void {
+    this.user$.subscribe();
   }
 }
