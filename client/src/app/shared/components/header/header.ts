@@ -1,14 +1,14 @@
 import { Component, input, inject } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { AuthService } from '../../../core/auth-service';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, TitleCasePipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { UserModel } from '../../../models/user-model';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [LucideAngularModule, AsyncPipe],
+  imports: [LucideAngularModule, AsyncPipe, TitleCasePipe],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
