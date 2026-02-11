@@ -118,6 +118,19 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
         id: 1
       }
     }
+  },
+  {
+    content: 'meow',
+    recipient: {
+      connect: {
+        student_code: 'p2308653'
+      }
+    },
+    author: {
+      connect: {
+        id: 1
+      }
+    }
   }
 ]
 
