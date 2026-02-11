@@ -19,7 +19,6 @@ model User {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   type UserType
-  annotations Annotation[] @relation("recipient")
   written_annotations Annotation[] @relation("author")
   student Student?
   teacher Teacher?
@@ -31,7 +30,7 @@ model Annotation {
   id        Int      @id @default(autoincrement())
   author    User?    @relation(name:"author", fields: [author_id], references: [id], onDelete: SetNull)
   author_id  Int?
-  recipient    User?    @relation(name:"recipient", fields: [recipient_id], references: [id], onDelete: Cascade)
+  recipient    Student?    @relation(name:"recipient", fields: [recipient_id], references: [id], onDelete: Cascade)
   recipient_id  Int?
   content   String?
   created_at DateTime @default(now())
@@ -52,6 +51,7 @@ model Student {
   student_code String @unique
   user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
   studentCode String @unique
+  annotations Annotation[] @relation("recipient")
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
   absences Absence[]

@@ -46,11 +46,10 @@ const userData: Prisma.UserCreateInput[] = [
 
 const studentData: Prisma.StudentCreateInput[] = [
   {
-    student_code: 'p2306986',
     high_school: 'Louis le grand',
     diploma: 'Baccalauréat Général, spécialités : Mathématiques, Physique-Chimie, options : Mathématiques Expertes',
     is_representative: true,
-    studentCode: 'p2302844',
+    student_code: 'p2302844',
     user: {
       connect: {
         school_email: 'willy.alaprod@etu.univ-lyon1.fr',
@@ -74,7 +73,6 @@ const studentData: Prisma.StudentCreateInput[] = [
     high_school: 'Henri IV',
     diploma: 'Baccalauréat Général, spécialités : Numérique et Sciences Informatiques, Mathématiques, options : Mathématiques Expertes',
     is_representative: false,
-    studentCode: 'p2302846',
     user: {
       connect: {
         school_email: 'alice.berger@etu.univ-lyon1.fr'
@@ -107,6 +105,19 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
         id: 3
       }
     },
+  },
+  {
+    content: 'la goat',
+    recipient: {
+      connect: {
+        id: 5
+      }
+    },
+    author: {
+      connect: {
+        id: 1
+      }
+    }
   }
 ]
 
