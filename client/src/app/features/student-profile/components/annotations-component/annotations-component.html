@@ -4,6 +4,10 @@
         <h2 class="px-4">Annotations</h2>
     </div>
 </div>
-<div class="annotations-content p-4">
-    <p class="text-grey">Aucune annotation pour le moment.</p>
+<div class="annotations-content p-4 flex gap-4">
+    @for (annotation of annotations$ | async; track annotation.id) {
+        <app-annotation-item [annotation]="annotation" />
+    } @empty {
+        <p class="text-grey">Aucune annotation pour le moment.</p>
+    }
 </div>
