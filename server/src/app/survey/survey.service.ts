@@ -3,7 +3,7 @@ import HttpException from '../http_exception/http-exception.model';
 import { Option, Question, Student, Survey } from "../../../db/generated/client";
 import { surveyMapper } from './survey.mapper';
 import { studentMapper } from '../student/student.mapper';
-import { HalfGroupWithStudents } from './dto/half-group-with-students-dto';
+import { HalfGroupWithStudents } from '../half-group/dto/half-group-with-students-dto';
 
 export const getAllSurveys = async () => {
   console.log("recherche des enquêtes");
