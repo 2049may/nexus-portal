@@ -22,7 +22,7 @@ export class DashboardAlert {
   alerts$: Observable<AlertModel[]> | undefined;
 
   ngOnInit(): void {
-    this.alerts$ = this.alertsService.getAlertsByStudentId(this.userId);
+    this.alerts$ = this.alertsService.getAlertsByStudentId(3);
   }
 
   toggleCollapse() {
