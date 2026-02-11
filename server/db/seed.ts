@@ -97,7 +97,7 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
     content: 'Maire de la ville de Paris',
     recipient:{
       connect:{
-        id: 1
+        student_code: 'p2302844'
       }
     },
     author:{
@@ -110,7 +110,7 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
     content: 'la goat',
     recipient: {
       connect: {
-        id: 3
+        student_code: 'p2308653'
       }
     },
     author: {

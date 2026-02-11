@@ -11,7 +11,17 @@ export class AnnotationService {
 
   constructor(private http: HttpClient) {}
 
-  getAnnotationsByRecipientId(recipientId: number) {
+  getAllAnnotations() {
+    return this.http.get<AnnotationModel[]>(this.baseUrl).pipe(
+      map(annotation => annotation.map(a => ({
+        ...a,
+        created_at: new Date(a.created_at),
+        updated_at: new Date(a.updated_at)
+      })))
+    );
+  }
+
+  getAnnotationsByRecipientId(recipientId: number | null) {
     return this.http.get<AnnotationModel[]>(`${this.baseUrl}/${recipientId}`).pipe(
       map(annotation => annotation.map(a => ({
         ...a,
@@ -21,7 +31,7 @@ export class AnnotationService {
     );
   }
 
-  getAnnotationCountByRecipientId(recipientId: number) {
+  getAnnotationCountByRecipientId(recipientId: number | null) {
     return this.http.get<number>(`${this.baseUrl}/count/${recipientId}`);
   }
 

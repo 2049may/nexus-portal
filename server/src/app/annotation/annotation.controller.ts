@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { getAnnotationCountByRecipientId, getAnnotationsByRecipientId } from "./annotation.service";
+import { getAllAnnotations, getAnnotationCountByRecipientId, getAnnotationsByRecipientId } from "./annotation.service";
 
 const router = Router();
 
@@ -8,7 +8,8 @@ const router = Router();
  */
 router.get('/annotations', (req: Request, res: Response, next: NextFunction) => {
     try {
-        res.send('Annotations endpoint works!');
+        const result = getAllAnnotations();
+        res.json(result);
     } catch (error) {
         next(error);
     }

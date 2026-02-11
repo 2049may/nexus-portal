@@ -1,6 +1,11 @@
 import prisma from "../../client";
 import { annotationMapper } from "./annotation.mapper";
 
+export const getAllAnnotations = async () => {
+    const annotations = await prisma.annotation.findMany();
+    return annotations.map(annotationMapper);
+}
+
 export const getAnnotationsByRecipientId = async (id: number) => {
     const annotations = await prisma.annotation.findMany({
         where: {
