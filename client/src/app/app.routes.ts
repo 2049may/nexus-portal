@@ -58,6 +58,18 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
+                path: 'resp-peda-survey',
+                component: RespPedaSurvey,
+                title: 'Enquêtes Responsable Pédagogique',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'create-survey-page/:id',
+                component: CreateSurvey,
+                title: 'Création d\'enquête',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
                 path: '',
                 redirectTo: '/dashboard',
                 pathMatch: 'full'
