@@ -22,8 +22,8 @@ export class AlertService {
     );
   }
 
-  getAlertsByUserId(userId: number): Observable<AlertModel[]> {
-    const url = `${this.apiUrl}/user/${userId}`;
+  getAlertsByStudentId(userId: number | null): Observable<AlertModel[]> {
+    const url = `${this.apiUrl}/student/${userId}`;
     return this.http.get<{ alerts: AlertModel[] }>(url).pipe(
       map(response => response.alerts.map(a => ({
         ...a,
