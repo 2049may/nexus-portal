@@ -13,9 +13,9 @@ export const getAllAlerts = async (): Promise<{ alerts: Alert[] }> => {
   };
 }
 
-export const getAlertsByUserId = async (userId: number) => {
+export const getAlertsByStudentId = async (studentId: number | null) => {
   const alerts = await prisma.alert.findMany({
-    where: { student_id: userId },
+    where: { student_id: studentId },
     orderBy: {
       created_at: 'desc',
     },

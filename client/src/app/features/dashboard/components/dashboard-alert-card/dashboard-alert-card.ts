@@ -15,10 +15,12 @@ import { AsyncPipe } from '@angular/common';
 export class DashboardAlert {
   isCollapsed = false;
   private readonly alertsService = inject(AlertService);
-  alerts$!: Observable<AlertModel[]>;
+  user = this.authService.getCurrentUser();
+  userId = this.user ? this.user.id : null;
+  alerts$: Observable<AlertModel[]> | undefined;
 
   ngOnInit(): void {
-    this.alerts$ = this.alertsService.getAlertsByUserId(1); // TODO : remplacer par l'id de l'user co apres auth lol..
+    this.alerts$ = this.alertsService.getAlertsByStudentId(3);
   }
 
   toggleCollapse() {

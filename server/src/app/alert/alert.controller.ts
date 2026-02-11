@@ -1,5 +1,5 @@
 import { NextFunction, Router, Request, Response } from "express";
-import { getAlertsByUserId, getAllAlerts } from "./alert.service";
+import { getAlertsByStudentId, getAllAlerts } from "./alert.service";
 
 const router = Router();
 
@@ -18,15 +18,15 @@ router.get('/alerts', async (req: Request, res: Response, next: NextFunction) =>
 });
 
 /**
- * Get alerts by user ID
- * @route {GET} /alerts/user/:userId
- * @param userId - ID of the user
- * @returns list of alerts for the specified user
+ * Get alerts by student ID
+ * @route {GET} /alerts/student/:studentId
+ * @param studentId - ID of the student
+ * @returns list of alerts for the specified student
  */
-router.get('/alerts/user/:userId', async (req: Request, res: Response, next: NextFunction) => {
+router.get('/alerts/student/:studentId', async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const userId = parseInt(req.params.userId, 10);
-        const alerts = await getAlertsByUserId(userId);
+        const studentId = parseInt(req.params.studentId, 10);
+        const alerts = await getAlertsByStudentId(studentId);
         res.json({ alerts });
     } catch (error) {
         next(error);
