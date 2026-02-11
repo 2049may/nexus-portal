@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import {
-    createUser,
+  createUser,
   getAllUsers,
   getUserById,
   updateUser,
@@ -26,7 +26,7 @@ router.get('/users', async (req: Request, res: Response, next: NextFunction) => 
 
 /**
  * Get user
- * @route {GET} /user/:id
+ * @route {GET} /users/:id
  * @param id id of the user
  */
 router.get(

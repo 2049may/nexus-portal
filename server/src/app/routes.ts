@@ -6,6 +6,8 @@ import questionController from './question/question.controller';
 import optionController from './option/option.controller';
 import responseController from './response/response.controller';
 import annotationController from './annotation/annotation.controller';
+import competencyController from './competency/competency.controller';
+import studentController from './student/student.controller';
 
 const api = Router()
   .use(userController)
@@ -14,6 +16,8 @@ const api = Router()
   .use(questionController)
   .use(optionController)
   .use(responseController)
-  .use(annotationController);
+  .use(competencyController)
+  .use(annotationController)
+  .use(studentController);
 
 export default Router().use('/api', api);

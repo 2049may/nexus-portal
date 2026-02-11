@@ -14,21 +14,21 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
   getUserById(userId: number): Observable<UserModel> {
-  const url = `${this.apiUrl}/${userId}`;
-  return this.http.get<{ user: any }>(url).pipe(
-    map(response => {
-      const u = response.user;
-      return {
-        id: u.id,
-        first_name: u.first_name,
-        last_name: u.last_name,
-        personal_email: u.personal_email,
-        school_email: u.school_email,
-        student: u.student as StudentModel,
-        created_at: u.created_at ? new Date(u.created_at) : null,
-        updated_at: u.updated_at ? new Date(u.updated_at) : null,
-      } as UserModel;
-    })
-  );
-}  
+    const url = `${this.apiUrl}/${userId}`;
+    return this.http.get<{ user: any }>(url).pipe(
+      map(response => {
+        const u = response.user;
+        return {
+          id: u.id,
+          first_name: u.first_name,
+          last_name: u.last_name,
+          personal_email: u.personal_email,
+          school_email: u.school_email,
+          student: u.student as StudentModel,
+          created_at: u.created_at ? new Date(u.created_at) : null,
+          updated_at: u.updated_at ? new Date(u.updated_at) : null,
+        } as UserModel;
+      })
+    );
+  }  
 }
