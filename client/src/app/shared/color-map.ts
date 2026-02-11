@@ -4,4 +4,5 @@ export const COLOR_MAP: Record<string, { text: string; bg: string; border: strin
   blue: { text: 'text-blue', bg: 'bg-light-blue', border: 'border-blue' },
   orange: { text: 'text-orange', bg: 'bg-light-orange', border: 'border-orange' },
   yellow: { text: 'text-yellow', bg: 'bg-light-yellow', border: 'border-yellow' },
+  purple: { text: 'text-purple', bg: 'bg-light-purple', border: 'border-purple' },
 };
