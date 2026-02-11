@@ -17,7 +17,6 @@ export class DashboardAlert {
   isCollapsed = false;
   private readonly authService = inject(AuthService);
   private readonly alertsService = inject(AlertService);
-  private readonly authService = inject(AuthService);
   user = this.authService.getCurrentUser();
   userId = this.user ? this.user.id : null;
   alerts$: Observable<AlertModel[]> | undefined;
