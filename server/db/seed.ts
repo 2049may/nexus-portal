@@ -193,7 +193,7 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
     content: 'meow',
     recipient: {
       connect: {
-        student_code: 'p2308653'
+        student_code: 'p2302844'
       }
     },
     author: {
@@ -471,7 +471,7 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
         id:1
       }
     }
-  },
+  }
 ]
 
 // Fait

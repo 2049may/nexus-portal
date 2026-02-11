@@ -10,6 +10,7 @@ import { UserType } from '@server/db/generated/enums';
 import { StudentProfile } from './features/student-profile/student-profile/student-profile';
 import { RespPedaSurvey } from './features/resp-peda-survey/resp-peda-survey-page/resp-peda-survey-page';
 import { CreateSurvey } from './features/resp-peda-survey/create-survey/create-survey-page';
+import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my-students-page/teacher-my-students-page';
 
 export const routes: Routes = [
     {
@@ -67,6 +68,12 @@ export const routes: Routes = [
                 path: 'create-survey-page/:id',
                 component: CreateSurvey,
                 title: 'Création d\'enquête',
+                canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'teacher-my-students',
+                component: TeacherMyStudentsPage,
+                title: 'Mes étudiants',
                 canActivate: [roleGuard([UserType.Student])]
             },
             {

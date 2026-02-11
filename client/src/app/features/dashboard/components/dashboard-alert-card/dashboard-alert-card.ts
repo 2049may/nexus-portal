@@ -1,3 +1,9 @@
+/*
+
+  NE PAS PUSH
+
+*/
+
 import { Component, inject, signal } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { AlertItem } from "../alert-item/alert-item";
@@ -22,7 +28,7 @@ export class DashboardAlert {
   alerts$: Observable<AlertModel[]> | undefined;
 
   ngOnInit(): void {
-    this.alerts$ = this.alertsService.getAlertsByStudentId(3);
+    this.alerts$ = this.alertsService.getAlertsByStudentId(this.userId);
   }
 
   toggleCollapse() {

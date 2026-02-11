@@ -1,0 +1,12 @@
+<dialog class="modal" [class.modal-open]="isOpen()">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg mb-4">
+      Annotations de {{ student()?.user?.first_name }}
+    </h3>
+
+
+    <div class="modal-action">
+      <button class="btn" (click)="close.emit()">Fermer</button>
+    </div>
+  </div>
+</dialog>
