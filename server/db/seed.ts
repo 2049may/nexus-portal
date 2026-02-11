@@ -110,7 +110,7 @@ const annotationData: Prisma.AnnotationCreateInput[] = [
     content: 'la goat',
     recipient: {
       connect: {
-        id: 5
+        id: 3
       }
     },
     author: {

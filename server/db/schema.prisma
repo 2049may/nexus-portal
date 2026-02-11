@@ -50,7 +50,6 @@ model Student {
   user_id Int      @unique
   student_code String @unique
   user   User @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  studentCode String @unique
   annotations Annotation[] @relation("recipient")
   studentHalfGroups StudentHalfGroup[]
   workExperiences WorkExperience[]
