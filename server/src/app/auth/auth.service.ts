@@ -120,9 +120,8 @@ export const handleGitLabCallback = async (code: string) => {
     const existingUser = await prisma.user.findFirst({
       where: {
         OR: [
-          { school_email: gitlabUser.email },
-          { personal_email: gitlabUser.email },
           { student: { student_code: gitlabUser.username } },
+          { school_email: gitlabUser.email },
         ],
       },
       include: {
@@ -136,15 +135,32 @@ export const handleGitLabCallback = async (code: string) => {
         throw new HttpException(409, { message: 'GitLab account already linked to another user' });
       }
 
+      const updateData: any = {
+        gitlab_id: gitlabUser.id,
+        first_name,
+        last_name,
+        avatar_url: gitlabUser.avatar_url,
+        updated_at: new Date(),
+      };
+
+      if (existingUser.type == UserType.Student && !existingUser.student) {
+        updateData.student = {
+          create: {
+            is_representative: false,
+            student_code: gitlabUser.username,
+          },
+        };
+      }
+
+      if (existingUser.type == UserType.Teacher && !existingUser.teacher) {
+        updateData.teacher = {
+          create: {},
+        };
+      }
+
       user = await prisma.user.update({
         where: { id: existingUser.id },
-        data: {
-          gitlab_id: gitlabUser.id,
-          first_name,
-          last_name,
-          avatar_url: gitlabUser.avatar_url,
-          updated_at: new Date(),
-        },
+        data: updateData,
         include: {
           student: true,
           teacher: true,
