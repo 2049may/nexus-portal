@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
-import { COLOR_MAP } from '../../../../shared/color-map';
+import { COLOR_MAP } from '../../../../shared/utils/color-map';
 import { InfoCardModel } from '../../../../models/info-card-model';
 
 @Component({
