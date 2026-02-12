@@ -16,7 +16,8 @@ export class ProfileAdministrativeData {
   firstName = signal<string>(this.user()?.first_name || '');
   lastName = signal<string>(this.user()?.last_name || '');
   schoolEmail = signal<string>(this.user()?.school_email || '');
-  alumniEmail = signal<string>(this.user() && 'alumniEmail' in this.user()! ? (this.user() as any).alumniEmail : '');
+  personalEmail = signal<string>(this.user() && 'personal_email' in this.user()! ? (this.user() as any).personal_email : '');
+  alumniEmail = signal<string>(this.user() && 'alumni_email' in this.user()! ? (this.user() as any).alumni_email : '');
   studentCode = signal<string>(this.user()?.username || '');
   avatarUrl = signal<string>(this.user()?.avatar_url || '');
 
