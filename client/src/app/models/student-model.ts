@@ -4,7 +4,7 @@ export interface StudentModel {
   diploma: string,
   is_representative: boolean
   user_id: number
-  studentCode: string
+  student_code: string
   user: {
     id: number;
     first_name: string;

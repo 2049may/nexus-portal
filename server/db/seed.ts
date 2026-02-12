@@ -11,7 +11,6 @@ const userData: Prisma.UserCreateInput[] = [
     first_name: 'Arthur',
     last_name: 'Fourel',
     username: 'Arthur.fourel',
-    gitlab_id: 1,
     personal_email: 'arthur.fourel@gmail.com',
     school_email: 'arthur.fourel@etu.univ-lyon1.fr',
     type: 'Student',
