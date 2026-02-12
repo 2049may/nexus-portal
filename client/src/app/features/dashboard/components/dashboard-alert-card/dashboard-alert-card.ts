@@ -5,6 +5,7 @@ import { AlertModel } from '../../../../models/alert-model';
 import { AlertService } from '../../../../core/services/alert/alert-service';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { AuthService } from '../../../../core/auth-service';
 
 @Component({
   selector: 'app-dashboard-alert-card',
@@ -14,11 +15,12 @@ import { AsyncPipe } from '@angular/common';
 })
 export class DashboardAlert {
   isCollapsed = false;
+  private readonly authService = inject(AuthService);
   private readonly alertsService = inject(AlertService);
   alerts$!: Observable<AlertModel[]>;
 
   ngOnInit(): void {
-    this.alerts$ = this.alertsService.getAlertsByUserId(1); // TODO : remplacer par l'id de l'user co apres auth lol..
+    this.alerts$ = this.alertsService.getAlertsByStudentId(this.userId);
   }
 
   toggleCollapse() {
