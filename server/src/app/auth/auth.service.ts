@@ -117,37 +117,88 @@ export const handleGitLabCallback = async (code: string) => {
   });
 
   if (!user) {
-    const userType = determineUserType(gitlabUser.email);
-
-    user = await prisma.user.create({
-      data: {
-        gitlab_id: gitlabUser.id,
-        first_name,
-        last_name,
-        username: gitlabUser.username,
-        personal_email: gitlabUser.email,
-        school_email: gitlabUser.email, 
-        avatar_url: gitlabUser.avatar_url,
-        type: userType,
-        ...(userType == UserType.Student && {
-          student: {
-            create: {
-              is_representative: false,
-              student_code: gitlabUser.username,
-            },
-          },
-        }),
-        ...(userType == UserType.Teacher && {
-          teacher: {
-            create: {},
-          },
-        }),
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { student: { student_code: gitlabUser.username } },
+          { school_email: gitlabUser.email },
+        ],
       },
       include: {
         student: true,
         teacher: true,
       },
     });
+
+    if (existingUser) {
+      if (existingUser.gitlab_id && existingUser.gitlab_id != gitlabUser.id) {
+        throw new HttpException(409, { message: 'GitLab account already linked to another user' });
+      }
+
+      const updateData: any = {
+        gitlab_id: gitlabUser.id,
+        first_name,
+        last_name,
+        avatar_url: gitlabUser.avatar_url,
+        updated_at: new Date(),
+      };
+
+      if (existingUser.type == UserType.Student && !existingUser.student) {
+        updateData.student = {
+          create: {
+            is_representative: false,
+            student_code: gitlabUser.username,
+          },
+        };
+      }
+
+      if (existingUser.type == UserType.Teacher && !existingUser.teacher) {
+        updateData.teacher = {
+          create: {},
+        };
+      }
+
+      user = await prisma.user.update({
+        where: { id: existingUser.id },
+        data: updateData,
+        include: {
+          student: true,
+          teacher: true,
+        },
+      });
+    } else {
+      const userType = determineUserType(gitlabUser.email);
+
+      user = await prisma.user.create({
+        data: {
+          gitlab_id: gitlabUser.id,
+          first_name,
+          last_name,
+          username: gitlabUser.username,
+          personal_email: gitlabUser.email,
+          school_email: gitlabUser.email, 
+          avatar_url: gitlabUser.avatar_url,
+          type: userType,
+          ...(userType == UserType.Student && {
+            student: {
+              create: {
+                is_representative: false,
+                student_code: gitlabUser.username,
+              },
+            },
+          }),
+          ...(userType == UserType.Teacher && {
+            teacher: {
+              create: {},
+            },
+          }),
+        },
+        include: {
+          student: true,
+          teacher: true,
+        },
+      });
+    }
   } else {
     user = await prisma.user.update({
       where: { id: user.id },

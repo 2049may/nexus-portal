@@ -8,8 +8,10 @@ import { UserPermissionModel } from "./user-permission-model";
 export interface UserModel {
     id: number;
     first_name: string;
-    last_name :string;
-    personal_email: string;
+    last_name: string;
+    username: string;
+    gitlab_id?: number;
+    personal_email?: string;
     school_email: string;
     password: string;
     created_at: Date;
@@ -21,7 +23,5 @@ export interface UserModel {
     teacher?: TeacherModel;
     userRole: UserRoleModel[];
     userPermission: UserPermissionModel[]
-    username: string;
-    gitlab_id?: number;
     avatar_url?: string;
 }

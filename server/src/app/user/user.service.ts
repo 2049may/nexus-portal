@@ -1,7 +1,7 @@
 import prisma from '../../client';
 import userMapper from './user.mapper';
 import HttpException from '../http_exception/http-exception.model';
-import { User } from '../../../db/generated/client';
+import { User, UserType } from '../../../db/generated/client';
 
 export const getAllUsers = async () => {
   const usersCount = await prisma.user.count();
@@ -73,17 +73,13 @@ export const createUser = async (user: User & { student_code?: string }) => {
     throw new HttpException(422, { errors: { last_name: ["can't be blank"] } });
   }
 
-  if (!personal_email) {
-    throw new HttpException(422, { errors: { personal_email: ["can't be blank"] } });
-  }
-
   if (!school_email) {
     throw new HttpException(422, { errors: { school_email: ["can't be blank"] } });
   }
 
   const existingPersonalEmail = await prisma.user.findUnique({
     where: {
-      personal_email,
+      personal_email: personal_email ?? undefined,
     },
   });
 
@@ -121,8 +117,8 @@ export const createUser = async (user: User & { student_code?: string }) => {
       username: user.username,
       personal_email,
       school_email,
-      type: type || 'Student',
-      ...(type == 'Student' && user.student_code && {
+      type: type || UserType.Student,
+      ...(type == UserType.Student && user.student_code && {
         student: {
           create: {
             student_code: user.student_code,
@@ -130,7 +126,7 @@ export const createUser = async (user: User & { student_code?: string }) => {
           },
         },
       }),
-      ...(type == 'Teacher' && {
+      ...(type == UserType.Teacher && {
         teacher: {
           create: {},
         },

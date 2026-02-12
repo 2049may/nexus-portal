@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { getAllAnnotations, getAnnotationCountByRecipientId, getAnnotationsByRecipientId } from "./annotation.service";
+import { getAllAnnotations, getAnnotationCountByRecipientId, getAnnotationsByRecipientId, getAnnotationsByStudentCode } from "./annotation.service";
 
 const router = Router();
 
@@ -9,6 +9,21 @@ const router = Router();
 router.get('/annotations', (req: Request, res: Response, next: NextFunction) => {
     try {
         const result = getAllAnnotations();
+        res.json(result);
+    } catch (error) {
+        next(error);
+    }
+});
+
+/**
+ * Get annotations by student_code
+ * @route {GET} /annotations/:student_code
+ * @param student_code code of the student
+ * @returns list of annotations
+ */
+router.get('/annotations/student/:student_code', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const result = await getAnnotationsByStudentCode(req.params.student_code);
         res.json(result);
     } catch (error) {
         next(error);

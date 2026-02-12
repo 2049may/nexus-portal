@@ -2110,9 +2110,12 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
     students:{
-      connect:{
+      connect: [{
         id:1
-      }
+      },
+      {
+        id:2
+      }]
     }
   },
   {
