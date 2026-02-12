@@ -7,6 +7,13 @@ const prisma = new PrismaClient({ adapter: pool })
 
 const userData: Prisma.UserCreateInput[] = [
   {
+    first_name: 'Mayssa',
+    last_name: 'Lakhal',
+    username: 'p2308653',
+    school_email: 'mayssa.lakhal@etu.univ-lyon1.fr',
+    type: 'Student',
+  },
+  {
     first_name: 'Willy',
     last_name: 'Alaprod',
     username: 'p2306986',
@@ -45,6 +52,17 @@ const userData: Prisma.UserCreateInput[] = [
 ]
 
 const studentData: Prisma.StudentCreateInput[] = [
+  {
+    high_school: 'Arbez Carme',
+    diploma: 'Baccalauréat Général, spécialités : Numérique et Sciences Informatiques, Mathématiques',
+    is_representative: false,
+    student_code: 'p2308653',
+    user: {
+      connect: {
+        school_email: 'mayssa.lakhal@etu.univ-lyon1.fr',
+      }
+    }
+  },
   {
     high_school: 'Louis le grand',
     diploma: 'Baccalauréat Général, spécialités : Mathématiques, Physique-Chimie, options : Mathématiques Expertes',
@@ -961,9 +979,12 @@ const surveyData: Prisma.SurveyCreateInput[] = [
     type: "Mandatory",
     limit_date: new Date("2026-06-30"),
     students:{
-      connect:{
+      connect: [{
         id:1
-      }
+      },
+      {
+        id:2
+      }]
     }
   },
   {
