@@ -1,6 +1,6 @@
 import { User } from "../../../db/generated/client";
 
-const userMapper = (prismaUser: User, id?: number) => ({
+const userMapper = (prismaUser: any, id?: number) => ({
   id: prismaUser.id,
   first_name: prismaUser.first_name,
   last_name: prismaUser.last_name,
@@ -10,6 +10,8 @@ const userMapper = (prismaUser: User, id?: number) => ({
   created_at: prismaUser.created_at,
   updated_at: prismaUser.updated_at,
   type: prismaUser.type,
+  student: prismaUser.student ?? null,
+  teacher: prismaUser.teacher ?? null,
 });
 
 export default userMapper
