@@ -6,6 +6,17 @@ export const getAllAnnotations = async () => {
     return annotations.map(annotationMapper);
 }
 
+export const getAnnotationsByStudentCode = async (student_code: string) => {
+    const annotations = await prisma.annotation.findMany({
+        where: {
+            recipient: {
+                student_code: student_code
+            }
+        }
+    });
+    return annotations.map(annotationMapper);
+}
+
 export const getAnnotationsByRecipientId = async (id: number) => {
     const annotations = await prisma.annotation.findMany({
         where: {
