@@ -8,7 +8,7 @@ export interface StudentModel {
     id: number;
     first_name: string;
     last_name: string;
-    personal_email: string;
+    personal_email?: string;
     school_email: string;
   }
 }

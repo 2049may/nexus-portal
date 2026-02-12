@@ -6,7 +6,7 @@ export interface UserModel {
     last_name: string;
     username: string;
     gitlab_id?: number;
-    personal_email: string;
+    personal_email?: string;
     school_email: string;
     avatar_url?: string;
     created_at: Date;

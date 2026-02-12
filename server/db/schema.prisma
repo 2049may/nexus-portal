@@ -13,7 +13,7 @@ model User {
   first_name String
   last_name String
   username String @unique
-  personal_email String @unique
+  personal_email String? @unique
   school_email String @unique
   avatar_url String?
   created_at DateTime @default(now())
