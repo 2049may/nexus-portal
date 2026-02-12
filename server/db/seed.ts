@@ -267,7 +267,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 1",
+    name: "BUT1 - Semestre 1",
     hourly_amount: 298,
     promotion:{
       connect:{
@@ -276,7 +276,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 2",
+    name: "BUT1 - Semestre 2",
     hourly_amount: 297,
     promotion:{
       connect:{
@@ -285,7 +285,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 3",
+    name: "BUT2 - Semestre 3",
     hourly_amount: 289,
     promotion:{
       connect:{
@@ -294,7 +294,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 4",
+    name: "BUT2 - Semestre 4",
     hourly_amount: 181,
     promotion:{
       connect:{
@@ -303,7 +303,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 5",
+    name: "BUT3 - Semestre 5",
     hourly_amount: 208,
     promotion:{
       connect:{
@@ -312,7 +312,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "Semestre 6",
+    name: "BUT3 - Semestre 6",
     hourly_amount: 60,
     promotion:{
       connect:{
@@ -1173,7 +1173,7 @@ const teachingUnitData: Prisma.TeachingUnitCreateInput[] = [
 
   {
     name: "Unité d'enseignement 34",
-    code: "UE4",
+    code: "UE34",
     competency:{connect:{id:4}}
   },
 

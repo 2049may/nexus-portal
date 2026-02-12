@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import {
-    getAllStudents
+    getAllStudents,
+    getEvaluationPeriodResultsById
 } from './student.service';
 
 const router = Router();
@@ -14,6 +15,22 @@ const router = Router();
 router.get('/students', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const result = await getAllStudents();
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * Get evaluation period results by student ID
+ * @route {GET} /students/:id/evaluation-period-results
+ * @param {number} id - Student ID
+ * @returns evaluationPeriodDetails: evaluation period details with teaching units and modules
+ */
+router.get('/students/:id/evaluation-period-results', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const studentId = parseInt(req.params.id);
+    const result = await getEvaluationPeriodResultsById(studentId);
     res.json(result);
   } catch (error) {
     next(error);
