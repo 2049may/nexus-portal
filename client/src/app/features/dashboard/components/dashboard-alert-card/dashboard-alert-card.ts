@@ -15,6 +15,7 @@ import { AuthService } from '../../../../core/auth-service';
 })
 export class DashboardAlert {
   isCollapsed = false;
+  private readonly authService = inject(AuthService);
   private readonly alertsService = inject(AlertService);
   private readonly authService = inject(AuthService);
   user = this.authService.getCurrentUser();

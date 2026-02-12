@@ -9,6 +9,7 @@ import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
 import { SurveyType } from '@server/db/generated/enums';
 import { AnnotationService } from '../../core/services/annotation/annotation-service';
+import { AuthService } from '../../core/auth-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,11 +21,15 @@ export class Dashboard {
 
   private readonly surveyService = inject(SurveyService)
   private readonly annotationService = inject(AnnotationService)
+  private readonly authService = inject(AuthService);
+
+  user = this.authService.getCurrentUser();
+  userId = this.user ? this.user.id : null;
   private mandatorySurveysCount = signal<number>(0);
   private optionalSurveysCount = signal<number>(0);
   private annotationsCount = signal<number>(0);
   private criticalSkillsCount = signal<number>(0);
-  surveys$: Observable<SurveyModel[]> | undefined; // TODO : remplacer par l'id de l'user co
+  surveys$: Observable<SurveyModel[]> | undefined;
 
   infos = computed<InfoCardModel[]>(() => [
     {
@@ -55,11 +60,12 @@ export class Dashboard {
 
   constructor() {
     effect(() => {
-      this.annotationService.getAnnotationCountByRecipientId(1).subscribe(count => {
+      console.log("student id in dashboard", this.user);
+      this.annotationService.getAnnotationCountByRecipientId(this.userId).subscribe(count => {
         this.annotationsCount.set(count);
       });
 
-      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(1);
+      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(this.userId);
       this.surveys$.subscribe((surveys) => {
         this.mandatorySurveysCount.set(0);
         this.optionalSurveysCount.set(0);
