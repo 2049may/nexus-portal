@@ -4,6 +4,7 @@ import { map, Observable } from 'rxjs';
 import { UserModel } from '../../../models/user-model';
 import { StudentModel } from '../../../models/student-model';
 import { EvaluationPeriodDetailsModel } from '../../../models/evaluation-period-details-model';
+import { CompetencyResultsModel } from '../../../models/competency-results-model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +16,12 @@ export class StudentService {
   getEvaluationPeriodResultsById(studentId: number): Observable<EvaluationPeriodDetailsModel[]> {
     return this.http.get<EvaluationPeriodDetailsModel[]>(
       `http://localhost:3000/api/students/${studentId}/evaluation-period-results`
+    );
+  }
+
+  getCompetenciesResultsById(studentId: number): Observable<CompetencyResultsModel[]> {
+    return this.http.get<CompetencyResultsModel[]>(
+      `http://localhost:3000/api/students/${studentId}/competencies-results`
     );
   }
 }

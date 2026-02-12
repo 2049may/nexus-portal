@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-4">
-  @for (row of results; track results) {
+  @for (row of results$ | async; track results$) {
     <app-evaluation-period-competencies [period]="row" [competencies]="competencies$ | async" [nbCompetencies]="nbCompetencies()" />
   }
 </div>

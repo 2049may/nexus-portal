@@ -22,7 +22,7 @@ export class Results {
   ngOnInit(): void {
     this.evaluationPeriodDetails$ = this.studentService.getEvaluationPeriodResultsById(1).pipe(
       map(periods => [...periods].sort((a, b) => b.order - a.order))
-    );
+    ); // TODO : remplacer par l'id de l'user co apres auth lol..
   }
 
   toggleCollapse() {

@@ -267,7 +267,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT1 - Semestre 1",
+    name: "Semestre 1",
     hourly_amount: 298,
     promotion:{
       connect:{
@@ -276,7 +276,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT1 - Semestre 2",
+    name: "Semestre 2",
     hourly_amount: 297,
     promotion:{
       connect:{
@@ -285,7 +285,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT2 - Semestre 3",
+    name: "Semestre 3",
     hourly_amount: 289,
     promotion:{
       connect:{
@@ -294,7 +294,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT2 - Semestre 4",
+    name: "Semestre 4",
     hourly_amount: 181,
     promotion:{
       connect:{
@@ -303,7 +303,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT3 - Semestre 5",
+    name: "Semestre 5",
     hourly_amount: 208,
     promotion:{
       connect:{
@@ -312,7 +312,7 @@ const SemesterData: Prisma.SemesterCreateInput [] = [
     }
   },
   {
-    name: "BUT3 - Semestre 6",
+    name: "Semestre 6",
     hourly_amount: 60,
     promotion:{
       connect:{
@@ -922,7 +922,7 @@ const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
 const moduleTypeData: Prisma.ModuleTypeCreateInput[] = [
   {
     name:"Situation d'apprentissage et d'évaluation",
-    diminutive: "SAE"
+    diminutive: "S."
   },
   {
     name:"Portfolio",
@@ -935,6 +935,7 @@ const moduleTypeData: Prisma.ModuleTypeCreateInput[] = [
 
 // Fait
 const moduleData: Prisma.ModuleCreateInput[] = [
+  // INFO1 S1
   {
     name:"Implémentation d'un besoin client",
     code: "S1.01",
@@ -1033,6 +1034,93 @@ const moduleData: Prisma.ModuleCreateInput[] = [
   {
     name:"Projet Professionnel et Personnel",
     code: "R1.12",
+    moduleType:{connect:{id:3}}
+  },
+
+  // INFO3 S5 (id > 20)
+  {
+    name:"Développement avancé",
+    code: "S5.A.01",
+    moduleType:{connect:{id:1}}
+  },
+  {
+    name:"Initiation au management",
+    code: "R5.01",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Communication",
+    code: "R5.03",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"PPP",
+    code: "R5.A.02",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Qualité algorithmique",
+    code: "R5.A.04",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Spring Boot",
+    code: "R5.A.05.01",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Angular",
+    code: "R5.A.05.02",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Programmation multimédia",
+    code: "R5.A.06",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Automatisation",
+    code: "R5.A.07",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Qualité de développement",
+    code: "R5.A.08",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Virtualisation avancée",
+    code: "R5.A.09",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"MongoDB",
+    code: "R5.A.10.01",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Noe4J",
+    code: "R5.A.10.02",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Aide à la décision",
+    code: "R5.A.11",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Modélisations math.",
+    code: "R5.A.12",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Éco. durable et num.",
+    code: "R5.A.13",
+    moduleType:{connect:{id:3}}
+  },
+  {
+    name:"Anglais",
+    code: "R5.A.14",
     moduleType:{connect:{id:3}}
   },
 ]
@@ -1264,6 +1352,7 @@ const teachingUnitData: Prisma.TeachingUnitCreateInput[] = [
 
 // Fait
 const averageMarkData: Prisma.AverageMarkCreateInput[] = [
+  // INFO1 S1
   {
     value: 12,
     module:{connect:{id:1}},
@@ -1384,10 +1473,115 @@ const averageMarkData: Prisma.AverageMarkCreateInput[] = [
     student:{connect:{id:1}},
     teacher:{connect:{id:1}},
   },
+
+  // INFO3 S5
+  {
+    value: 14,
+    module:{connect:{id:21}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 19,
+    module:{connect:{id:22}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 16.25,
+    module:{connect:{id:23}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 14.375,
+    module:{connect:{id:24}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 12,
+    module:{connect:{id:25}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 16.88,
+    module:{connect:{id:26}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 10.85,
+    module:{connect:{id:27}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.46,
+    module:{connect:{id:28}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 9.75,
+    module:{connect:{id:29}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 17.25,
+    module:{connect:{id:30}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 13.8,
+    module:{connect:{id:31}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 11.27,
+    module:{connect:{id:32}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 15.125,
+    module:{connect:{id:33}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 8.5,
+    module:{connect:{id:34}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 10.8,
+    module:{connect:{id:35}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 15,
+    module:{connect:{id:36}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
+  {
+    value: 17,
+    module:{connect:{id:37}},
+    student:{connect:{id:1}},
+    teacher:{connect:{id:1}},
+  },
 ]
 
 // Fait
 const averageMarkTeachingUnitData: Prisma.AverageMarkTeachingUnitCreateInput[] = [
+  // INFO1 S1
   {
     coefficient: 40,
     averageMark:{connect:{id:1}},
@@ -1552,6 +1746,168 @@ const averageMarkTeachingUnitData: Prisma.AverageMarkTeachingUnitCreateInput[] =
     coefficient: 11,
     averageMark:{connect:{id:20}},
     teachingUnit:{connect:{id:6}}
+  },
+
+  //INFO3 S5
+  {
+    coefficient: 50,
+    averageMark:{connect:{id:21}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 50,
+    averageMark:{connect:{id:21}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 50,
+    averageMark:{connect:{id:21}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 9,
+    averageMark:{connect:{id:22}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 13,
+    averageMark:{connect:{id:23}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:24}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:25}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:25}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 4,
+    averageMark:{connect:{id:26}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 4,
+    averageMark:{connect:{id:26}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 5,
+    averageMark:{connect:{id:27}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 3,
+    averageMark:{connect:{id:27}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:28}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:28}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:28}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:29}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:29}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 7,
+    averageMark:{connect:{id:30}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 5,
+    averageMark:{connect:{id:30}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 7,
+    averageMark:{connect:{id:31}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:31}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:32}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:32}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 6,
+    averageMark:{connect:{id:33}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:33}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 7,
+    averageMark:{connect:{id:34}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 13,
+    averageMark:{connect:{id:35}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 2,
+    averageMark:{connect:{id:36}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 5,
+    averageMark:{connect:{id:36}},
+    teachingUnit:{connect:{id:27}}
+  },
+  {
+    coefficient: 3,
+    averageMark:{connect:{id:37}},
+    teachingUnit:{connect:{id:25}}
+  },
+  {
+    coefficient: 4,
+    averageMark:{connect:{id:37}},
+    teachingUnit:{connect:{id:26}}
+  },
+  {
+    coefficient: 13,
+    averageMark:{connect:{id:37}},
+    teachingUnit:{connect:{id:27}}
   },
 ]
 

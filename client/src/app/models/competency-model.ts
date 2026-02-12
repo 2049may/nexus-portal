@@ -1,5 +1,8 @@
 export interface CompetencyModel {
     id: number,
+    name: string,
     code: string,
-    name: string
+    description?: string,
+    created_at?: string,
+    updated_at?: string,
 }
