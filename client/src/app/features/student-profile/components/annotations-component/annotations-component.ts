@@ -15,13 +15,14 @@ import { AnnotationItem } from "../annotation-item/annotation-item";
 export class AnnotationsComponent {
 
   userId = input<number | null>(null);
+  studentCode = input.required<string>();
 
   private readonly annotationService = inject(AnnotationService);
   annotations$: Observable<AnnotationModel[]> | undefined;
 
   constructor() {
       effect(() => {
-        this.annotations$ = this.annotationService.getAnnotationsByRecipientId(this.userId());
+        this.annotations$ = this.annotationService.getAnnotationsByStudentCode(this.studentCode());
       });
   }
 

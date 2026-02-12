@@ -19,5 +19,6 @@ export class StudentProfile {
   firstName = this.user?.first_name || '';
   lastName = this.user?.last_name || '';
   avatarUrl = this.user?.avatar_url || '';
+  studentCode = this.user?.student?.student_code || '';
 
 }
