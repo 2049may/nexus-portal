@@ -35,7 +35,7 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
-                path: 'profile',
+                path: 'profile/:id',
                 component: StudentProfile,
                 title: 'Profil Étudiant',
                 canActivate: [roleGuard([UserType.Student])]

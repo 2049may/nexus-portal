@@ -1,9 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { ProfileAdministrativeData } from "../components/profile-administrative-data/profile-administrative-data";
 import { LucideAngularModule } from "lucide-angular";
 import { AnnotationsComponent } from "../components/annotations-component/annotations-component";
 import { AuthService } from '../../../core/auth-service';
 import { TitleCasePipe } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { UserService } from '../../../core/services/user-service';
+import { UserModel } from '../../../models/user-model';
 
 @Component({
   selector: 'app-student-profile',
@@ -12,13 +15,33 @@ import { TitleCasePipe } from '@angular/common';
   styleUrl: './student-profile.css',
 })
 export class StudentProfile {
-  private readonly authService = inject(AuthService);
+  private router = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
 
-  user = this.authService.getCurrentUser();
-  userId = this.user ? this.user.id : null;
-  firstName = this.user?.first_name || '';
-  lastName = this.user?.last_name || '';
-  avatarUrl = this.user?.avatar_url || '';
-  studentCode = this.user?.student?.student_code || '';
+  private readonly authService = inject(AuthService);
+  private readonly userService = inject(UserService);
+
+  user = signal<UserModel | null>(null)
+  userId = signal<number>(0);
+  firstName = signal('');
+  lastName = signal('');
+  avatarUrl = signal('');
+  studentCode = signal('');
+
+  constructor() {
+    this.activatedRoute.paramMap.subscribe(params => {
+      const id = +params.get('id')!;
+      this.userId.set(id);
+
+      this.userService.GetUserById(id).subscribe(user => this.user.set(user) );
+    });
+
+    effect(() => {
+      this.firstName.set(this.user()?.first_name!);
+      this.lastName.set(this.user()?.last_name!);
+      this.avatarUrl.set(this.user()?.avatar_url!);
+      this.studentCode.set(this.user()?.student?.student_code!);
+    });
+  }
 
 }
