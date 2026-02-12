@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { COLOR_MAP } from '../../../../shared/color-map';
+import { COLOR_MAP } from '../../../../shared/utils/color-map';
 import { AnnotationModel } from '../../../../models/annotation-model';
 
 @Component({

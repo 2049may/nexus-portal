@@ -13,7 +13,7 @@
             @if (user$ | async; as user) {
                 <div class="text-right">
                     <p class="text-sm font-medium text-dark-blue">{{ user.first_name | titlecase }} {{ user.last_name }}</p>
-                    <p class="text-xs text-gray-500">{{ user.type }}</p>
+                    <p class="text-xs text-gray-500">{{ user.type | userType }}</p>
                 </div>
                 
                 <button 
