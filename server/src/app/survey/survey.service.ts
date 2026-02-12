@@ -6,13 +6,11 @@ import { studentMapper } from '../student/student.mapper';
 import { HalfGroupWithStudents } from '../half-group/dto/half-group-with-students-dto';
 
 export const getAllSurveys = async () => {
-  console.log("recherche des enquêtes");
   const surveys = await prisma.survey.findMany({
     orderBy: {
       created_at: 'desc',
     },
   });
-console.log(surveys)
   return surveys.map((survey: Survey) => surveyMapper(survey));
 };
 

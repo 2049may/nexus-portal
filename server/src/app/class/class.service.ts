@@ -23,7 +23,6 @@ export const getClassByStudentId = async (studentId: number, semesterId: number)
     throw new HttpException(404, { message: 'class not found' });
   }
 
-  console.log(studentClass)
 
   return classMapper(studentClass);
 };

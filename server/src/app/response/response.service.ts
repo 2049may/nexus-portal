@@ -58,8 +58,6 @@ export const getResponsesByStudentAndSurvey = async (
   surveyId: number,
   studentId: number
 ) => {
-  console.log("student : "+studentId);
-  console.log("survey : "+surveyId);
   const responses = await prisma.response.findMany({
     where: {
       student_id: studentId,
@@ -80,7 +78,6 @@ export const getResponsesByStudentAndSurvey = async (
     },
   });
 
-  console.log(responses)
 
   return responses.map(responseMapper);
 };
@@ -89,8 +86,6 @@ export const getResponsesByStudentAndQuestion = async (
   quesionId: number,
   studentId: number
 ) => {
-  console.log("student : "+studentId);
-  console.log("question : "+quesionId);
   const responses = await prisma.response.findMany({
     where: {
       student_id: studentId,
@@ -101,7 +96,6 @@ export const getResponsesByStudentAndQuestion = async (
     },
   });
 
-  console.log(responses)
 
   return responses.map(responseMapper);
 };

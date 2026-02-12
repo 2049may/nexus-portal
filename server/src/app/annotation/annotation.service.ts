@@ -48,7 +48,6 @@ export const createAnnotation = async (author_id: number, recipient_id: number, 
     if (!author){
         throw new HttpException(404,"author not found");
     }
-    console.log(author);
 
     const recipient = await prisma.student.findFirst({
         where:{
@@ -59,12 +58,10 @@ export const createAnnotation = async (author_id: number, recipient_id: number, 
     if (!recipient){
         throw new HttpException(404,"student not found");
     }
-    console.log(recipient);
 
     if (!content || content.trim() == ""){
         throw new HttpException(404,"you must specify a content for the annotation");
     }
-    console.log(content);
 
     const createdAnnotation = await prisma.annotation.create({
         data: {
@@ -73,6 +70,5 @@ export const createAnnotation = async (author_id: number, recipient_id: number, 
         content: content,
         },
     });
-    console.log('finito');
     return annotationMapper(createdAnnotation);
 };
