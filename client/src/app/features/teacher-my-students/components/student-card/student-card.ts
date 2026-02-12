@@ -3,10 +3,11 @@ import { StudentModel } from '../../../../models/student-model';
 import { AnnotationModal } from '../annotation-modal/annotation-modal';
 import { ClassService } from '../../../../core/services/class-service';
 import { ClassModel } from '../../../../models/class-model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-student-card',
-  imports: [AnnotationModal],
+  imports: [AnnotationModal, RouterLink],
   templateUrl: './student-card.html',
   styleUrl: './student-card.css',
 })
