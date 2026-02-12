@@ -10,6 +10,7 @@ import competencyController from './competency/competency.controller';
 import studentController from './student/student.controller';
 import authController from './auth/auth.controller';
 import teacherController from './teacher/teacher.controller';
+import classController from './class/class.controller';
 
 const api = Router()
   .use(userController)
@@ -22,6 +23,7 @@ const api = Router()
   .use(annotationController)
   .use(studentController)
   .use(teacherController)
+  .use(classController)
   .use(authController);
 
 export default Router().use('/api', api);
