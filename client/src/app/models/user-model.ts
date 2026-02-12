@@ -12,4 +12,7 @@ export interface UserModel {
     created_at: Date;
     updated_at: Date;
     type: UserType;
+    student?: {
+        student_code: string;
+    };
 }
