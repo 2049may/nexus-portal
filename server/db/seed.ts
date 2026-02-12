@@ -22,6 +22,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'maire2paname@gmail.com',
     school_email: 'willy.alaprod@etu.univ-lyon1.fr',
     gitlab_id: 123456,
+    avatar_url: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.vkEPdkt5oC7kjIQ5UzDveAHaHa%3Fpid%3DApi&f=1&ipt=f28eb8f5dea5bec00a252f8f78cd49fa230e9e1887302976cc1fb639b6d2f833&ipo=images',
     type: 'Student',
   },
   {

@@ -46,9 +46,7 @@ export const getUserById = async (id: number) => {
     throw new HttpException(404, { message: 'User not found' });
   }
 
-  return {
-    user: userMapper(existingUser),
-  };
+  return userMapper(existingUser);
 };
 
 /**
