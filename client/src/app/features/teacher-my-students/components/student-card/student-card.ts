@@ -1,6 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { StudentModel } from '../../../../models/student-model';
 import { AnnotationModal } from '../annotation-modal/annotation-modal';
+import { ClassService } from '../../../../core/services/class-service';
+import { ClassModel } from '../../../../models/class-model';
 
 @Component({
   selector: 'app-student-card',
@@ -9,16 +11,20 @@ import { AnnotationModal } from '../annotation-modal/annotation-modal';
   styleUrl: './student-card.css',
 })
 export class StudentCard {
+  private readonly classService = inject(ClassService);
   student = input<StudentModel>();
   name : string = '';
-  class : string = '';
+  studentClass = signal<ClassModel | null>(null);
   isModalOpen = false;
 
   constructor() {
-    if (this.student()){
+     effect(() => {
+      if (this.student()){
       this.name = this.student()?.user.last_name + ' ' + this.student()?.user.first_name
-      this.class = 'TODO'
+      this.classService.GetClassByStudentId(this.student()?.id!).subscribe(foundClass => this.studentClass.set(foundClass));
     }
+    });
+    
 
   }
 
