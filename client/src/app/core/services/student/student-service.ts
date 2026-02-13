@@ -24,4 +24,10 @@ export class StudentService {
       `http://localhost:3000/api/students/${studentId}/competencies-results`
     );
   }
+  
+  getCompetenciesResultsBySemester(studentId: number, semester: string): Observable<CompetencyResultsModel[]> {
+    return this.http.get<CompetencyResultsModel[]>(
+      `http://localhost:3000/api/students/${studentId}/competencies-results?semester=${semester}`
+    );
+  }
 }
