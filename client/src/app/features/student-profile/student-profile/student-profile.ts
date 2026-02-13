@@ -7,6 +7,8 @@ import { TitleCasePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserModel } from '../../../models/user-model';
 import { UserService } from '../../../core/services/user/user-service';
+import { ClassService } from '../../../core/services/class-service';
+import { ClassModel } from '../../../models/class-model';
 
 @Component({
   selector: 'app-student-profile',
@@ -20,6 +22,7 @@ export class StudentProfile {
 
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
+  private readonly classService = inject(ClassService);
 
   user = signal<UserModel | null>(null)
   userId = signal<number>(0);
@@ -27,6 +30,7 @@ export class StudentProfile {
   lastName = signal('');
   avatarUrl = signal('');
   studentCode = signal('');
+  studentClass = signal<ClassModel | null>(null);
 
   constructor() {
     this.activatedRoute.paramMap.subscribe(params => {
@@ -34,6 +38,7 @@ export class StudentProfile {
       this.userId.set(id);
 
       this.userService.getUserById(id).subscribe(user => this.user.set(user) );
+      this.classService.GetClassByStudentId(id).subscribe(studentClass => this.studentClass.set(studentClass));
     });
 
     effect(() => {
@@ -42,6 +47,7 @@ export class StudentProfile {
       this.lastName.set(this.user()?.last_name!);
       this.avatarUrl.set(this.user()?.avatar_url!);
       this.studentCode.set(this.user()?.student?.student_code!);
+      this.studentClass.set(this.studentClass());
     });
   }
 

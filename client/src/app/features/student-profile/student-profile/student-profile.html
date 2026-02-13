@@ -9,7 +9,7 @@
             <h2 class="mt-4 text-2xl font-semibold text-dark-blue">
                 {{ firstName() | titlecase }} {{ lastName() }}
             </h2>
-            <p class="text-gray-500">Année classe etc</p>
+            <p class="text-gray-500">{{ studentClass()?.name }}</p>
         </div>
 
         <div class="card w-1/2">
