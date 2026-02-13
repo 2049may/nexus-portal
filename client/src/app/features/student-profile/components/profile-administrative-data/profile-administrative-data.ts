@@ -23,6 +23,7 @@ export class ProfileAdministrativeData {
   constructor() {
     effect(() => {
       const u = this.user();
+      console.log(u)
       this.firstName.set(u?.first_name || '');
       this.lastName.set(u?.last_name || '');
       this.schoolEmail.set(u?.school_email || '');

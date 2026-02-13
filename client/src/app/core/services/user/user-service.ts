@@ -15,15 +15,17 @@ export class UserService {
 
   getUserById(userId: number): Observable<UserModel> {
     const url = `${this.apiUrl}/${userId}`;
-    return this.http.get<{ user: any }>(url).pipe(
+    return this.http.get<UserModel>(url).pipe(
       map(response => {
-        const u = response.user;
+        const u = response;
         return {
           id: u.id,
           first_name: u.first_name,
           last_name: u.last_name,
           personal_email: u.personal_email,
           school_email: u.school_email,
+          username: u.username,
+          avatar_url: u.avatar_url,
           student: u.student as StudentModel,
           created_at: u.created_at ? new Date(u.created_at) : null,
           updated_at: u.updated_at ? new Date(u.updated_at) : null,

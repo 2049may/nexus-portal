@@ -5,8 +5,8 @@ import { AnnotationsComponent } from "../components/annotations-component/annota
 import { AuthService } from '../../../core/auth-service';
 import { TitleCasePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UserService } from '../../../core/services/user-service';
 import { UserModel } from '../../../models/user-model';
+import { UserService } from '../../../core/services/user/user-service';
 
 @Component({
   selector: 'app-student-profile',
@@ -33,10 +33,11 @@ export class StudentProfile {
       const id = +params.get('id')!;
       this.userId.set(id);
 
-      this.userService.GetUserById(id).subscribe(user => this.user.set(user) );
+      this.userService.getUserById(id).subscribe(user => this.user.set(user) );
     });
 
     effect(() => {
+      console.log(this.user())
       this.firstName.set(this.user()?.first_name!);
       this.lastName.set(this.user()?.last_name!);
       this.avatarUrl.set(this.user()?.avatar_url!);
