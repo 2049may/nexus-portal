@@ -10,6 +10,7 @@ import { SurveyModel } from '../../models/survey-model';
 import { SurveyType } from '@server/db/generated/enums';
 import { AnnotationService } from '../../core/services/annotation/annotation-service';
 import { AuthService } from '../../core/auth-service';
+import { StudentService } from '../../core/services/student/student-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -22,6 +23,7 @@ export class Dashboard {
   private readonly surveyService = inject(SurveyService)
   private readonly annotationService = inject(AnnotationService)
   private readonly authService = inject(AuthService);
+  private readonly studentService = inject(StudentService);
 
   user = this.authService.getCurrentUser();
   userId = this.user ? this.user.id : null;
@@ -60,10 +62,17 @@ export class Dashboard {
 
   constructor() {
     effect(() => {
-      console.log("student id in dashboard", this.user);
       this.annotationService.getAnnotationCountByRecipientId(this.userId).subscribe(count => {
         this.annotationsCount.set(count);
       });
+
+      if (this.user?.student?.id) {
+        this.studentService.getCompetenciesResultsBySemester(this.user.student.id, 'Semestre 1').subscribe(results => {
+          const semesterResults = results.find(result => result.type == 'SEMESTER');
+          const criticalCount = semesterResults?.values.filter(value => value.value != null && value.value < 8).length ?? 0;
+          this.criticalSkillsCount.set(criticalCount);
+        });
+      }
 
       this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(this.userId);
       this.surveys$.subscribe((surveys) => {
