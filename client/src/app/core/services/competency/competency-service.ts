@@ -18,7 +18,7 @@ export class CompetencyService {
       );
     }
 
-  getCompetenciesByStudentId(studentID: number): Observable<CompetencyModel[]> {
+  getCompetenciesByStudentId(studentID: number | undefined): Observable<CompetencyModel[]> {
     const url = `${this.apiUrl}/student/${studentID}`;
     return this.http.get<{ competencies: any[] }>(url).pipe(
       map(response => response.competencies.map(c => ({

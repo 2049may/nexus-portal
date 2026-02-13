@@ -13,13 +13,13 @@ export class StudentService {
 
   constructor(private http: HttpClient) { }
 
-  getEvaluationPeriodResultsById(studentId: number): Observable<EvaluationPeriodDetailsModel[]> {
+  getEvaluationPeriodResultsById(studentId: number | undefined): Observable<EvaluationPeriodDetailsModel[]> {
     return this.http.get<EvaluationPeriodDetailsModel[]>(
       `http://localhost:3000/api/students/${studentId}/evaluation-period-results`
     );
   }
 
-  getCompetenciesResultsById(studentId: number): Observable<CompetencyResultsModel[]> {
+  getCompetenciesResultsById(studentId: number | undefined): Observable<CompetencyResultsModel[]> {
     return this.http.get<CompetencyResultsModel[]>(
       `http://localhost:3000/api/students/${studentId}/competencies-results`
     );

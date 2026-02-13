@@ -1,9 +1,9 @@
-import { Component, inject, input, signal } from '@angular/core';
-import { LucideAngularModule, User } from 'lucide-angular';
-import { UserService } from '../../../../core/services/user/user-service';
+import { Component, inject } from '@angular/core';
+import { LucideAngularModule } from 'lucide-angular';
 import { Observable } from 'rxjs';
 import { UserModel } from '../../../../models/user-model';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../../core/auth-service';
 
 @Component({
   selector: 'app-administrative-data',
@@ -12,15 +12,12 @@ import { CommonModule } from '@angular/common';
   styleUrl: './administrative-data.css',
 })
 export class AdministrativeData {
-  private readonly userService = inject(UserService);
-  user$!: Observable<UserModel>;
+  private readonly authService = inject(AuthService);
+  user$!: Observable<UserModel | null >;
   isCollapsed = false;
 
   ngOnInit(): void {
-    this.user$ = this.userService.getUserById(1); // TODO : remplacer par l'id de l'user co apres auth lol..
-    this.user$.subscribe((user) => {
-      console.log('User received in administrative data card:', user);
-    });
+    this.user$ = this.authService.currentUser$;
   }
 
   toggleCollapse() {

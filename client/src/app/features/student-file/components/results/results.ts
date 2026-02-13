@@ -7,6 +7,7 @@ import { EvaluationPeriodDetailsModel } from '../../../../models/evaluation-peri
 import { EvaluationPeriodResults } from '../evaluation-period-results/evaluation-period-results';
 import { CommonModule } from '@angular/common';
 import { StudentService } from '../../../../core/services/student/student-service';
+import { AuthService } from '../../../../core/auth-service';
 
 @Component({
   selector: 'app-results',
@@ -16,13 +17,16 @@ import { StudentService } from '../../../../core/services/student/student-servic
 })
 export class Results {
   private readonly studentService = inject(StudentService);
+  private readonly authService = inject(AuthService);
+
+  userId: number | undefined = this.authService.getCurrentUser()?.id;
   isCollapsed = false;
   evaluationPeriodDetails$!: Observable<EvaluationPeriodDetailsModel[]>;
 
   ngOnInit(): void {
-    this.evaluationPeriodDetails$ = this.studentService.getEvaluationPeriodResultsById(1).pipe(
+    this.evaluationPeriodDetails$ = this.studentService.getEvaluationPeriodResultsById(this.userId).pipe(
       map(periods => [...periods].sort((a, b) => b.order - a.order))
-    ); // TODO : remplacer par l'id de l'user co apres auth lol..
+    );
   }
 
   toggleCollapse() {
