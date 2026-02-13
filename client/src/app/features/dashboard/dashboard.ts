@@ -9,6 +9,8 @@ import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
 import { SurveyType } from '@server/db/generated/enums';
 import { AnnotationService } from '../../core/services/annotation/annotation-service';
+import { AuthService } from '../../core/auth-service';
+import { StudentService } from '../../core/services/student/student-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,11 +22,16 @@ export class Dashboard {
 
   private readonly surveyService = inject(SurveyService)
   private readonly annotationService = inject(AnnotationService)
+  private readonly authService = inject(AuthService);
+  private readonly studentService = inject(StudentService);
+
+  user = this.authService.getCurrentUser();
+  userId = this.user ? this.user.id : null;
   private mandatorySurveysCount = signal<number>(0);
   private optionalSurveysCount = signal<number>(0);
   private annotationsCount = signal<number>(0);
   private criticalSkillsCount = signal<number>(0);
-  surveys$: Observable<SurveyModel[]> | undefined; // TODO : remplacer par l'id de l'user co
+  surveys$: Observable<SurveyModel[]> | undefined;
 
   infos = computed<InfoCardModel[]>(() => [
     {
@@ -55,11 +62,19 @@ export class Dashboard {
 
   constructor() {
     effect(() => {
-      this.annotationService.getAnnotationCountByRecipientId(1).subscribe(count => {
+      this.annotationService.getAnnotationCountByRecipientId(this.userId).subscribe(count => {
         this.annotationsCount.set(count);
       });
 
-      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(1);
+      if (this.user?.student?.id) {
+        this.studentService.getCompetenciesResultsBySemester(this.user.student.id, 'Semestre 1').subscribe(results => {
+          const semesterResults = results.find(result => result.type == 'SEMESTER');
+          const criticalCount = semesterResults?.values.filter(value => value.value != null && value.value < 8).length ?? 0;
+          this.criticalSkillsCount.set(criticalCount);
+        });
+      }
+
+      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(this.userId);
       this.surveys$.subscribe((surveys) => {
         this.mandatorySurveysCount.set(0);
         this.optionalSurveysCount.set(0);

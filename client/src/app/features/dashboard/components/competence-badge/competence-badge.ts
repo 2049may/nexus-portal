@@ -8,15 +8,18 @@ import { COLOR_MAP } from '../../../../shared/utils/color-map';
   styleUrl: './competence-badge.css',
 })
 export class CompetenceBadge {
-  label = input.required<string>();
-  mark = input.required<number>();
+  code = input.required<string>();
+  mark = input.required<number | null>();
   color: string = '';
 
   constructor() {
     effect(() => {
-      if (this.mark() < 8) {
+      const value = this.mark();
+      if (value == null) {
+        this.color = 'grey';
+      } else if (value < 8) {
         this.color = 'red';
-      } else if (this.mark() < 12) {
+      } else if (value < 12) {
         this.color = 'orange';
       } else {
         this.color = 'green';

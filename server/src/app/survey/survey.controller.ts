@@ -9,7 +9,6 @@ import {
   createSurvey,
   SearchSurveyGroups,
 } from './survey.service';
-import { getCompileCacheDir } from 'module';
 
 const router = Router();
 

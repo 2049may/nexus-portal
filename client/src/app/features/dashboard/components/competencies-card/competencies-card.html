@@ -3,19 +3,16 @@
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
     <div class="flex items-center">
       <lucide-icon [name]="'settings'" class="w-fit text-blue" />
-      <h2 class="px-4">Compétences actuelles ({{ semester() }})</h2>
+      <h2 class="px-4">Compétences actuelles ({{ semester }})</h2>
     </div>
     <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
   </div>
 
   @if (!isCollapsed) {
     <div class="grid grid-cols-3 text-center p-3 gap-4">
-        <app-competence-badge label="C1" [mark]="16.7" />
-        <app-competence-badge label="C2" [mark]="15.3" />
-        <app-competence-badge label="C3" [mark]="14.8" />
-        <app-competence-badge label="C4" [mark]="9.61" />
-        <app-competence-badge label="C5" [mark]="7.81" />
-        <app-competence-badge label="C6" [mark]="9.61" />
+      @for (card of competencyCards$ | async; track $index) {
+        <app-competence-badge [code]="card.competency.code" [mark]="card.mark" />
+      }
     </div>
 
   }

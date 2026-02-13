@@ -180,7 +180,7 @@ export const getEvaluationPeriodResultsById = async (id: number) => {
     return evaluationPeriods;
 };
 
-export const getCompetenciesResultsById = async (id: number) => {
+export const getCompetenciesResultsById = async (id: number, semesterName?: string) => {
     console.log(`Recherche des résultats de compétences pour l'étudiant ${id}`);
 
     // Vérifier que l'étudiant existe
@@ -252,7 +252,7 @@ export const getCompetenciesResultsById = async (id: number) => {
 
     for (const shg of student.studentHalfGroups) {
         const semester = shg.semester;
-        
+        if (semesterName && semester?.name != semesterName) continue;
         if (!semester) continue;
 
         const semesterNumber = parseInt(semester.name.match(/(\d+)(?!.*\d)/)?.[0] || '1');
@@ -356,4 +356,57 @@ export const getCompetenciesResultsById = async (id: number) => {
 
     console.log("competecniesResults : " + JSON.stringify(finalResults));
     return finalResults;
+};
+
+export const getCompetenciesResultsBySemester = async (id: number, semesterName: string) => {
+    console.log(`Recherche des résultats de compétences pour l'étudiant ${id} et le semestre ${semesterName}`)
+    // Vérifier que l'étudiant existe
+    const student = await prisma.student.findUnique({
+        where: { id: id },
+        include: {
+            studentHalfGroups: {
+                include: {
+                    halfGroup: true,
+                    semester: {
+                        include: {
+                            promotion: true,
+                            classCompetencies: {
+                                include: {
+                                    competency: {
+                                        include: {
+                                            teachingUnit: true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    if (!student) {
+        throw new HttpException(404, { errors: { student: ["not found"] } });
+    }
+
+    // Trouver le semestre correspondant
+    const semester = student.studentHalfGroups
+        .map(shg => shg.semester)
+        .find(s => s?.name === semesterName);
+
+    if (!semester) {
+        throw new HttpException(404, { errors: { semester: ["not found"] } });
+    }
+
+    // Récupérer les résultats de compétences pour ce semestre
+    const competenciesResults = await getCompetenciesResultsById(id);
+    const semesterCompetencies = competenciesResults.find(cr => cr.type === 'SEMESTER' && cr.label === semesterName);
+
+    if (!semesterCompetencies) {
+        throw new HttpException(404, { errors: { competenciesResults: ["not found for this semester"] } });
+    }
+
+    console.log("competenciesResultsBySemester : " + JSON.stringify(semesterCompetencies));
+    return semesterCompetencies;
 };

@@ -42,12 +42,14 @@ router.get('/students/:id/evaluation-period-results', async (req: Request, res: 
  * Get competencies results by student ID
  * @route {GET} /students/:id/competencies-results
  * @param {number} id - Student ID
+ * @param {string} semester - Semester (optional)
  * @returns competenciesResults: competency results for each semester and aggregate
  */
 router.get('/students/:id/competencies-results', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const studentId = parseInt(req.params.id);
-    const result = await getCompetenciesResultsById(studentId);
+    const semester = req.query.semester as string | undefined;
+    const result = await getCompetenciesResultsById(studentId, semester);
     res.json(result);
   } catch (error) {
     next(error);
