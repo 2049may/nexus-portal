@@ -1,0 +1,24 @@
+<dialog class="modal" [class.modal-open]="isOpen()">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg mb-4 flex items-center justify-between">
+      <span>Annotations de {{ student()?.user?.first_name }}</span>
+      <button class="btn btn-sm" (click)="openCreateModal()">+</button>
+    </h3>
+
+    <div class="annotations-content p-4 flex gap-4">
+        @for (annotation of annotations(); track annotation.id) {
+            <app-annotation-item [annotation]="annotation" />
+        } @empty {
+            <p class="text-grey">Aucune annotation pour le moment.</p>
+        }
+    </div>
+    <div class="modal-action">
+      <button class="btn" (click)="close.emit()">Fermer</button>
+    </div>
+  </div>
+@if (isCreateModalOpen) {
+  <app-create-annotation-modal (close)="closeCreateModal()" (save)="CreateAnnotation($event)" [student]="this.student()" />
+}
+
+</dialog>
+

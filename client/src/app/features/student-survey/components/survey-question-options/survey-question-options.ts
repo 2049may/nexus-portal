@@ -33,7 +33,6 @@ export class SurveyQuestionOptions {
     effect(() => {
       const qst = this.question();
       const readonly = this.readonly();
-      console.log(this.readonly())
       if (!qst) {
         this.options.set([]);
         this.responses.set([]);
