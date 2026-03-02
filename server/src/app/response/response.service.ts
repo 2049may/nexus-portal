@@ -2,6 +2,7 @@ import prisma from '../../client';
 import HttpException from '../http_exception/http-exception.model';
 import { Option, Question, Response } from "../../../db/generated/client";
 import { responseMapper } from './response.mapper';
+import { SurveyQuestionResponseDto } from './dto/survey-question-response-dto';
 
 export const createResponse = async (response: Response) => {
   const { content,
@@ -138,7 +139,7 @@ export const saveResponse = async (payload: {
   }
 };
 
-const handleSingleChoice = async ({question_id,student_id,option_id}: any) => {
+const handleSingleChoice = async ({question_id,student_id,option_id}: SurveyQuestionResponseDto) => {
 
   if (!option_id) {
     throw new HttpException(422, {errors: "option_id is required for SingleChoice"});
@@ -168,7 +169,7 @@ const handleSingleChoice = async ({question_id,student_id,option_id}: any) => {
   });
 };
 
-const handleMultiChoices = async ({question_id, student_id, option_ids}: any) => {
+const handleMultiChoices = async ({question_id, student_id, option_ids}: SurveyQuestionResponseDto) => {
 
   if (!Array.isArray(option_ids)) {
     throw new HttpException(422, {errors: "option_ids must be an array"});
@@ -211,7 +212,7 @@ const handleMultiChoices = async ({question_id, student_id, option_ids}: any) =>
   });
 };
 
-const handleFreeText = async ({question_id, student_id, content}: any) => {
+const handleFreeText = async ({question_id, student_id, content}: SurveyQuestionResponseDto) => {
 
   if (!content) {
     throw new HttpException(422, {errors: "content is required for Free question"});
