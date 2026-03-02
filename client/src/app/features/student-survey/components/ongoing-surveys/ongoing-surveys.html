@@ -24,8 +24,13 @@
         @for (stat of surveys(); track stat.name) {
           <tr class="border-b border-border-grey">
             <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.name }}</th>
-            <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
-            <td class="p-4 border-l border-r border-border-grey">{{ stat.type }}</td>
+            <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date }}</td>
+            <td class="p-4 border-l border-r border-border-grey">
+              <span class="inline-block px-8 py-1 rounded-full" 
+                    [class]="getSurveyBgClass(stat) + ' ' + getSurveyTextClass(stat)">
+                {{ stat.type | surveyType}}
+              </span>
+            </td>
             <td class="p-4 border-l border-r border-border-grey">
               <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="btn btn-info">
                 Répondre
