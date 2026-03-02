@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from 'express';
-import { createResponse, getResponsesByStudentAndQuestion, getResponsesByStudentAndSurvey, createOrUpdateResponse, saveResponse } from './response.service';
+import { createResponse, getResponsesByStudentAndQuestion, getResponsesByStudentAndSurvey, saveResponse } from './response.service';
 
 
 const router = Router();
@@ -62,20 +62,6 @@ router.get(
     try {
       const result = await getResponsesByStudentAndQuestion(+req.params.idQuestion,+req.params.idStudent);
       res.json(result);
-    } catch (error) {
-      next(error);
-    }
-  },
-);
-
-/**
- * Create or Update response
- * @route {POST} /survey/question/response/upsert
- */
-router.post('/survey/question/response/upsert', async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const response = await createOrUpdateResponse(req.body.response);
-      res.status(200).json({ response });
     } catch (error) {
       next(error);
     }

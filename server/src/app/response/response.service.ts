@@ -146,13 +146,13 @@ const handleSingleChoice = async ({question_id,student_id,option_id}: any) => {
 
   return prisma.$transaction(async (transaction) => {
 
-    const existing = await transaction.response.findFirst({
+    const existingResponse = await transaction.response.findFirst({
       where: { question_id, student_id }
     });
 
-    if (existing) {
+    if (existingResponse) {
       return transaction.response.update({
-        where: { id: existing.id },
+        where: { id: existingResponse.id },
         data: { option_id, content: null }
       });
     }
@@ -171,20 +171,18 @@ const handleSingleChoice = async ({question_id,student_id,option_id}: any) => {
 const handleMultiChoices = async ({question_id, student_id, option_ids}: any) => {
 
   if (!Array.isArray(option_ids)) {
-    throw new HttpException(422, {
-      errors: "option_ids must be an array"
-    });
+    throw new HttpException(422, {errors: "option_ids must be an array"});
   }
 
-  return prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (transaction) => {
 
-    const existingResponses = await tx.response.findMany({
+    const existingResponses = await transaction.response.findMany({
       where: { question_id, student_id }
     });
 
     const existingOptionIds = existingResponses.map(r => r.option_id);
 
-    await tx.response.deleteMany({
+    await transaction.response.deleteMany({
       where: {
         question_id,
         student_id,
@@ -194,12 +192,10 @@ const handleMultiChoices = async ({question_id, student_id, option_ids}: any) =>
       }
     });
 
-    const toCreate = option_ids.filter(
-      id => !existingOptionIds.includes(id)
-    );
+    const toCreate = option_ids.filter(id => !existingOptionIds.includes(id));
 
     if (toCreate.length > 0) {
-      await tx.response.createMany({
+      await transaction.response.createMany({
         data: toCreate.map(option_id => ({
           question_id,
           student_id,
@@ -208,7 +204,7 @@ const handleMultiChoices = async ({question_id, student_id, option_ids}: any) =>
       });
     }
 
-    return tx.response.findMany({
+    return transaction.response.findMany({
       where: { question_id, student_id }
     });
 
@@ -218,9 +214,7 @@ const handleMultiChoices = async ({question_id, student_id, option_ids}: any) =>
 const handleFreeText = async ({question_id, student_id, content}: any) => {
 
   if (!content) {
-    throw new HttpException(422, {
-      errors: "content is required for Free question"
-    });
+    throw new HttpException(422, {errors: "content is required for Free question"});
   }
 
   return prisma.$transaction(async (transaction) => {
