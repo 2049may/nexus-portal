@@ -6,8 +6,14 @@
     </div>
 
     <nav id="sidebar-nav" class="mt-6">
-        <app-sidebar-item title="Tableau de bord" icon="house" route="/dashboard" />
-        <app-sidebar-item title="Dossier étudiant" icon="file" route="/student-file" />
-        <app-sidebar-item title="Enquêtes" icon="pencil" route="/student-survey" />
+        @if (isStudent) {
+            <app-sidebar-item title="Tableau de bord" icon="house" route="/dashboard" />
+            <app-sidebar-item title="Dossier étudiant" icon="file" route="/student-file" />
+            <app-sidebar-item title="Enquêtes" icon="pencil" route="/student-survey" />
+        } @else {
+            <!-- enquetes resp peda -->
+            <app-sidebar-item title="Étudiants" icon="graduation-cap" route="/teacher-my-students" />
+            <app-sidebar-item title="Enquêtes" icon="pencil" route="/resp-peda-survey" /> 
+        }
     </nav>
 </div>

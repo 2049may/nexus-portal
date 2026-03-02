@@ -10,17 +10,17 @@
             <h2 class="text-2xl font-semibold text-dark-blue">{{ title() }}</h2>
         </div>
         <div class="flex items-center space-x-4">
-            @if (user$ | async; as user) {
+            @if (this.user()) {
                 <div class="text-right">
-                    <p class="text-sm font-medium text-dark-blue">{{ user.first_name | titlecase }} {{ user.last_name }}</p>
-                    <p class="text-xs text-gray-500">{{ user.type | userType }}</p>
+                    <p class="text-sm font-medium text-dark-blue">{{ this.user()?.first_name | titlecase }} {{ this.user()?.last_name }}</p>
+                    <p class="text-xs text-gray-500">{{ this.user()?.type | userType }}</p>
                 </div>
                 
                 <button 
                   popovertarget="profile-popover" 
                   style="anchor-name:--profile-anchor"
                   class="cursor-pointer">
-                    <img [src]="user.avatar_url || 'https://i.pinimg.com/736x/71/8c/59/718c59085be93a4af47c41faf24a75e2.jpg'" 
+                    <img [src]="this.user()?.avatar_url || 'https://i.pinimg.com/736x/71/8c/59/718c59085be93a4af47c41faf24a75e2.jpg'" 
                          alt="Profile" 
                          class="w-10 h-10 rounded-full border-2 border-dark-blue">
                 </button>
@@ -29,7 +29,10 @@
                   popover 
                   id="profile-popover" 
                   style="position-anchor:--profile-anchor">
-                  <li><a href="/profile">Profil</a></li>
+                  <li> 
+                    <a [routerLink]="['/profile', this.user()?.id]"> Profil </a>    
+                    <!-- <a href="/profile">Profil</a> -->
+                </li>
                   <li><button (click)="logout()">Déconnexion</button></li>
                 </ul>
             }

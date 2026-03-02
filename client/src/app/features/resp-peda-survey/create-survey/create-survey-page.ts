@@ -33,7 +33,6 @@ export class CreateSurvey {
       const i = list.findIndex(x => x.uid === q.uid);
       return i === -1 ? [...list, q] : list.map(x => x.uid === q.uid ? q : x);
     });
-    console.log(this.questions())
     this.activeQuestion.set(null);
   }
 
@@ -80,7 +79,6 @@ export class CreateSurvey {
   }
 
   AddGroup(group: GroupSearchModel) {
-    console.log(group)
     // ajouter le groupe s'il n'est pas déjà sélectionné
     if (!this.selectedGroups().some(g => g.id === group.id && g.type === group.type)) {
       this.selectedGroups.update(list => [...list, group]);
@@ -159,11 +157,9 @@ export class CreateSurvey {
       studentIds: uniqueStudentIds
     };
 
-    console.log('Payload envoyé :', payload);
 
     this.surveyService.CreateSurvey(payload).subscribe({
       next: res => { 
-        console.log('Enquête créée :', res),
         alert(`L'enquête "${res.name}" a été créée avec succès !`);
         this.router.navigate(['/resp-peda-survey']);
         

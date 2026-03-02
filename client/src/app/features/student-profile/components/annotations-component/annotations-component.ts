@@ -8,7 +8,7 @@ import { AnnotationItem } from "../annotation-item/annotation-item";
 
 @Component({
   selector: 'app-annotations-component',
-  imports: [LucideAngularModule, AsyncPipe, DatePipe, AnnotationItem],
+  imports: [LucideAngularModule, AsyncPipe, AnnotationItem],
   templateUrl: './annotations-component.html',
   styleUrl: './annotations-component.css',
 })
