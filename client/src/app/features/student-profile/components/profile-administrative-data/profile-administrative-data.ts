@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, input, signal } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
-import { AuthService } from '../../../../core/auth-service';
 import { TitleCasePipe } from '@angular/common';
+import { UserModel } from '../../../../models/user-model';
 
 @Component({
   selector: 'app-profile-administrative-data',
@@ -10,17 +10,26 @@ import { TitleCasePipe } from '@angular/common';
   styleUrl: './profile-administrative-data.css',
 })
 export class ProfileAdministrativeData {
-  private readonly authService = inject(AuthService);
-  private user = signal(this.authService.getCurrentUser());
 
-  firstName = signal<string>(this.user()?.first_name || '');
-  lastName = signal<string>(this.user()?.last_name || '');
-  schoolEmail = signal<string>(this.user()?.school_email || '');
-  personalEmail = signal<string>(this.user() && 'personal_email' in this.user()! ? (this.user() as any).personal_email : '');
-  alumniEmail = signal<string>(this.user() && 'alumni_email' in this.user()! ? (this.user() as any).alumni_email : '');
-  studentCode = signal<string>(this.user()?.username || '');
-  avatarUrl = signal<string>(this.user()?.avatar_url || '');
+  user = input<UserModel | null>(null);
 
-  ngOnInit(): void {
-    }
+  firstName = signal('');
+  lastName = signal('');
+  schoolEmail = signal('');
+  alumniEmail = signal('');
+  studentCode = signal('');
+  avatarUrl = signal('');
+
+  constructor() {
+    effect(() => {
+      const u = this.user();
+      console.log(u)
+      this.firstName.set(u?.first_name || '');
+      this.lastName.set(u?.last_name || '');
+      this.schoolEmail.set(u?.school_email || '');
+      this.alumniEmail.set(u && 'alumniEmail' in u ? (u as any).alumniEmail : '');
+      this.studentCode.set(u?.username || '');
+      this.avatarUrl.set(u?.avatar_url || '');
+    });
+  }
 }

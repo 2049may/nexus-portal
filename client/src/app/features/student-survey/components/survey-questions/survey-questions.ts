@@ -47,7 +47,6 @@ export class SurveyQuestions {
         this.survey$ = this.surveyService.GetSurveyById(id);
         this.surveyQuestions$ = this.questionService.GetQuestionsBySurveyId(id);
 
-        this.surveyQuestions$.subscribe(value => console.log(value));
       }
     });
   }

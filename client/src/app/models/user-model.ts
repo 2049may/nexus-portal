@@ -1,4 +1,9 @@
 import { UserType } from "@server/db/generated/enums";
+import { AnnotationModel } from "./annotation-model";
+import { StudentModel } from "./student-model";
+import { TeacherModel } from "./teacher-model";
+import { UserRoleModel } from "./user-role-model";
+import { UserPermissionModel } from "./user-permission-model";
 
 export interface UserModel {
     id: number;
@@ -8,11 +13,15 @@ export interface UserModel {
     gitlab_id?: number;
     personal_email?: string;
     school_email: string;
-    avatar_url?: string;
+    password: string;
     created_at: Date;
     updated_at: Date;
+    annotations: AnnotationModel[];
+    written_annotations: AnnotationModel[];
     type: UserType;
-    student?: {
-        student_code: string;
-    };
+    student?: StudentModel;
+    teacher?: TeacherModel;
+    userRole: UserRoleModel[];
+    userPermission: UserPermissionModel[]
+    avatar_url?: string;
 }

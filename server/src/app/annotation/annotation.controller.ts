@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { getAllAnnotations, getAnnotationCountByRecipientId, getAnnotationsByRecipientId, getAnnotationsByStudentCode } from "./annotation.service";
+import { getAllAnnotations, getAnnotationCountByRecipientId, getAnnotationsByRecipientId, getAnnotationsByStudentCode, createAnnotation } from "./annotation.service";
 
 const router = Router();
 
@@ -52,6 +52,21 @@ router.get('/annotations/count/:recipientId', async (req: Request, res: Response
     } catch (error) {
         next(error);
     }
+});
+
+/**
+ * Create annotation
+ * @route {POST} /annotation
+ * @returns annotation :  created annotation
+ */
+router.post('/annotation', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const data = req.body;
+    const annotation = await createAnnotation(data.author_id, data.recipient_id, data.content);
+    res.status(201).json({ annotation });
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;

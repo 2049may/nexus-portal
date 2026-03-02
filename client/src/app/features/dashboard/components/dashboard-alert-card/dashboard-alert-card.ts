@@ -1,3 +1,9 @@
+/*
+
+  NE PAS PUSH
+
+*/
+
 import { Component, inject, signal } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { AlertItem } from "../alert-item/alert-item";
@@ -15,8 +21,8 @@ import { AuthService } from '../../../../core/auth-service';
 })
 export class DashboardAlert {
   isCollapsed = false;
-  private readonly alertsService = inject(AlertService);
   private readonly authService = inject(AuthService);
+  private readonly alertsService = inject(AlertService);
   user = this.authService.getCurrentUser();
   userId = this.user ? this.user.id : null;
   alerts$: Observable<AlertModel[]> | undefined;

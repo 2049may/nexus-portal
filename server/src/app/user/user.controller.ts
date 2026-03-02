@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import {
-    createUser,
+  createUser,
   getAllUsers,
   getUserById,
   updateUser,
@@ -26,11 +26,11 @@ router.get('/users', async (req: Request, res: Response, next: NextFunction) => 
 
 /**
  * Get user
- * @route {GET} /user/:id
+ * @route {GET} /users/:id
  * @param id id of the user
  */
 router.get(
-  '/user/:id',
+  '/users/:id',
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const result = await getUserById(+req.params.id);
@@ -69,7 +69,7 @@ router.post('/users', async (req: Request, res: Response, next: NextFunction) =>
  * @bodyparam type new type
  * @returns user updated user
  */
-router.put('/user/:id', async (req: Request, res: Response, next: NextFunction) => {
+router.put('/users/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const user = await updateUser(req.body.user, +req.params.id);
       res.json({ user });
@@ -85,7 +85,7 @@ router.put('/user/:id', async (req: Request, res: Response, next: NextFunction) 
  * @param id id of the user
  */
 router.delete(
-  '/user/:id',
+  '/users/:id',
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       await deleteUser(+req.params.id);

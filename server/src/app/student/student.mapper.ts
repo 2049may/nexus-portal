@@ -8,4 +8,5 @@ export const studentMapper = (student: Student & { user?: any }) => ({
   diploma: student.diploma ?? null,
   is_representative: student.is_representative ?? false,
   user: student.user ? userMapper(student.user) : undefined,
+  student_code: student.student_code,
 });

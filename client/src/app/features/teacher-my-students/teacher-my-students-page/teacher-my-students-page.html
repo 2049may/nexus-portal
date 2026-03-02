@@ -1,0 +1,48 @@
+<div class="form-control w-full mt-5">
+  <label class="label">
+    <span class="label-text">Groupes d’étudiants</span>
+  </label>
+
+  <!-- <div class="flex flex-wrap gap-2 mb-2">
+      <div class="badge badge-primary gap-2">
+        {{ selectedGroup()?.label }}
+      </div>
+  </div> -->
+
+  <input
+    type="text"
+    class="input input-bordered w-full"
+    placeholder="Rechercher une classe, promo, parcours..."
+    (input)="OnSearch($event.target.value)"
+    (focus)="OnSearch($event.target.value)"
+    (blur)="searchResults.set([])"
+  />
+
+  
+
+  @if (searchResults().length > 0) {
+    <div class="border rounded-box mt-1 max-h-60 overflow-y-auto bg-base-100" (mousedown)="$event.preventDefault()">
+      @for (result of searchResults(); track result.id + result.type) {
+        <div class="p-2 hover:bg-base-200 cursor-pointer" (click)="AddGroup(result)">
+          <span class="badge badge-outline mr-2">
+             @switch (result.type) {
+                @case ('class') {
+                    Classe
+                }
+                @case ('halfGroup') {
+                    Demi-groupe
+                }
+              }
+          </span>
+          {{ result.label }}
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@for (student of selectedStudents(); track student.id) {
+    <div class="mt-5">
+        <app-student-card [student]="student" />
+    </div>
+}
