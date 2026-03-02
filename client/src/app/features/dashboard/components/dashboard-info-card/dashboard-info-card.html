@@ -1,4 +1,4 @@
-<div class="card px-6 py-4 bg-white h-full flex flex-col justify-center">
+<div class="card px-6 py-4 bg-white h-full flex flex-col justify-center" [class.cursor-pointer]="redirectLink()" [routerLink]="redirectLink()">
     <p class="text-sm text-dark-grey font-bold mb-2">{{ title() }}</p>
     <div class="flex items-center justify-between gap-4">
         <p class="text-2xl font-bold" [class]="textColor()">{{ value() }}</p>
