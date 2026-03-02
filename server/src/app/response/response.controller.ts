@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from 'express';
-import { createResponse, getResponsesByStudentAndQuestion, getResponsesByStudentAndSurvey } from './response.service';
+import { createResponse, getResponsesByStudentAndQuestion, getResponsesByStudentAndSurvey, createOrUpdateResponse, saveResponse } from './response.service';
 
 
 const router = Router();
@@ -9,14 +9,26 @@ const router = Router();
  * @route {POST} /survey/quesion/response
  * @returns response :  created response
  */
-router.post('/survey/quesion/response', async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const response = await createResponse(req.body.response);
-    res.status(201).json({ response });
-  } catch (error) {
-    next(error);
+router.post('/survey/question/response',async (req: Request, res: Response, next: NextFunction) => {
+    try {
+
+      const { question_id, student_id, option_id, option_ids, content } = req.body;
+
+      const result = await saveResponse({
+        question_id: +question_id,
+        student_id: +student_id,
+        option_id: option_id ? +option_id : undefined,
+        option_ids: option_ids ?? undefined,
+        content: content ?? undefined
+      });
+
+      res.status(200).json({ response: result });
+
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
 /**
  * Get responses of a student for a survey
@@ -50,6 +62,20 @@ router.get(
     try {
       const result = await getResponsesByStudentAndQuestion(+req.params.idQuestion,+req.params.idStudent);
       res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Create or Update response
+ * @route {POST} /survey/question/response/upsert
+ */
+router.post('/survey/question/response/upsert', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const response = await createOrUpdateResponse(req.body.response);
+      res.status(200).json({ response });
     } catch (error) {
       next(error);
     }

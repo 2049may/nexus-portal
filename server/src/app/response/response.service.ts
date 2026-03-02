@@ -99,3 +99,153 @@ export const getResponsesByStudentAndQuestion = async (
 
   return responses.map(responseMapper);
 };
+
+export const saveResponse = async (payload: {
+  question_id: number;
+  student_id: number;
+  option_id?: number;
+  option_ids?: number[];
+  content?: string;
+}) => {
+
+  const { question_id, student_id } = payload;
+
+  if (!question_id || !student_id) {
+    throw new HttpException(422, {errors: "question_id and student_id are required"});
+  }
+
+  const question = await prisma.question.findUnique({
+    where: { id: question_id }
+  });
+
+  if (!question) {
+    throw new HttpException(404, { errors: "question not found" });
+  }
+
+  switch (question.type) {
+
+    case "SingleChoice":
+      return handleSingleChoice(payload);
+
+    case "MultiChoices":
+      return handleMultiChoices(payload);
+
+    case "Free":
+      return handleFreeText(payload);
+
+    default:
+      throw new HttpException(400, { errors: "invalid question type" });
+  }
+};
+
+const handleSingleChoice = async ({question_id,student_id,option_id}: any) => {
+
+  if (!option_id) {
+    throw new HttpException(422, {errors: "option_id is required for SingleChoice"});
+  }
+
+  return prisma.$transaction(async (transaction) => {
+
+    const existing = await transaction.response.findFirst({
+      where: { question_id, student_id }
+    });
+
+    if (existing) {
+      return transaction.response.update({
+        where: { id: existing.id },
+        data: { option_id, content: null }
+      });
+    }
+
+    return transaction.response.create({
+      data: {
+        question_id,
+        student_id,
+        option_id
+      }
+    });
+
+  });
+};
+
+const handleMultiChoices = async ({question_id, student_id, option_ids}: any) => {
+
+  if (!Array.isArray(option_ids)) {
+    throw new HttpException(422, {
+      errors: "option_ids must be an array"
+    });
+  }
+
+  return prisma.$transaction(async (tx) => {
+
+    const existingResponses = await tx.response.findMany({
+      where: { question_id, student_id }
+    });
+
+    const existingOptionIds = existingResponses.map(r => r.option_id);
+
+    await tx.response.deleteMany({
+      where: {
+        question_id,
+        student_id,
+        option_id: {
+          notIn: option_ids
+        }
+      }
+    });
+
+    const toCreate = option_ids.filter(
+      id => !existingOptionIds.includes(id)
+    );
+
+    if (toCreate.length > 0) {
+      await tx.response.createMany({
+        data: toCreate.map(option_id => ({
+          question_id,
+          student_id,
+          option_id
+        }))
+      });
+    }
+
+    return tx.response.findMany({
+      where: { question_id, student_id }
+    });
+
+  });
+};
+
+const handleFreeText = async ({question_id, student_id, content}: any) => {
+
+  if (!content) {
+    throw new HttpException(422, {
+      errors: "content is required for Free question"
+    });
+  }
+
+  return prisma.$transaction(async (transaction) => {
+
+    const existing = await transaction.response.findFirst({
+      where: { question_id, student_id }
+    });
+
+    if (existing) {
+      return transaction.response.update({
+        where: { id: existing.id },
+        data: {
+          content,
+          option_id: null
+        }
+      });
+    }
+
+    return transaction.response.create({
+      data: {
+        question_id,
+        student_id,
+        content
+      }
+    });
+
+  });
+};
