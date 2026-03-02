@@ -6,7 +6,8 @@ import { SurveyQuestionOptionModel } from '../../../../models/survey-question-op
 import { SurveyQuestionModel } from '../../../../models/survey-question-model';
 import { SurveyQuestionResponseModel } from '../../../../models/survey-question-response-model';
 import { OptionService } from '../../../../core/services/option-service';
-import { ResponseService } from '../../../../core/services/response-service';
+import { ResponseService } from '../../../../core/services/response/response-service';
+import { SurveyQuestionResponseDto } from '../survey-questions/dto/survey-questions-dto';
 
 @Component({
   selector: 'app-survey-question-options',
@@ -27,7 +28,7 @@ export class SurveyQuestionOptions {
   selectedOptionId = signal<number | null>(null);
   selectedOptionIds = signal<number[]>([]);
   freeText = signal<string>('');
-  responsesChange = output<SurveyQuestionResponseModel[]>();
+  responsesChange = output<SurveyQuestionResponseDto>();
 
   constructor() {
     effect(() => {
@@ -43,8 +44,6 @@ export class SurveyQuestionOptions {
         .GetOptionsByQuestionId(qst.id!)
         .pipe(take(1))
         .subscribe(opts => this.options.set(opts));
-
-      if (!readonly) return;
 
       this.responseService
         .GetResponsesByQuestionIdAndStudentId(qst.id!, 1)
@@ -101,35 +100,27 @@ export class SurveyQuestionOptions {
 
   emitResponses() {
     const qst = this.question();
-    if (!qst) return; // permet de mettre ! aux qst.id plus loin
+    if (!qst) return;
 
-    let responses: SurveyQuestionResponseModel[] = [];
+    let payload: SurveyQuestionResponseDto = {
+      question_id: qst.id!,
+      student_id: 1
+    };
 
-    if (qst.type === 'SingleChoice' && this.selectedOptionId()) {
-      responses.push({
-        questionId: qst.id!,
-        optionId: this.selectedOptionId()!,
-        studentId: 1
-      });
+    if (qst.type === 'SingleChoice') {
+      payload.option_id = this.selectedOptionId()!;
     }
 
     if (qst.type === 'MultiChoices') {
-      responses = this.selectedOptionIds().map(optionId => ({
-        questionId: qst.id!,
-        optionId,
-        studentId: 1
-      }));
+      payload.option_ids = this.selectedOptionIds();
     }
 
     if (qst.type === 'Free') {
-      responses.push({
-        questionId: qst.id!,
-        content: this.freeText(),
-        studentId: 1
-      });
+      payload.content = this.freeText();
     }
 
-    this.responsesChange.emit(responses);
+    console.log(payload)
+    this.responsesChange.emit(payload);
   }
 
 }
