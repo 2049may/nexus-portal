@@ -119,7 +119,6 @@ export class SurveyQuestionOptions {
       payload.content = this.freeText();
     }
 
-    console.log(payload)
     this.responsesChange.emit(payload);
   }
 
