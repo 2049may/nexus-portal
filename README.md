@@ -70,35 +70,111 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 
 # III. Setup du projet
 
-**prérequis :** nodejs + docker + docker compose + npm
+## III.A. Prérequis
 
-## III.A. Cloner le repo
+Avant de commencer, vous devez vous assurer que les outils suivants sont bien installés sur votre machine :
+- **Node.js :**  Téléchargement depuis https://nodejs.org/
+- **npm** (fourni avec Node.js)
+- **Docker :** Guide d'installation sur https://docs.docker.com/get-started/get-docker/
+- **Docker Compose :** Guide d'installation sur https://docs.docker.com/compose/install/
 
-**https :** https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
-
-**ssh :** https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
-
-**.env :**
+**Vérifications :**
+```bash
+node -v
+npm -v
+docker -v
+docker compose version
 ```
-POSTGRES_USER=joncook
-POSTGRES_PASSWORD=coreen
-DATABASE_URL="postgres://joncook:coreen@localhost:5432/suivi_etudiant"
+Si chaque commande retourne une version, votre environnement est prêt pour le développement.
+
+## III.B. Cloner le dépôt
+
+Depuis un terminal de commande, clonez le dépôt du projet sur votre machine locale.
+
+**Via HTTPS :**
+```bash
+git clone https://forge.univ-lyon1.fr/p2513320/sae_cursus_etudiant.git
+```
+**Via SSH :**
+```bash
+git clone git@forge.univ-lyon1.fr:p2513320/sae_cursus_etudiant.git
 ```
 
-## III.B. Lancer la BDD
+Une fois le dépôt cloné, accédez au répertoire du projet :
+```bash
+cd sae_cursus_etudiant
+```
 
-**Depuis la racine du projet :** `docker compose up --build`
+## III.C. Configurer l'environnement
 
-## III.C. Initialiser le Backend
+Créez un fichier `.env`à la racine du projet avec le contenu suivant :
+```dotenv
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+DATABASE_URL="postgresql://postgres:postgres@localhost:55432/suivi_etudiant"
 
-Se placer dans le dossier server.
+GITLAB_APPLICATION_ID="votre_gitlab_application_id"
+GITLAB_SECRET="votre_gitlab_secret"
 
-**Installer les dépendances :** `npm install express @prisma/client dotenv`
+JWT_SECRET="votre_jwt_secret"
+JWT_EXPIRES_IN=7d
 
-**Appliquer les migrations à la BDD (le docker compose doit tourner) :** `npx prisma migrate dev`
+FRONTEND_URL="http://localhost:4200"
+```
 
-**Générer prisma :** `npx prisma generate`
+Pour remplacer les valeurs factices ("votre_xxx"), veuillez suivre la procédure suivante :
 
-**Appliquer la seed avec les données de base :** `npx prisma db seed`
+## III.D. Lancer la base de données
 
-**Lancer le serveur :** `npm run dev`
+Depuis la racine du projet, exécutez la commande suivante :
+```bash
+docker compose up --build
+```
+
+## III.E. Initialiser le Backend
+
+Placez-vous d'abord dans le dossier `server` :
+```bash
+cd server
+```
+
+Puis exécutez les commandes suivantes :
+
+- **Installer les dépendances :**
+    ```bash
+    npm ci
+    ```
+- **Appliquer les migrations à la base de données (assurez-vous que Docker Compose est en cours d’exécution) :**
+    ```bash
+    npx prisma migrate dev
+    ```
+- **Générer le client Prisma :**
+    ```bash
+    npx prisma generate
+    ```
+- **Exécuter le script de seed pour insérer les données de base :** 
+    ```bash
+    npx prisma db seed
+    ```
+- **Démarrer le serveur backend en mode développement :**
+    ```bash
+    npm run dev
+    ```
+
+## III.F. Initialiser le Frontend ##
+
+Placez-vous d'abord dans le dossier `client` :
+```bash
+cd client
+```
+
+Puis exécutez les commandes suivantes :
+
+- **Installer les dépendances :**
+    ```bash
+    npm ci
+    ```
+- **Démarrer le serveur de développement de l’application :**
+    ```bash
+    ng serve
+    ```
