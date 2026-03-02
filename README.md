@@ -91,7 +91,7 @@ DATABASE_URL="postgres://joncook:coreen@localhost:5432/suivi_etudiant"
 
 ## III.C. Initialiser le Backend
 
-Se placer dans le dossier express.
+Se placer dans le dossier server.
 
 **Installer les dépendances :** `npm install express @prisma/client dotenv`
 
