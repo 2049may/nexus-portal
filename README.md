@@ -1,5 +1,26 @@
 # Sommaire #
 
+- [I. Présentation du projet](#i-présentation-du-projet)
+  - [I.A. Contexte](#ia-contexte)
+  - [I.B. Objectifs du projet](#ib-objectifs-du-projet)
+  - [I.C. Acteurs du projet](#ic-acteurs-du-projet)
+  - [I.D. Contraintes de réalisation](#id-contraintes-de-réalisation)
+- [II. Technologies utilisées](#ii-technologies-utilisées)
+- [III. Cahier des règles](#iii-cahier-des-règles)
+  - [III.A. Règles de nommage](#iiia-règles-de-nommage)
+  - [III.B. Nommage des fonctions](#iiib-nommage-des-fonctions)
+  - [III.C. Nommage des commits](#iiic-nommage-des-commits)
+  - [III.D. Règles d'écriture](#iiid-règles-décriture)
+- [IV. Mise en place du projet](#iv-mise-en-place-du-projet)
+  - [IV.A. Prérequis](#iva-prérequis)
+  - [IV.B. Cloner le dépôt](#ivb-cloner-le-dépôt)
+  - [IV.C. Configurer l'environnement](#ivc-configurer-lenvironnement)
+  - [IV.D. Lancer la base de données](#ivd-lancer-la-base-de-données)
+  - [IV.E. Initialiser le Backend](#ive-initialiser-le-backend)
+  - [IV.F. Initialiser le Frontend](#ivf-initialiser-le-frontend)
+
+
+
 
 # I. Présentation du projet #
 
@@ -25,9 +46,23 @@ L’application doit finalement permettre aux utilisateurs de gagner en temps et
 
 Les acteurs de notre projet sont les suivants :
 
-- **Équipe de réalisation :** Mayssa LAKHAL, Tanguy ABDOULVAID, Arthur FOUREL
-- **Tuteurs du projet :** Adrien PEYTAVIE et Samba Ndojh NDIAYE
-- **Utilisateurs finaux :** Etudiants et anciens étudiants du département informatique, enseignants, responsables pédagogiques, secrétariat pédagogique, direction d’études, direction de l’I.U.T., administrateurs
+**Équipe de réalisation :**
+- Mayssa LAKHAL
+- Tanguy ABDOULVAID
+- Arthur FOUREL
+
+**Tuteurs du projet :**
+- Adrien PEYTAVIE
+- Samba Ndojh NDIAYE
+
+**Utilisateurs finaux :**
+- Etudiants et anciens étudiants du département informatique
+- Enseignants
+- Responsables pédagogiques
+- Secrétariat pédagogique
+- Direction d’études
+- Direction de l’I.U.T.
+- Administrateurs
 
 ## I.D. Contraintes de réalisation ##
 
@@ -40,16 +75,63 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 
 # II. Technologies utilisées #
 
-- **Technologies Web :** HTML, CSS, JavaScript, Typescript, Angular, Node.js, Express.js
-- **Gestion de la base de données :** SQL, PostgreSQL, pgAdmin4, Prisma
-- **Conception et développement :** Visual Paradigm, Figma, Visual Studio Code
-- **Gestion de projet :** Discord, Git, GitLab, Google Drive
+**Technologies Web :**
+- HTML
+- CSS
+- JavaScript
+- Typescript
+- Angular
+- Node.js
+- Express.js
+
+**Gestion de la base de données :**
+- SQL
+- PostgreSQL
+- pgAdmin4
+- Prisma
+
+**Conception et développement :**
+- Visual Paradigm
+- Figma
+- Visual Studio Code
+
+**Gestion de projet :**
+- Discord
+- Git
+- GitLab
+- Google Drive
 
 # III. Cahier des règles #
 
 > L'ensemble du code sera écrit en Anglais.
 
-## III.A. Nommage des commits ##
+## III.A. Règles de nommage ##
+
+Les classes, les fonctions et les variables ne contiendront pas d'accents.
+
+Les caractères autorisés seront les lettres, les chiffres et les tirets.
+
+**Nommage des classes :**
+- Lettres minuscules avec majuscules en début de mots
+- Style CamelCase
+- Nom significatif
+
+**Nommage des variables :**
+- Lettres minuscules avec majuscules en début de mots
+- Style CamelCase
+
+**Nommages des constantes :**
+- Lettres capitales et tiret bas uniquement
+
+## III.B. Nommage des fonctions ##
+
+**Règles générales :**
+- Lettres minuscules avec majuscules en début de mots
+- Style CamelCase
+- Verbes ou groupes verbaux à l'infinitif
+- Getters et setters nommés d'après leur valeur, préfixés par `get` ou `set`
+
+## III.C. Nommage des commits ##
 > Tous les caractères sont autorisés
  
 **Format des messages :** \<type\>\[(portée)\]: \<description\>
@@ -68,9 +150,20 @@ Pour la réalisation de ce projet, l’équipe devra prendre en compte plusieurs
 
 **Description du commit :** Description des changements effectués
 
-# III. Setup du projet
+## III.D. Règles d'écriture ##
 
-## III.A. Prérequis
+**Généralités :**
+- Les espaces suivent la syntaxe anglo-saxonne et non française. Ainsi les caractères `;`, `:` et `,` s'écrivent avec un espace après mais pas d'espace avant.
+- Toujours entourer d'un espace avant et d'un espace après les opérateurs suivants `+`, `-`, `*`, `/`, `=`, `+=`, `-=`, `*=`, `/=`, `==`, `!=`, `>=`, `not`, `in`, `and`, `or`.
+
+**Fonctions :**
+- Idéalement moins de 20 lignes
+- Au maximum 100 lignes
+- Idéalement 3 paramètres au maximum
+
+# IV. Mise en place du projet
+
+## IV.A. Prérequis
 
 Avant de commencer, vous devez vous assurer que les outils suivants sont bien installés sur votre machine :
 - **Node.js :**  Téléchargement depuis https://nodejs.org/
@@ -87,7 +180,7 @@ docker compose version
 ```
 Si chaque commande retourne une version, votre environnement est prêt pour le développement.
 
-## III.B. Cloner le dépôt
+## IV.B. Cloner le dépôt
 
 Depuis un terminal de commande, clonez le dépôt du projet sur votre machine locale.
 
@@ -105,7 +198,7 @@ Une fois le dépôt cloné, accédez au répertoire du projet :
 cd sae_cursus_etudiant
 ```
 
-## III.C. Configurer l'environnement
+## IV.C. Configurer l'environnement
 
 Créez un fichier `.env`à la racine du projet avec le contenu suivant :
 ```dotenv
@@ -124,14 +217,14 @@ FRONTEND_URL="http://localhost:4200"
 
 Pour remplacer les valeurs factices ("votre_xxx"), veuillez suivre la procédure suivante :
 
-## III.D. Lancer la base de données
+## IV.D. Lancer la base de données
 
 Depuis la racine du projet, exécutez la commande suivante :
 ```bash
 docker compose up --build
 ```
 
-## III.E. Initialiser le Backend
+## IV.E. Initialiser le Backend
 
 Placez-vous d'abord dans le dossier `server` :
 ```bash
@@ -161,7 +254,7 @@ Puis exécutez les commandes suivantes :
     npm run dev
     ```
 
-## III.F. Initialiser le Frontend ##
+## IV.F. Initialiser le Frontend ##
 
 Placez-vous d'abord dans le dossier `client` :
 ```bash
