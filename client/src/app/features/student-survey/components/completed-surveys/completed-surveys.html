@@ -25,9 +25,16 @@
             <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.name }}</th>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
             <td class="p-4 border-l border-r border-border-grey">
-            <a [routerLink]="['/student-survey-answer', stat.id, 'true']" class="btn btn-info">
-              Consulter réponse
-            </a>
+            @if (isExpired(stat.limit_date)) {
+              <a [routerLink]="['/student-survey-answer', stat.id, 'true']" class="btn btn-info">
+                Consulter réponse
+              </a>
+            }
+            @else {
+              <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="btn btn-info">
+                Modifier réponse
+              </a>
+            }
           </td>
 
           </tr>

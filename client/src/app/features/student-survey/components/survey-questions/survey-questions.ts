@@ -9,7 +9,8 @@ import { SurveyQuestionOptions } from "../survey-question-options/survey-questio
 import { QuestionService } from '../../../../core/services/question-service';
 import { SurveyService } from '../../../../core/services/survey-service';
 import { SurveyQuestionResponseModel } from '../../../../models/survey-question-response-model';
-import { ResponseService } from '../../../../core/services/response-service';
+import { ResponseService } from '../../../../core/services/response/response-service';
+import { SurveyQuestionResponseDto } from './dto/survey-questions-dto';
 
 @Component({
   selector: 'app-survey-questions',
@@ -30,7 +31,7 @@ export class SurveyQuestions {
   readonly = signal(false);
   survey$!: Observable<SurveyModel>;
   surveyQuestions$!: Observable<SurveyQuestionModel[]>;
-  allResponses = signal<Record<number, SurveyQuestionResponseModel[]>>({});
+  allResponses = signal<Record<number, SurveyQuestionResponseDto>>({});
 
   constructor() {
     effect(() => {
@@ -51,27 +52,38 @@ export class SurveyQuestions {
     });
   }
 
-  answerSurvey(responses: SurveyQuestionResponseModel[]): void {
-    const requests = responses.map(response =>
-      this.responseService.AddResponse(response)
-    );
+  answerSurvey(): void {
+    const payloads = Object.values(this.allResponses());
 
-    forkJoin(requests).subscribe({
+    forkJoin(
+      payloads.map(payload =>
+        this.responseService.SaveResponse(payload)
+      )
+    ).subscribe({
       next: () => {
         this.router.navigate(['/student-survey']);
-      },
+      }
     });
   }
 
-  onQuestionResponsesChange(questionId: number, responses: SurveyQuestionResponseModel[]) {
-    this.allResponses.update(current => ({
-      ...current,
-      [questionId]: responses
-    }));
-  }
+  onQuestionResponsesChange(questionId: number, payload: SurveyQuestionResponseDto) {
+  this.allResponses.update(current => ({
+    ...current,
+    [questionId]: payload
+  }));
+}
 
   submitSurvey() {
-    const responses = Object.values(this.allResponses()).flat();
-    this.answerSurvey(responses);
+    const payloads = Object.values(this.allResponses());
+
+    forkJoin(
+      payloads.map(payload =>
+        this.responseService.SaveResponse(payload)
+      )
+    ).subscribe({
+      next: () => {
+        this.router.navigate(['/student-survey']);
+      }
+    });
   }
 }

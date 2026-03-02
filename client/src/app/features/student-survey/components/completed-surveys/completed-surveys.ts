@@ -4,7 +4,7 @@ import { Observable, of, pipe, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { SurveyModel } from '../../../../models/survey-model';
 import { SurveyService } from '../../../../core/services/survey-service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-completed-surveys',
@@ -25,6 +25,10 @@ export class CompletedSurveys {
   }
   toggleCollapse() {
     this.isCollapsed = !this.isCollapsed;
+  }
+
+  isExpired(limitDate: string | Date): boolean {
+    return new Date(limitDate) < new Date();
   }
 
 }
