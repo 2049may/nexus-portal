@@ -9,6 +9,7 @@ import { StudentModel } from '../../../models/student-model';
 import { GroupSearchModel } from '../dto/group-search-model';
 import { Group } from 'lucide-angular';
 import { Router } from '@angular/router';
+import { SurveyType } from '@server/db/generated/enums';
 
 @Component({
   selector: 'app-create-survey',
@@ -19,7 +20,7 @@ import { Router } from '@angular/router';
 
 export class CreateSurvey {
   activeQuestion = signal<SurveyQuestionModel | null>(null);
-  survey = signal<SurveyModel>({name: '', limit_date: new Date(), type: 'Optionnal'});
+  survey = signal<SurveyModel>({name: '', limit_date: new Date(), type: SurveyType.Optional});
   questions = signal<SurveyQuestionModel[]>([]);
   private surveyService = inject(SurveyService);
   searchResults = signal<GroupSearchModel[]>([]);
