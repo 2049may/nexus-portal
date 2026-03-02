@@ -25,7 +25,8 @@
             <th class="p-4 border-l border-r border-border-grey text-black">{{ stat.name }}</th>
             <td class="p-4 border-l border-r border-border-grey">{{ stat.limit_date | date}}</td>
             <td class="p-4 border-l border-r border-border-grey">
-            <a [routerLink]="['/student-survey-answer', stat.id, 'true']" class="btn btn-info">
+            <a class="survey-btn flex items-center justify-center" [routerLink]="['/student-survey-answer', stat.id, 'true']">
+              <lucide-angular name="search" class="w-5 h-5 mr-2" />
               Consulter réponse
             </a>
           </td>

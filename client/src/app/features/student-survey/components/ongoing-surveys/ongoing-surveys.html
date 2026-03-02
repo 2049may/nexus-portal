@@ -32,8 +32,9 @@
               </span>
             </td>
             <td class="p-4 border-l border-r border-border-grey">
-              <a [routerLink]="['/student-survey-answer', stat.id, 'false']" class="btn btn-info">
-                Répondre
+              <a class="survey-btn flex items-center justify-center" [routerLink]="['/student-survey-answer', stat.id, 'false']">
+                <lucide-icon name="reply" class="w-5 h-5 mr-2" />
+              Répondre
               </a>
             </td>
 

@@ -83,6 +83,10 @@
     app-sidebar-item a.active-nav span {
         @apply bg-[#141F3B] text-blue; /* plutot 60a5fa pour le texte ? c'est trop foncé imo*/
     }
+
+    .survey-btn {
+        @apply text-blue;
+    }
     
 }
 
