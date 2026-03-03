@@ -113,12 +113,12 @@ Les caractères autorisés seront les lettres, les chiffres et les tirets.
 
 **Nommage des classes :**
 - Lettres minuscules avec majuscules en début de mots
-- Style CamelCase
+- Style PascalCase
 - Nom significatif
 
 **Nommage des variables :**
 - Lettres minuscules avec majuscules en début de mots
-- Style CamelCase
+- Style camelCase
 
 **Nommages des constantes :**
 - Lettres capitales et tiret bas uniquement
@@ -127,7 +127,7 @@ Les caractères autorisés seront les lettres, les chiffres et les tirets.
 
 **Règles générales :**
 - Lettres minuscules avec majuscules en début de mots
-- Style CamelCase
+- Style camelCase
 - Verbes ou groupes verbaux à l'infinitif
 - Getters et setters nommés d'après leur valeur, préfixés par `get` ou `set`
 
@@ -216,6 +216,19 @@ FRONTEND_URL="http://localhost:4200"
 ```
 
 Pour remplacer les valeurs factices ("votre_xxx"), veuillez suivre la procédure suivante :
+
+### Credentials GitLab
+* Depuis votre compte GitLab, se rendre sur la page **Préférences** (paramètres)
+* Se rendre dans l'onglet **Applications** et cliquer sur **Add new application**
+* Entrer un **nom** et une **redirect URI**. Par exemple, *Nexus Portal* et `http://localhost:3000/auth/gitlab/callback`
+* Décocher la case *Confidential*
+* Cocher les scopes `read_user`, `profile` et `email`
+* Cliquer sur **Save application**
+* Accéder aux credentials et les stocker respectivement dans les variables `GITLAB_APPLICATION_ID` et `GITLAB_SECRET` de votre `.env`
+
+### Variables JWT
+* `JWT_SECRET` : Générer une chaîne de chiffres et lettres miniscules d'au moins 32 caractères manuellement ou via un générateur de mot de passe
+* `JWT_EXPIRES_IN`: dans notre cas, `7d`
 
 ## IV.D. Lancer la base de données
 
