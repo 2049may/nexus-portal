@@ -231,5 +231,5 @@ baseline.json
 generated
 
 # Fichiers d'environnement angular
-src/environments/environment.prod.ts
-src/environments/environment.prod.ts
+client/src/environments/environment.development.ts
+client/src/environments/environment.prod.ts
