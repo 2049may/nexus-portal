@@ -11,11 +11,17 @@ import { StudentProfile } from './features/student-profile/student-profile/stude
 import { RespPedaSurvey } from './features/resp-peda-survey/resp-peda-survey-page/resp-peda-survey-page';
 import { CreateSurvey } from './features/resp-peda-survey/create-survey/create-survey-page';
 import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my-students-page/teacher-my-students-page';
+import { LoginPage } from './features/auth/components/login-page/login-page';
 
 export const routes: Routes = [
     {
         path: 'login',
         component: LoginComponent,
+        title: 'Connexion'
+    },
+    {
+        path: 'login-page',
+        component: LoginPage,
         title: 'Connexion'
     },
     {
