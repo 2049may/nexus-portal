@@ -4,6 +4,7 @@ import {
   handleGitLabCallback,
   verifyToken,
   getUserByIdForAuth,
+  login,
 } from './auth.service';
 
 const router = Router();
@@ -85,5 +86,21 @@ router.post('/auth/logout', (req: Request, res: Response) => {
   // This endpoint exists for consistency and future server-side logout logic
   res.json({ message: 'Logged out successfully' });
 });
+
+
+router.post('/auth/login',async (req: Request, res: Response, next: NextFunction) => {
+    try {
+
+      const { identifier, password  } = req.body;
+
+      const result = await login(identifier, password);
+
+      res.status(200).json({ response: result });
+
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 
 export default router;

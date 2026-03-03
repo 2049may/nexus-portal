@@ -33,6 +33,12 @@ export class AuthService {
     window.location.href = `${this.apiUrl}/auth/gitlab`;
   }
 
+  login(identifier: string, password: string): any {
+    const body = { identifier, password };
+
+    return this.http.post<any>('http://localhost:3000/api/auth/login', body);
+  }
+
   handleCallback(token: string): Observable<UserModel> {
     this.setToken(token);
     return this.loadCurrentUser().pipe(
