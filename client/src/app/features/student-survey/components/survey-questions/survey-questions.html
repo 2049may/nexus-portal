@@ -1,4 +1,4 @@
-<div class="card ">
+<div class="card">
 
   <div class="card-title cursor-pointer justify-center">
     <div class="flex items-center ">
@@ -21,11 +21,14 @@
   }
 
   @if (!readonly()) {
-    <div class="flex justify-center">
-      <a class="btn btn-soft btn-wide btn-success" (click)="submitSurvey()">
-        valider le formulaire
-      </a>
-    </div> 
+    <div class="flex justify-center mb-4">
+      <button
+      type="button"
+      class="px-6 py-2 rounded-lg text-green border-2 border-green font-semibold shadow-sm bg-light-green transition-colors"
+      (click)="submitSurvey()">
+      Valider le formulaire
+      </button>
+    </div>
   }
 
 </div>
