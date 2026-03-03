@@ -5,6 +5,7 @@ import { UserModel } from '../../../models/user-model';
 import { StudentModel } from '../../../models/student-model';
 import { EvaluationPeriodDetailsModel } from '../../../models/evaluation-period-details-model';
 import { CompetencyResultsModel } from '../../../models/competency-results-model';
+import { AbsenceStatsModel } from '../../../models/absence-stats-model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,4 +31,11 @@ export class StudentService {
       `http://localhost:3000/api/students/${studentId}/competencies-results?semester=${semester}`
     );
   }
+
+  getAbsencesResultsById(studentId: number | undefined): Observable<AbsenceStatsModel[]> {
+    return this.http.get<AbsenceStatsModel[]>(
+      `http://localhost:3000/api/students/${studentId}/absences-results`
+    );
+  }
+
 }

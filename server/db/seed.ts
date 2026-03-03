@@ -940,6 +940,7 @@ const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
   },
 ]
 
+// Fait
 const companyData: Prisma.CompanyCreateInput[] = [
   {
     name: "Lidl",
@@ -1260,45 +1261,111 @@ const moduleData: Prisma.ModuleCreateInput[] = [
 
 // Fait
 const absenceData: Prisma.AbsenceCreateInput[] = [
+  // INFO1 S1
   {
-    date: new Date('2025-12-16T08:00Z'),
+    date: new Date('2023-10-03T08:00Z'),
     is_justified: true,
-    reason: "grève sncf",
-    student:{
-      connect:{
-        id:1
-      }
-    },
-    module:{
-      connect:{
-        id:1
-      }
-    },
-    semester:{
-      connect:{
-        id:5
-      }
-    }
+    reason: "Grève SNCF",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
   },
   {
-    date: new Date('2025-12-16T10:00Z'),
+    date: new Date('2023-11-16T08:00Z'),
     is_justified: true,
-    reason: "grève sncf",
-    student:{
-      connect:{
-        id:1
-      }
-    },
-    module:{
-      connect:{
-        id:1
-      }
-    },
-    semester:{
-      connect:{
-        id:5
-      }
-    }
+    reason: "Perturbations TCL",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  {
+    date: new Date('2023-10-19T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  {
+    date: new Date('2023-12-01T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  // INFO1 S2
+  {
+    date: new Date('2024-04-12T08:00Z'),
+    is_justified: true,
+    reason: "Grève SNCF",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T08:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T10:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T14:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T16:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-22T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-22T10:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-06-04T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-06-19T14:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
   },
 ]
 
