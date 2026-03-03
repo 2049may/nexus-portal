@@ -3,18 +3,19 @@ import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { UserModel } from '../../../models/user-model';
 import { StudentModel } from '../../../models/student-model';
+import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
 
-  private apiUrl = 'http://localhost:3000/api/users';
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
   getUserById(userId: number): Observable<UserModel> {
-    const url = `${this.apiUrl}/${userId}`;
+    const url = `${this.apiUrl}/users/${userId}`;
     return this.http.get<UserModel>(url).pipe(
       map(response => {
         const u = response;
