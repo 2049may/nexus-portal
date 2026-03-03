@@ -1,4 +1,5 @@
 import { connect } from 'node:http2'
+import { genSaltSync, hashSync } from "bcrypt-ts";
 import { PrismaClient, Prisma, AlertType } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
@@ -10,19 +11,21 @@ const userData: Prisma.UserCreateInput[] = [
   {
     first_name: 'Arthur',
     last_name: 'Fourel',
-    username: 'Arthur.fourel',
+    username: 'Arthur.fourel', // à changer c'est faux
     personal_email: 'arthur.fourel@gmail.com',
     school_email: 'arthur.fourel@etu.univ-lyon1.fr',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
     first_name: 'Willy',
     last_name: 'Alaprod',
-    username: 'p2306986',
+    username: 'w',
     personal_email: 'maire2paname@gmail.com',
     school_email: 'willy.alaprod@etu.univ-lyon1.fr',
     gitlab_id: 123456,
     avatar_url: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.vkEPdkt5oC7kjIQ5UzDveAHaHa%3Fpid%3DApi&f=1&ipt=f28eb8f5dea5bec00a252f8f78cd49fa230e9e1887302976cc1fb639b6d2f833&ipo=images',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
@@ -32,6 +35,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'feyza.tinasteppe@gmail.com',
     gitlab_id: 654321,
     school_email: 'feyza.tinasteppe@etu.univ-smb.fr',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
@@ -41,6 +45,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
     gitlab_id: 111222,
+    password: hashSync('password'),
     type: 'Student'
   },
   {
@@ -50,6 +55,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'rayan@prisma.io',
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
     gitlab_id: 333444,
+    password: hashSync('password'),
     type: 'Teacher'
   },
   {
@@ -59,6 +65,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'adrien.peytavie@gmail.com',
     school_email: 'adrien.peytavie@univ-lyon1.fr',
     gitlab_id: 1547364,
+    password: hashSync('password'),
     type: 'Teacher'
   },
   {
@@ -68,6 +75,7 @@ const userData: Prisma.UserCreateInput[] = [
     school_email: 'isabelle.goncalves@univ-lyon1.fr',
     username: 'isa',
     gitlab_id: 14324354,
+    password: hashSync('password'),
     type: 'Teacher'
   },
 ]
