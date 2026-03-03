@@ -229,3 +229,7 @@ baseline.json
 
 # Prisma generate
 generated
+
+# Fichiers d'environnement angular
+src/environments/environment.prod.ts
+src/environments/environment.prod.ts
