@@ -1,4 +1,3 @@
-
 # You should know that Docker Compose works with services.
 # 1 service = 1 container.
 # For example, a service, a server, a client, a database...
@@ -9,9 +8,9 @@ services:
   # Note: This may change the commands you are going to use a little bit.
   database:
     env_file:
-     - .env # The name of your environment file (the one at the repository root)
+      - .env # The name of your environment file (the one at the repository root)
     # Official Postgres image from DockerHub (we use the last version)
-    image: 'postgres:17'
+    image: "postgres:17"
 
     # By default, a Postgres database is running on the 5432 port.
     # If we want to access the database from our computer (outside the container),
@@ -25,27 +24,31 @@ services:
 
     environment:
       POSTGRES_DB: suivi_etudiant # The PostgreSQL default database (automatically created at first launch)
-  server: 
-    build: 
+  server:
+    build:
       context: ./server
       dockerfile: Dockerfile
-    ports: 
-      - '3000:3000'
+    ports:
+      - "3000:3000"
     stdin_open: false
-    tty: true  # Keeps the container running for debugging
-    env_file: 
+    tty: true # Keeps the container running for debugging
+    env_file:
       - .env
     depends_on:
       - database
-  client: 
-    build: 
+    volumes:
+      - server-data:/app
+  client:
+    build:
       context: ./client
       dockerfile: Dockerfile
-    ports: 
-      - '4200:4200'
+    ports:
+      - "4200:4200"
     stdin_open: false
-    tty: true  # Keeps the container running for debugging
-    env_file: 
+    tty: true # Keeps the container running for debugging
+    env_file:
       - .env
     volumes:
-      - ./server:/client/server
+      - server-data:/client/server
+volumes:
+  server-data:
