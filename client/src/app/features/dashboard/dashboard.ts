@@ -86,7 +86,7 @@ export class Dashboard {
         surveys.forEach((survey) => {
           if (survey.type == SurveyType.Mandatory) {
             this.mandatorySurveysCount.update(count => count + 1);
-          } else if (survey.type == SurveyType.Optionnal) {
+          } else if (survey.type == SurveyType.Optional) {
             this.optionalSurveysCount.update(count => count + 1);
           }
         });

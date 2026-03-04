@@ -1,6 +1,6 @@
 import { connect } from 'node:http2'
 import { genSaltSync, hashSync } from "bcrypt-ts";
-import { PrismaClient, Prisma, AlertType } from './generated/client'
+import { PrismaClient, Prisma, AlertType, SurveyType } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
@@ -2304,7 +2304,7 @@ const surveyData: Prisma.SurveyCreateInput[] = [
   },
   {
     name: "Questionnaire confort salles de classe",
-    type: "Optionnal",
+    type: SurveyType.Optional,
     limit_date: new Date("2026-06-30"),
     students:{
       connect:[{

@@ -1,0 +1,29 @@
+.card-title.cursor-pointer {
+  cursor: pointer;
+  transition: border-radius 0.2s ease-in-out;
+  user-select: none;
+}
+
+.card-title.cursor-pointer:hover {
+  opacity: 0.8;
+}
+
+.card-title.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.survey-question-card {
+  border-left: 4px solid transparent;
+}
+
+.survey-question-card--singlechoice {
+  border-left-color: #3b82f6;
+}
+
+.survey-question-card--multichoices {
+  border-left-color: #a855f7;
+}
+
+.survey-question-card--freetext {
+  border-left-color: #f59e0b; 
+}

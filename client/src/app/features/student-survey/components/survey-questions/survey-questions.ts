@@ -19,7 +19,7 @@ import { SurveyQuestionResponseDto } from './dto/survey-questions-dto';
   styleUrl: './survey-questions.css',
 })
 export class SurveyQuestions {
-  isCollapsed = false;
+  collapsedQuestions = signal<Record<string, boolean>>({});
 
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
@@ -85,5 +85,16 @@ export class SurveyQuestions {
         this.router.navigate(['/student-survey']);
       }
     });
+  }
+
+  toggleQuestionCollapse(questionId: number): void {
+    this.collapsedQuestions.update(collapsed => ({
+      ...collapsed,
+      [questionId]: !collapsed[questionId]
+    }));
+  }
+
+  isQuestionCollapsed(questionId: number): boolean {
+    return this.collapsedQuestions()[questionId] ?? false;
   }
 }
