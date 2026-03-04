@@ -78,6 +78,15 @@ const userData: Prisma.UserCreateInput[] = [
     password: hashSync('password'),
     type: 'Teacher'
   },
+  {
+    first_name: 'Tanguy',
+    last_name: 'Abdoulvaid',
+    personal_email: 'tanguyabdoulvaid@gmail.com',
+    school_email: 'tanguy.abdoulvaid@etu.univ-lyon1.fr',
+    username: 'p2513320',
+    password: hashSync('password'),
+    type: 'Student'
+  },
 ]
 
 // Fait
@@ -124,6 +133,17 @@ const studentData: Prisma.StudentCreateInput[] = [
     user: {
       connect: {
         school_email: 'alice.berger@etu.univ-lyon1.fr'
+      }
+    },
+  },
+  {
+    high_school: 'Lycée Colbert',
+    diploma: 'Baccalauréat Général | Spécialités : Mathématiques, Physique-Chimie | Options : Mathématiques Expertes',
+    is_representative: false,
+    student_code: 'p2513320',
+    user: {
+      connect: {
+        school_email:'tanguy.abdoulvaid@etu.univ-lyon1.fr'
       }
     },
   }
@@ -554,6 +574,40 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
     student:{
       connect:{
         id:3
+      }
+    },
+    semester:{
+      connect:{
+        id:6
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        student_code:"p2513320"
+      }
+    },
+    semester:{
+      connect:{
+        id:5
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        student_code:"p2513320"
       }
     },
     semester:{

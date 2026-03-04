@@ -8,6 +8,8 @@ import { RouterLink } from '@angular/router';
 import { SurveyTypePipe } from '../../../../shared/pipes/survey-type-pipe';
 import { SurveyType } from '@server/db/generated/enums';
 import { COLOR_MAP } from '../../../../shared/utils/color-map';
+import { AuthService } from '../../../../core/auth-service';
+import { UserModel } from '../../../../models/user-model';
 
 @Component({
   selector: 'app-ongoing-surveys',
@@ -20,10 +22,15 @@ export class OngoingSurveys {
   isCollapsed = false;
   private surveyService = inject(SurveyService);
   surveys = signal<SurveyModel[]>([]);
+  private readonly authService = inject(AuthService);
+  user = signal<UserModel | null>(null);
 
   constructor() {
     effect(() => {
-      this.surveyService.GetOngoingSurveysByStudentId(1).subscribe(foundSurveys => this.surveys.set(foundSurveys));
+      this.authService.currentUser$.subscribe(u => this.user.set(u));
+      if (this.user()?.student?.id){
+        this.surveyService.GetOngoingSurveysByStudentId(this.user()?.student?.id!).subscribe(foundSurveys => this.surveys.set(foundSurveys));
+      }
     });
   }
   toggleCollapse() {

@@ -8,6 +8,8 @@ import { SurveyQuestionResponseModel } from '../../../../models/survey-question-
 import { OptionService } from '../../../../core/services/option-service';
 import { ResponseService } from '../../../../core/services/response/response-service';
 import { SurveyQuestionResponseDto } from '../survey-questions/dto/survey-questions-dto';
+import { AuthService } from '../../../../core/auth-service';
+import { UserModel } from '../../../../models/user-model';
 
 @Component({
   selector: 'app-survey-question-options',
@@ -29,9 +31,12 @@ export class SurveyQuestionOptions {
   selectedOptionIds = signal<number[]>([]);
   freeText = signal<string>('');
   responsesChange = output<SurveyQuestionResponseDto>();
+  private readonly authService = inject(AuthService);
+  user = signal<UserModel | null>(null);
 
   constructor() {
     effect(() => {
+      this.authService.currentUser$.subscribe(u => this.user.set(u));
       const qst = this.question();
       const readonly = this.readonly();
       if (!qst) {
@@ -46,7 +51,7 @@ export class SurveyQuestionOptions {
         .subscribe(opts => this.options.set(opts));
 
       this.responseService
-        .GetResponsesByQuestionIdAndStudentId(qst.id!, 1)
+        .GetResponsesByQuestionIdAndStudentId(qst.id!, this.user()?.student?.id!)
         .pipe(take(1))
         .subscribe(res => {
           this.responses.set(res);
@@ -104,7 +109,7 @@ export class SurveyQuestionOptions {
 
     let payload: SurveyQuestionResponseDto = {
       question_id: qst.id!,
-      student_id: 1
+      student_id: this.user()?.student?.id!
     };
 
     if (qst.type === 'SingleChoice') {
