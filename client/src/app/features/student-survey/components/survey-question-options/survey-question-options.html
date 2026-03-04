@@ -1,60 +1,45 @@
 @if (question()?.type == 'SingleChoice'){
   @for (stat of options(); track stat.label) {
-    <table class="w-1/2 m-4 mx-auto border-separate border-spacing-0 
-          rounded-md overflow-hidden">
-
-<tbody class="text-grey bg-grey" [class.bg-grey]="stat.id != selectedOptionId()" [class.bg-black]="stat.id == selectedOptionId()">          
-          <tr class="border-b border-border-grey">
-            <th>
-              <button
-                class="w-full btn btn-soft btn-primary"
-                [class.btn-active]="stat.id == selectedOptionId()"
-                [class.pointer-events-none]="readonly()"
-                [class.cursor-default]="readonly()"
-                (click)="selectOption(stat)"
-              >
-              {{ stat.label }}
-              </button>
-            </th>
-          </tr>
-      </tbody>
-    </table>
+    <div class="survey-option-container">
+      <button
+        class="survey-option-btn"
+        [class.survey-option-btn--selected]="stat.id == selectedOptionId()"
+        [class.survey-option-btn--unselected]="stat.id != selectedOptionId()"
+        [disabled]="readonly()"
+        [class.cursor-pointer]="!readonly()"
+        (click)="selectOption(stat)"
+      >
+        {{ stat.label }}
+      </button>
+    </div>
   }
 }
 @else if ((question()?.type == 'MultiChoices')) {
-    @for (stat of options(); track stat.label) {
-      <table class="w-1/2 m-4 mx-auto border-separate border-spacing-0 
-            rounded-md overflow-hidden">
-
-        <tbody class="text-grey bg-grey">          
-            <tr class="border-b border-border-grey">
-              <th>
-                <button
-                  class="w-full btn btn-soft btn-primary"
-                  [class.btn-active]="selectedOptionIds().includes(stat.id!)"
-                  [class.pointer-events-none]="readonly()"
-                  [class.cursor-default]="readonly()"
-                  (click)="selectOption(stat)"
-                >
-                {{ stat.label }}
-                </button>
-              </th>
-            </tr>
-        </tbody>
-      </table>
+  @for (stat of options(); track stat.label) {
+    <div class="survey-option-container">
+      <button
+        class="survey-option-btn"
+        [class.survey-option-btn--selected]="selectedOptionIds().includes(stat.id!)"
+        [class.survey-option-btn--unselected]="!selectedOptionIds().includes(stat.id!)"
+        [disabled]="readonly()"
+        [class.cursor-pointer]="!readonly()"
+        (click)="selectOption(stat)"
+      >
+        {{ stat.label }}
+      </button>
+    </div>
   }
 }
 @else {
-  <table class="w-96/100 m-4 mx-auto rounded-md ">
-
-        <tbody class="text-grey">
-            <tr class="border-border-grey">
-              <th >
-                <input type="text" placeholder="Votre réponse" class="input" [disabled]="readonly()" [value]="freeText()" (input)="onFreeTextChange($any($event.target).value)" [class.text-center]="readonly()">
-              </th>
-            </tr>
-        </tbody>
-  </table>
+  <div class="survey-free-text-container">
+    <input 
+      type="text" 
+      placeholder="Votre réponse" 
+      class="survey-free-text-input"
+      [disabled]="readonly()" 
+      [value]="freeText()" 
+      (input)="onFreeTextChange($any($event.target).value)"
+      [class.text-center]="readonly()"
+    >
+  </div>
 }
-
-

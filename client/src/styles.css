@@ -87,11 +87,74 @@
     .survey-btn {
         @apply text-blue;
     }
+
+    .survey-submit-btn {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white text-green font-semibold;
+        @apply border border-green shadow-md;
+        @apply hover:bg-light-green transition-colors duration-300;
+    }
+
+    .survey-option-container {
+        @apply m-4 mx-auto w-[80%] rounded-lg border border-border-grey overflow-hidden shadow-md;
+    }
+
+    .survey-option-btn {
+        @apply w-full px-6 py-3 text-left font-semibold transition-all duration-200;
+    }
+
+    .survey-option-btn--selected {
+        @apply bg-dark-blue text-white;
+    }
+
+    .survey-option-btn--unselected {
+        @apply bg-white text-dark-grey;
+    }
+
+    .survey-option-btn--unselected:hover {
+        @apply bg-border-grey;
+    }
+
+    .survey-option-btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .survey-free-text-container {
+        @apply m-4 mx-auto w-[80%] rounded-lg border border-border-grey bg-white shadow-md overflow-hidden;
+    }
+
+    .survey-free-text-input {
+        @apply w-full px-6 py-3 border-none outline-none focus:outline-none transition-all;
+    }
+
+    .survey-header-row {
+        @apply flex items-center;
+    }
+
+    .survey-header-text {
+        @apply px-4 text-lg font-bold;
+    }
+
+    .survey-question-label {
+        @apply text-base;
+    }
+
+    .survey-question-content {
+        @apply p-6 bg-light-grey;
+    }
+
+    .survey-submit-container {
+        @apply flex justify-center mb-4;
+    }
     
 }
 
 @layer components {
     .card {
         @apply w-full shadow-md rounded-2xl border-border-grey border bg-light-grey;
+    }
+
+    .survey-question-card {
+        @apply my-4 mx-auto w-[95%];
     }
 }
