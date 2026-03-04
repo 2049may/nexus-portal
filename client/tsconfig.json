@@ -15,7 +15,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@server/*": ["../server/*"]
+      "@server/*": ["./server/*"]
     }
   },
   "angularCompilerOptions": {
