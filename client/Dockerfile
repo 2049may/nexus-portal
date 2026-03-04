@@ -1,13 +1,13 @@
 FROM node:20-slim
 
-WORKDIR /app
+WORKDIR /app/client
 
 RUN apt-get update -y \
 && apt-get install -y openssl
 
 COPY package.json package-lock.json ./
 
-RUN npm ci
+RUN npm ci --include=dev
 
 RUN npm install -g @angular/cli
 
