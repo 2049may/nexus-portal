@@ -32,6 +32,7 @@ services:
     server:
         build:
             context: ./server
+        working_dir: /app/server
         ports:
             - "3000:3000"
         env_file:
@@ -40,7 +41,7 @@ services:
             database:
                 condition: service_healthy
         volumes:
-            - server-data:/app
+            - .:/app
         healthcheck:
             test: ["CMD-SHELL", "curl -f http://localhost:3000 || exit 1"]
             interval: 1s
@@ -49,6 +50,7 @@ services:
     client:
         build:
             context: ./client
+        working_dir: /app/client
         ports:
             - "4200:4200"
         env_file:
@@ -57,6 +59,4 @@ services:
             server:
                 condition: service_healthy
         volumes:
-            - server-data:/client/server
-volumes:
-    server-data:
+            - .:/app
