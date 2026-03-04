@@ -44,6 +44,10 @@
         @apply cursor-pointer;
     }
 
+    button {
+        @apply cursor-pointer
+    }
+
     .card-title {
         @apply flex justify-between items-center;
         @apply p-6 bg-white rounded-t-2xl border-b border-solid border-border-grey;
@@ -146,6 +150,19 @@
     .survey-submit-container {
         @apply flex justify-center mb-4;
     }
+
+    .card-title.cursor-pointer {
+        @apply cursor-pointer transition-all duration-200 select-none;
+    }
+
+    .card-title.cursor-pointer:hover {
+        @apply opacity-80;
+    }
+
+    .card-title.rounded-2xl {
+        @apply rounded-2xl;
+    }
+
     
 }
 
@@ -157,4 +174,29 @@
     .survey-question-card {
         @apply my-4 mx-auto w-[95%];
     }
+
+    .btn-basic {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white font-semibold text-dark-grey;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-light-grey hover:border-grey text-dark-grey transition-colors duration-300;
+    }
+
+    .btn-submit {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white text-green font-semibold;
+        @apply border border-green shadow-md;
+        @apply hover:bg-green hover:text-white transition-colors duration-200;
+    }
+
+    .survey-question-card--singlechoice lucide-icon {
+        @apply text-blue;
+    }
+    .survey-question-card--multichoices lucide-icon {
+        @apply text-purple;
+    }
+    .survey-question-card--free lucide-icon {
+        @apply text-orange;
+    }
+
 }
