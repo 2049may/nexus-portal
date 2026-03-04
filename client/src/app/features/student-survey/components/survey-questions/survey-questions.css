@@ -1,0 +1,13 @@
+.card-title.cursor-pointer {
+  cursor: pointer;
+  transition: border-radius 0.2s ease-in-out;
+  user-select: none;
+}
+
+.card-title.cursor-pointer:hover {
+  opacity: 0.8;
+}
+
+.card-title.rounded-2xl {
+  border-radius: 1rem;
+}
