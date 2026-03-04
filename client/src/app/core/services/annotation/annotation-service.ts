@@ -4,17 +4,18 @@ import { AnnotationModel } from '../../../models/annotation-model';
 import { map, Observable } from 'rxjs';
 import { CreateAnnotationModal } from '../../../features/teacher-my-students/components/create-annotation-modal/create-annotation-modal';
 import { CreateAnnotationPayload } from '../../../models/create-annotation-payload';
+import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AnnotationService {
-  private readonly baseUrl = 'http://localhost:3000/api/annotations';
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
   getAllAnnotations() {
-    return this.http.get<AnnotationModel[]>(this.baseUrl).pipe(
+    return this.http.get<AnnotationModel[]>(`${this.apiUrl}/annotations`).pipe(
       map(annotation => annotation.map(a => ({
         ...a,
         created_at: new Date(a.created_at),
@@ -24,7 +25,7 @@ export class AnnotationService {
   }
 
   getAnnotationsByStudentCode(studentCode: string) {
-    return this.http.get<AnnotationModel[]>(`${this.baseUrl}/student/${studentCode}`).pipe(
+    return this.http.get<AnnotationModel[]>(`${this.apiUrl}/annotations/student/${studentCode}`).pipe(
       map(annotation => annotation.map(a => ({
         ...a,
         created_at: new Date(a.created_at),
@@ -34,7 +35,7 @@ export class AnnotationService {
   }
 
   getAnnotationsByRecipientId(recipientId: number | null) {
-    return this.http.get<AnnotationModel[]>(`${this.baseUrl}/${recipientId}`).pipe(
+    return this.http.get<AnnotationModel[]>(`${this.apiUrl}/annotations/${recipientId}`).pipe(
       map(annotation => annotation.map(a => ({
         ...a,
         created_at: new Date(a.created_at),
@@ -44,13 +45,13 @@ export class AnnotationService {
   }
 
   getAnnotationCountByRecipientId(recipientId: number | null) {
-    return this.http.get<number>(`${this.baseUrl}/count/${recipientId}`);
+    return this.http.get<number>(`${this.apiUrl}/annotations/count/${recipientId}`);
   }
 
   CreateAnnotation(payload: CreateAnnotationPayload): Observable<AnnotationModel> {
     console.log(payload)
     return this.http.post<AnnotationModel>(
-      `http://localhost:3000/api/annotation`,
+      `${this.apiUrl}`,
       payload
     );
   }

@@ -4,55 +4,57 @@ import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
 import { CreateSurveyPayload } from '../../models/create-survey-payload';
 import { GroupSearchModel } from '../../features/resp-peda-survey/dto/group-search-model';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class SurveyService {
+  private apiUrl = environment.apiUrl;
 
 
   constructor(private http: HttpClient) { }
 
   GetSurveys(): Observable<SurveyModel[]> {
     return this.http.get<SurveyModel[]>(
-      'http://localhost:3000/api/surveys'
+      `${this.apiUrl}/surveys`
     );
   }
 
   GetSurveyById(id:number | null): Observable<SurveyModel> {
     return this.http.get<SurveyModel>(
-      'http://localhost:3000/api/survey/' + id
+      `${this.apiUrl}/survey/` + id
     );
   }
 
   GetSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
     return this.http.get<SurveyModel[]>(
-      'http://localhost:3000/api/surveys/student/' + id
+      `${this.apiUrl}/surveys/student/` + id
     );
   }
 
   GetOngoingSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
     return this.http.get<SurveyModel[]>(
-      'http://localhost:3000/api/surveys/ongoing/student/' + id
+      `${this.apiUrl}/surveys/ongoing/student/` + id
     );
   }
 
   GetCompletedSurveysByStudentId(id:number | null): Observable<SurveyModel[]> {
     return this.http.get<SurveyModel[]>(
-      'http://localhost:3000/api/surveys/completed/student/' + id
+      `${this.apiUrl}/surveys/completed/student/` + id
     );
   }
 
   CreateSurvey(payload: CreateSurveyPayload): Observable<SurveyModel> {
     return this.http.post<SurveyModel>(
-      `http://localhost:3000/api/survey`,
+      `${this.apiUrl}/survey`,
       payload
     );
   }
 
   SearchSurveyGroups(query: string): Observable<GroupSearchModel[]> {
-    return this.http.get<GroupSearchModel[]>(`http://localhost:3000/api/surveys/groups/search`, {
+    return this.http.get<GroupSearchModel[]>(`${this.apiUrl}/surveys/groups/search`, {
       params: { search: query, semester: 5 }
     });
   }
