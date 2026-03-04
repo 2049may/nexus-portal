@@ -25,3 +25,27 @@ services:
 
     environment:
       POSTGRES_DB: suivi_etudiant # The PostgreSQL default database (automatically created at first launch)
+  server: 
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    ports: 
+      - '3000:3000'
+    stdin_open: false
+    tty: true  # Keeps the container running for debugging
+    env_file: 
+      - .env
+    depends_on:
+      - database
+  client: 
+    build: 
+      context: ./client
+      dockerfile: Dockerfile
+    ports: 
+      - '4200:4200'
+    stdin_open: false
+    tty: true  # Keeps the container running for debugging
+    env_file: 
+      - .env
+    volumes:
+      - ./server:/client/server
