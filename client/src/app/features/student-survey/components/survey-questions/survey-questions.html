@@ -8,7 +8,7 @@
 
 
   @for (stat of surveyQuestions$ | async; track stat.id!) {
-    <div class="card survey-question-card">
+    <div class="card survey-question-card" [class]="'survey-question-card--' + stat.type.toLowerCase()">
       <div class="card-title cursor-pointer" [class.rounded-2xl]="isQuestionCollapsed(stat.id!)" (click)="toggleQuestionCollapse(stat.id!)">
         <h3 class="survey-question-label">{{ stat.label }}</h3>
         <lucide-icon [name]="isQuestionCollapsed(stat.id!) ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
