@@ -199,4 +199,8 @@
         @apply text-orange;
     }
 
+    .input-basic {
+        @apply w-full px-6 py-3 border-border-grey rounded-lg bg-white outline-none focus:outline-none transition-all shadow-md;
+    }
+
 }
