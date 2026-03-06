@@ -68,23 +68,23 @@ export const routes: Routes = [
                 path: 'resp-peda-survey',
                 component: RespPedaSurvey,
                 title: 'Enquêtes Responsable Pédagogique',
-                canActivate: [roleGuard([UserType.Student])]
+                canActivate: [roleGuard([UserType.Teacher])]
             },
             {
                 path: 'create-survey-page/:id',
                 component: CreateSurvey,
                 title: 'Création d\'enquête',
-                canActivate: [roleGuard([UserType.Student])]
+                canActivate: [roleGuard([UserType.Teacher])]
             },
             {
                 path: 'teacher-my-students',
                 component: TeacherMyStudentsPage,
                 title: 'Mes étudiants',
-                canActivate: [roleGuard([UserType.Student])]
+                canActivate: [roleGuard([UserType.Teacher])]
             },
             {
                 path: '',
-                redirectTo: '/dashboard',
+                redirectTo: 'login',
                 pathMatch: 'full'
             }
         ]

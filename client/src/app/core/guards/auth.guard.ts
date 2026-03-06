@@ -44,7 +44,6 @@ export const roleGuard = (allowedRoles: UserType[]): CanActivateFn => {
           return true;
         }
 
-        router.navigate(['/dashboard']);
         return false;
       })
     );
