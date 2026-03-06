@@ -38,7 +38,6 @@ export class SurveyQuestions {
       this.activatedRoute.paramMap.subscribe(params => {
         const id = +params.get('id')!;
         this.surveyId.set(id);
-        this.readonly.set(params.get('readonly') === 'true');
       });
     });
 
@@ -47,7 +46,11 @@ export class SurveyQuestions {
       if (id !== null) {
         this.survey$ = this.surveyService.GetSurveyById(id);
         this.surveyQuestions$ = this.questionService.GetQuestionsBySurveyId(id);
-
+        this.survey$.subscribe({
+      next: survey => {
+        this.readonly.set(new Date(survey.limit_date) < new Date())
+      }
+    });
       }
     });
   }
