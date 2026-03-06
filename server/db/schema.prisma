@@ -198,7 +198,7 @@ model Company {
   business_sector String
   email String
   phone String
-  adress String
+  address String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   workExperiences WorkExperience[]

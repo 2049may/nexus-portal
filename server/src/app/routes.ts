@@ -11,6 +11,7 @@ import studentController from './student/student.controller';
 import authController from './auth/auth.controller';
 import teacherController from './teacher/teacher.controller';
 import classController from './class/class.controller';
+import workExperienceController from './work-experience/work-experience.controller';
 
 const api = Router()
   .use(userController)
@@ -24,6 +25,7 @@ const api = Router()
   .use(studentController)
   .use(teacherController)
   .use(classController)
-  .use(authController);
+  .use(authController)
+  .use(workExperienceController)
 
 export default Router().use('/api', api);

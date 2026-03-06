@@ -35,7 +35,7 @@ export class SurveyQuestions {
 
   constructor() {
     effect(() => {
-      this.activatedRoute.paramMap.subscribe(params => {
+      this.activatedRoute.paramMap.subscribe(params => {q
         const id = +params.get('id')!;
         this.surveyId.set(id);
       });
