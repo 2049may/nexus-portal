@@ -229,3 +229,7 @@ baseline.json
 
 # Prisma generate
 generated
+
+
+environment.development.ts
+environment.prod.ts
