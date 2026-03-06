@@ -1,3 +1,4 @@
+@if (internships$) {
 <div class="card">
 
   <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
@@ -10,29 +11,30 @@
 
   @if (!isCollapsed) {
 
-    <table class="w-full text-center">
-      <thead class="bg-white border-b border-border-grey">
-        <tr class="font-bold text-grey">
-          <th class="w-1/5 p-4 border-l border-r border-border-grey">ENTREPRISE</th>
-          <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PEDAGOGIQUE</th>
-          <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PROFESSIONNEL</th>
-          <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE DEBUT</th>
-          <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE FIN</th>
-        </tr>
-      </thead>
+  <table class="w-full text-center">
+    <thead class="bg-white border-b border-border-grey">
+      <tr class="font-bold text-grey">
+        <th class="w-1/5 p-4 border-l border-r border-border-grey">ENTREPRISE</th>
+        <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PEDAGOGIQUE</th>
+        <th class="w-1/5 p-4 border-l border-r border-border-grey">TUTEUR PROFESSIONNEL</th>
+        <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE DEBUT</th>
+        <th class="w-1/5 p-4 border-l border-r border-border-grey">DATE DE FIN</th>
+      </tr>
+    </thead>
 
-      <tbody class="font-bold text-grey">
-        @for (internship of internships$ | async; track internships$) {
-          <tr class="border-b border-border-grey">
-            <th class="p-4 border-l border-r border-border-grey text-black">{{ internship.company }}</th>
-            <td class="p-4 border-l border-r border-border-grey">{{ internship.academicTutor }}</td>
-            <td class="p-4 border-l border-r border-border-grey">{{ internship.professionalTutor }}</td>
-            <td class="p-4 border-l border-r border-border-grey">{{ internship.startDate }}</td>
-            <td class="p-4 border-l border-r border-border-grey">{{ internship.endDate }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <tbody class="font-bold text-grey">
+      @for (internship of internships$ | async; track internships$) {
+      <tr class="border-b border-border-grey">
+        <th class="p-4 border-l border-r border-border-grey text-black">{{ internship.company }}</th>
+        <td class="p-4 border-l border-r border-border-grey">{{ internship.academicTutor }}</td>
+        <td class="p-4 border-l border-r border-border-grey">{{ internship.professionalTutor }}</td>
+        <td class="p-4 border-l border-r border-border-grey">{{ internship.startDate | date: 'dd/MM/yyyy' }}</td>
+        <td class="p-4 border-l border-r border-border-grey">{{ internship.endDate | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
   }
 
 </div>
+}

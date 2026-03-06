@@ -1010,7 +1010,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "supermarket",
     email: "contact@lidl.de",
     phone: "04 69 69 69 69" ,
-    adress: "22 rue Joseph Chapelle Lyon 69008 CEDEX" 
+    address: "22 rue Joseph Chapelle Lyon 69008 CEDEX" 
   },
   {
     name: "Domaine viticole Martin",
@@ -1018,7 +1018,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "Culture de la vigne",
     email: "martin@domaine-martin.com",
     phone: "04 90 37 23 20" ,
-    adress: "439 Rte de Vaison, 84850 Travaillan" 
+    address: "439 Rte de Vaison, 84850 Travaillan" 
   },
   {
     name: "Vulcania",
@@ -1026,7 +1026,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "Gestion des sites et monuments historiques et des attractions touristiques similaires",
     email: "bienvenue@vulcania.com",
     phone: "04 73 19 70 00" ,
-    adress: "2 route de Mazayes, 63230 Saint Ours Les Roches" 
+    address: "2 route de Mazayes, 63230 Saint Ours Les Roches" 
   },
   {
     name: "Picard Surgelés",
@@ -1034,7 +1034,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "Commerce de détail de produits surgelés",
     email: "publication@picard.fr",
     phone: "09 70 82 11 00" ,
-    adress: "12 boulevard Garibaldi – 92130 Issy les Moulineaux" 
+    address: "12 boulevard Garibaldi – 92130 Issy les Moulineaux" 
   },
   {
     name: "Hexatio",
@@ -1042,7 +1042,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "Édition de logiciels applicatifs",
     email: "contact@hexatio.fr",
     phone: "09 70 46 60 00" ,
-    adress: "15, place Jules Ferry, 69006 Lyon" 
+    address: "15, place Jules Ferry, 69006 Lyon" 
   },
   {
     name: "Région Auvergne-Rhône-Alpes",
@@ -1050,7 +1050,7 @@ const companyData: Prisma.CompanyCreateInput[] = [
     business_sector: "Administration publique générale",
     email: "contact@auvergnerhonealpes.fr",
     phone: "04 26 73 40 00" ,
-    adress: "101 cours Charlemagne - CS 20033, 69269 LYON CEDEX 02, France" 
+    address: "101 cours Charlemagne - CS 20033, 69269 LYON CEDEX 02, France" 
   },
 ]
 
