@@ -26,6 +26,7 @@ export class CreateSurvey {
   searchResults = signal<GroupSearchModel[]>([]);
   selectedGroups = signal<GroupSearchModel[]>([]);
   selectedStudents = signal<StudentModel[]>([]);
+  isMandatory = signal<boolean>(false);
   searchQuery: string = '';
   private router = inject(Router);
 
@@ -39,6 +40,15 @@ export class CreateSurvey {
 
   AddQuestion(){
     this.activeQuestion.set({uid: crypto.randomUUID(), label: '', type: 'Free', options: []})
+  }
+
+  SwitchMandatory(){
+    this.isMandatory.update(val => !val);
+
+    this.survey.update(s => ({
+      ...s,
+      type: this.isMandatory() ? SurveyType.Mandatory : SurveyType.Optional
+    }));
   }
 
   UpdateSurveyTitle(title: string){
