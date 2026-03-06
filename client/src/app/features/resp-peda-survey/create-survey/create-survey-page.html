@@ -75,6 +75,10 @@
           <button class="btn-basic py-2  bg-blue border-2 border-blue text-white hover:bg-blue-800 hover:border-blue-800 transition-colors duration-200" (click)="AddQuestion()">
             Ajouter une question
           </button>
+          <button class="px-6 py-3 rounded-xl border-2 border-dark-blue text-left font-semibold transition-all duration-200" [class.bg-dark-blue]="isMandatory()" [class.text-white]="isMandatory()"
+        [class.bg-white]="!isMandatory()" [class.text-dark-grey]="!isMandatory()"  (click)="SwitchMandatory()">
+            Obligatoire
+          </button>
         </div>
         @if (activeQuestion())
         {

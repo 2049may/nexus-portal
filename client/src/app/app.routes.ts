@@ -59,7 +59,7 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
-                path: 'student-survey-answer/:id/:readonly',
+                path: 'student-survey-answer/:id',
                 component: StudentSurveyAnswer,
                 title: 'Enquêtes Étudiant',
                 canActivate: [roleGuard([UserType.Student])]
