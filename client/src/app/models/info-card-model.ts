@@ -3,4 +3,5 @@ export interface InfoCardModel {
     value: number
     icon: string
     color: string
+    redirectLink?: string | undefined
 }

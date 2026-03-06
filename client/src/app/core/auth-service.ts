@@ -4,12 +4,13 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { tap, map } from 'rxjs/operators';
 import { UserModel } from '../models/user-model';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:3000';
+  private apiUrl = environment.apiUrl;
   private currentUserSubject = new BehaviorSubject<UserModel | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 
@@ -31,6 +32,12 @@ export class AuthService {
 
   loginWithGitLab(): void {
     window.location.href = `${this.apiUrl}/auth/gitlab`;
+  }
+
+  login(identifier: string, password: string): any {
+    const body = { identifier, password };
+
+    return this.http.post<any>(`${this.apiUrl}/auth/login`, body);
   }
 
   handleCallback(token: string): Observable<UserModel> {

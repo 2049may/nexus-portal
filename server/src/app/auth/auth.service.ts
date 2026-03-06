@@ -2,6 +2,7 @@ import prisma from '../../client';
 import HttpException from '../http_exception/http-exception.model';
 import jwt from 'jsonwebtoken';
 import axios from 'axios';
+import { compareSync } from "bcrypt-ts";
 import { GITLAB_CONFIG } from "../../config/gitlab.config"
 import { UserType } from '../../../db/generated/enums';
 import { GitLabTokenResponse, GitLabUser } from './gitlab.types';
@@ -108,6 +109,7 @@ export const handleGitLabCallback = async (code: string) => {
 
   const { first_name, last_name } = parseName(gitlabUser.name);
 
+  // cas si le user s'est déjà connecté avec gitlab
   let user = await prisma.user.findUnique({
     where: { gitlab_id: gitlabUser.id },
     include: {
@@ -117,6 +119,7 @@ export const handleGitLabCallback = async (code: string) => {
   });
 
   if (!user) {
+    // cas si le user a déjà un compte qui n'est pas connecté à son gitlab
     const existingUser = await prisma.user.findFirst({
       where: {
         OR: [
@@ -259,3 +262,40 @@ export const getUserByIdForAuth = async (userId: number) => {
 
   return user;
 };
+
+export const login = async (identifier: string, password: string) => {
+  const user = await prisma.user.findFirst({
+    where: {
+    OR: [
+      { username: identifier },
+      { school_email: identifier }
+    ],
+  },
+    include: {
+      student: true,
+      teacher: true,
+      roles: {
+        include: {
+          permissions: true,
+        },
+      },
+      permissions: true,
+    },
+  });
+
+  if (!user) {
+    throw new HttpException(404, { message: 'Identifiant ou mot de passe incorrect' });
+  }
+
+  //TODO retoucher pour gérer le cas où un utilisateur veut se connecter à un compte qui n'a pas de mot de passe (compte créé avec gitlab)
+  if (user.password && compareSync(password,user.password)){
+    const token = generateToken(user.id)
+    return {
+      token,
+      user
+    };
+  }
+  else{
+    throw new HttpException(404, { message: 'Identifiant ou mot de passe incorrect' });
+  }
+}

@@ -1,31 +1,43 @@
-<div class="card ">
+<div class="card">
 
-  <div class="card-title cursor-pointer justify-center">
-    <div class="flex items-center ">
-      <h2 class="px-4 ">{{ (survey$ | async)?.name }}</h2>
+  <div class="card-title justify-center">
+    <div class="survey-header-row">
+      <h2 class="survey-header-text">{{ (survey$ | async)?.name }}</h2>
     </div>
   </div>
 
 
-  @for (stat of surveyQuestions$ | async; track stat.label) {
-    <table class="w-96/100 m-4 mx-auto border-separate border-spacing-0 
-         rounded-md overflow-hidden">
-      <thead class="bg-white border-b border-border-grey ">
-        <tr class="font-bold text-black">
-          <th class=" p-4 border-l border-r border-border-grey">{{ stat.label }}</th>
-        </tr>
-      </thead>
+  @for (stat of surveyQuestions$ | async; track stat.id!) {
+  <div class="card survey-question-card border-l-4" [class]="'survey-question-card--' + stat.type.toLowerCase()"
+    [class.border-l-blue]="stat.type == 'SingleChoice'" [class.border-l-purple]="stat.type == 'MultiChoices'"
+    [class.border-l-orange]="stat.type == 'Free'">
 
-      <app-survey-question-options [question]="stat" [readonly]="readonly()" (responsesChange)="onQuestionResponsesChange(stat.id!, $event)"/>
-    </table>
+    <div class="card-title cursor-pointer" [class.rounded-2xl]="isQuestionCollapsed(stat.id!)"
+      (click)="toggleQuestionCollapse(stat.id!)">
+
+      <div class="flex gap-4 justify-center items-center">
+        <lucide-icon class="w-5 h-5"
+          [name]="stat.type == 'SingleChoice' ? 'circle-check' : (stat.type == 'MultiChoices' ? 'copy-check' : 'pen-line')" />
+        <h3 class="survey-question-label">{{ stat.label }}</h3>
+      </div>
+      <lucide-icon [name]="isQuestionCollapsed(stat.id!) ? 'chevron-right' : 'chevron-down'" class="w-fit" />
+    </div>
+    <div class="survey-question-content" [hidden]="isQuestionCollapsed(stat.id!)">
+      <app-survey-question-options [question]="stat" [readonly]="readonly()"
+        (responsesChange)="onQuestionResponsesChange(stat.id!, $event)" />
+    </div>
+  </div>
   }
 
   @if (!readonly()) {
-    <div class="flex justify-center">
-      <a class="btn btn-soft btn-wide btn-success" (click)="submitSurvey()">
-        valider le formulaire
-      </a>
-    </div> 
+    <div class="survey-submit-container">
+      <button
+      type="button"
+      class="survey-submit-btn"
+      (click)="submitSurvey()">
+      Valider le formulaire
+      </button>
+    </div>
   }
 
 </div>

@@ -1,0 +1,12 @@
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">  
+        <div class="mt-5 ml-5">
+            <input type="text" placeholder="identifiant" class="input border" formControlName="identifier" />
+        </div>
+        <div class="mt-5 ml-5">
+            <input type="password" placeholder="mot de passe" class="input border" formControlName="password" />
+        </div>
+        <p class="text-red mt-5 ml-5">{{error()}}</p>
+        <button type="submit" [disabled]="!loginForm.valid" class="mt-5 ml-5 group relative flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Submit
+        </button>
+    </form>

@@ -44,6 +44,10 @@
         @apply cursor-pointer;
     }
 
+    button {
+        @apply cursor-pointer
+    }
+
     .card-title {
         @apply flex justify-between items-center;
         @apply p-6 bg-white rounded-t-2xl border-b border-solid border-border-grey;
@@ -83,6 +87,82 @@
     app-sidebar-item a.active-nav span {
         @apply bg-[#141F3B] text-blue; /* plutot 60a5fa pour le texte ? c'est trop foncé imo*/
     }
+
+    .survey-btn {
+        @apply text-blue;
+    }
+
+    .survey-submit-btn {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white text-green font-semibold;
+        @apply border border-green shadow-md;
+        @apply hover:bg-light-green transition-colors duration-300;
+    }
+
+    .survey-option-container {
+        @apply m-4 mx-auto w-[80%] rounded-lg border border-border-grey overflow-hidden shadow-md;
+    }
+
+    .survey-option-btn {
+        @apply w-full px-6 py-3 text-left font-semibold transition-all duration-200;
+    }
+
+    .survey-option-btn--selected {
+        @apply bg-dark-blue text-white;
+    }
+
+    .survey-option-btn--unselected {
+        @apply bg-white text-dark-grey;
+    }
+
+    .survey-option-btn--unselected:hover {
+        @apply bg-border-grey;
+    }
+
+    .survey-option-btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .survey-free-text-container {
+        @apply m-4 mx-auto w-[80%] rounded-lg border border-border-grey bg-white shadow-md overflow-hidden;
+    }
+
+    .survey-free-text-input {
+        @apply w-full px-6 py-3 border-none outline-none focus:outline-none transition-all;
+    }
+
+    .survey-header-row {
+        @apply flex items-center;
+    }
+
+    .survey-header-text {
+        @apply px-4 text-lg font-bold;
+    }
+
+    .survey-question-label {
+        @apply text-base;
+    }
+
+    .survey-question-content {
+        @apply p-6 bg-light-grey;
+    }
+
+    .survey-submit-container {
+        @apply flex justify-center mb-4;
+    }
+
+    .card-title.cursor-pointer {
+        @apply cursor-pointer transition-all duration-200 select-none;
+    }
+
+    .card-title.cursor-pointer:hover {
+        @apply opacity-80;
+    }
+
+    .card-title.rounded-2xl {
+        @apply rounded-2xl;
+    }
+
     
 }
 
@@ -90,4 +170,37 @@
     .card {
         @apply w-full shadow-md rounded-2xl border-border-grey border bg-light-grey;
     }
+
+    .survey-question-card {
+        @apply my-4 mx-auto w-[95%];
+    }
+
+    .btn-basic {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white font-semibold text-dark-grey;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-light-grey hover:border-grey text-dark-grey transition-colors duration-300;
+    }
+
+    .btn-submit {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white text-green font-semibold;
+        @apply border border-green shadow-md;
+        @apply hover:bg-green hover:text-white transition-colors duration-200;
+    }
+
+    .survey-question-card--singlechoice lucide-icon {
+        @apply text-blue;
+    }
+    .survey-question-card--multichoices lucide-icon {
+        @apply text-purple;
+    }
+    .survey-question-card--free lucide-icon {
+        @apply text-orange;
+    }
+
+    .input-basic {
+        @apply w-full px-6 py-3 border-border-grey rounded-lg bg-white outline-none focus:outline-none transition-all shadow-md;
+    }
+
 }

@@ -1,9 +1,3 @@
-/*
-
-  NE PAS PUSH
-
-*/
-
 import { Component, inject, signal } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { AlertItem } from "../alert-item/alert-item";
