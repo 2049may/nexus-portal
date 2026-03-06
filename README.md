@@ -166,15 +166,11 @@ Les caractères autorisés seront les lettres, les chiffres et les tirets.
 ## IV.A. Prérequis
 
 Avant de commencer, vous devez vous assurer que les outils suivants sont bien installés sur votre machine :
-- **Node.js :**  Téléchargement depuis https://nodejs.org/
-- **npm** (fourni avec Node.js)
 - **Docker :** Guide d'installation sur https://docs.docker.com/get-started/get-docker/
 - **Docker Compose :** Guide d'installation sur https://docs.docker.com/compose/install/
 
 **Vérifications :**
 ```bash
-node -v
-npm -v
 docker -v
 docker compose version
 ```
@@ -200,11 +196,19 @@ cd sae_cursus_etudiant
 
 ## IV.C. Configurer l'environnement
 
+Créez un fichier `environment.develop.ts` dans client/src/environments avec le contenu suivant :
+```dotenv
+export const environment = {
+    production: false,
+    apiUrl: 'http://localhost:3000/api'
+};
+```
+
 Créez un fichier `.env`à la racine du projet avec le contenu suivant :
 ```dotenv
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
-DATABASE_URL="postgresql://postgres:postgres@localhost:55432/suivi_etudiant"
+DATABASE_URL="postgresql://postgres:postgres@database:5432/suivi_etudiant"
 
 GITLAB_APPLICATION_ID="votre_gitlab_application_id"
 GITLAB_SECRET="votre_gitlab_secret"
@@ -213,6 +217,7 @@ JWT_SECRET="votre_jwt_secret"
 JWT_EXPIRES_IN=7d
 
 FRONTEND_URL="http://localhost:4200"
+API_URL="http://localhost:3000"
 ```
 
 Pour remplacer les valeurs factices ("votre_xxx"), veuillez suivre la procédure suivante :
@@ -230,57 +235,31 @@ Pour remplacer les valeurs factices ("votre_xxx"), veuillez suivre la procédure
 * `JWT_SECRET` : Générer une chaîne de chiffres et lettres miniscules d'au moins 32 caractères manuellement ou via un générateur de mot de passe
 * `JWT_EXPIRES_IN`: dans notre cas, `7d`
 
-## IV.D. Lancer la base de données
+## IV.D. Lancer le projet
 
 Depuis la racine du projet, exécutez la commande suivante :
 ```bash
 docker compose up --build
 ```
 
-## IV.E. Initialiser le Backend
+la bd tourne sur localhost:55432
+le back tourne sur localhost:3000
+le front tourne sur localhost:4200
 
-Placez-vous d'abord dans le dossier `server` :
+## IV.E. Seed la bd
+
+Toujours depuis la racine du projet, exécutez les commandes suivantes :
 ```bash
-cd server
+# générer prisma
+docker compose exec server npx prisma generate
+
+# appliquer les migrations à la bdd
+docker compose exec server npx prisma migrate dev
+
+# appliquer la seed avec les données de base
+docker compose exec server npx prisma db seed
 ```
 
-Puis exécutez les commandes suivantes :
-
-- **Installer les dépendances :**
-    ```bash
-    npm ci
-    ```
-- **Appliquer les migrations à la base de données (assurez-vous que Docker Compose est en cours d’exécution) :**
-    ```bash
-    npx prisma migrate dev
-    ```
-- **Générer le client Prisma :**
-    ```bash
-    npx prisma generate
-    ```
-- **Exécuter le script de seed pour insérer les données de base :** 
-    ```bash
-    npx prisma db seed
-    ```
-- **Démarrer le serveur backend en mode développement :**
-    ```bash
-    npm run dev
-    ```
-
-## IV.F. Initialiser le Frontend ##
-
-Placez-vous d'abord dans le dossier `client` :
-```bash
-cd client
-```
-
-Puis exécutez les commandes suivantes :
-
-- **Installer les dépendances :**
-    ```bash
-    npm ci
-    ```
-- **Démarrer le serveur de développement de l’application :**
-    ```bash
-    ng serve
-    ```
+vous pouvez maintenant vous connecter en tant que willy,
+identifiant : w
+mot de passe : password
