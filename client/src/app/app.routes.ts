@@ -38,13 +38,13 @@ export const routes: Routes = [
                 path: 'dashboard',
                 component: Dashboard,
                 title: 'Tableau de Bord',
-                canActivate: [roleGuard([UserType.Student])]
+                canActivate: [roleGuard([UserType.Student, UserType.Teacher])]
             },
             {
                 path: 'profile/:id',
                 component: StudentProfile,
                 title: 'Profil Étudiant',
-                canActivate: [roleGuard([UserType.Student])]
+                canActivate: [roleGuard([UserType.Student, UserType.Teacher])]
             },
             {
                 path: 'student-file',
@@ -83,14 +83,14 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Teacher])]
             },
             {
-                path: '',
-                redirectTo: 'login',
+                path: '**',
+                redirectTo: 'dashboard',
                 pathMatch: 'full'
             }
         ]
     },
     {
         path: '**',
-        redirectTo: '/login'
+        redirectTo: '/dashboard'
     }
 ];
