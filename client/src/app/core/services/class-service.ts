@@ -6,17 +6,19 @@ import { CreateSurveyPayload } from '../../models/create-survey-payload';
 import { GroupSearchModel } from '../../features/resp-peda-survey/dto/group-search-model';
 import { TeacherGroupSearchModel } from '../../features/teacher-my-students/dto/group-search-model';
 import { ClassModel } from '../../models/class-model';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class ClassService {
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
   GetClassByStudentId(id:number): Observable<ClassModel> {
-    return this.http.get<ClassModel>(`http://localhost:3000/api/class/student`, {
+    return this.http.get<ClassModel>(`${this.apiUrl}/class/student`, {
       params: { student_id: id }
     });
   }

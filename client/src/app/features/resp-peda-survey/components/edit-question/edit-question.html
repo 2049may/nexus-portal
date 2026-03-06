@@ -2,10 +2,10 @@
   <div class="card-body space-y-4">
 
 
-    <input type="text" class="input input-bordered w-full" placeholder="Intitulé de la question" [value]="question()?.label" (input)="UpdateQuestionLabel($any($event.target).value)"/>
+    <input type="text" class="input-basic w-full" placeholder="Intitulé de la question" [value]="question()?.label" (input)="UpdateQuestionLabel($any($event.target).value)"/>
 
-    <select class="select select-bordered w-full" [value]="question()?.type" (change)="ChangeQuestionType($any($event.target).value)">
-      <option value="Free">Réponse libre</option>
+    <select class="px-2 py-3 border-border-grey rounded-lg bg-white outline-none focus:outline-none transition-all shadow-md" [value]="question()?.type" (change)="ChangeQuestionType($any($event.target).value)">
+      <option value="Free" >Réponse libre</option>
       <option value="SingleChoice">Choix unique</option>
       <option value="MultiChoices">Choix multiple</option>
     </select>
@@ -15,7 +15,7 @@
       </button>
       @for (option of options(); track option.uid) {
         <div class="flex items-center gap-2">
-          <input type="text" class="input input-bordered flex-1" placeholder="Option" [value]="option.label" (input)="UpdateOptionLabel($any($event.target).value, option.uid!)"/>
+          <input type="text" class="input-basic py-2 flex-1" placeholder="Option" [value]="option.label" (input)="UpdateOptionLabel($any($event.target).value, option.uid!)"/>
           <button class="btn btn-ghost btn-sm text-error" (click)="RemoveOption(option)">
             ✕
           </button>

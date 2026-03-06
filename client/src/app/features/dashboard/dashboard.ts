@@ -38,25 +38,29 @@ export class Dashboard {
       title: 'Enquêtes obligatoires',
       value: this.mandatorySurveysCount(),
       icon: 'file',
-      color: 'red'
+      color: 'red',
+      redirectLink: `/student-survey`
     },
     {
       title: 'Enquêtes facultatives',
       value: this.optionalSurveysCount(),
       icon: 'file',
-      color: 'green'
+      color: 'green',
+      redirectLink: `/student-survey`
     },
     {
       title: 'Annotations',
       value: this.annotationsCount(),
       icon: 'pencil',
-      color: 'blue'
+      color: 'blue',
+      redirectLink: `/profile/${this.userId}`
     },
     {
       title: 'Compétences critiques',
       value: this.criticalSkillsCount(),
       icon: 'settings',
-      color: 'orange'
+      color: 'orange',
+      redirectLink: `/student-file`
     },
   ]);
 
@@ -82,7 +86,7 @@ export class Dashboard {
         surveys.forEach((survey) => {
           if (survey.type == SurveyType.Mandatory) {
             this.mandatorySurveysCount.update(count => count + 1);
-          } else if (survey.type == SurveyType.Optionnal) {
+          } else if (survey.type == SurveyType.Optional) {
             this.optionalSurveysCount.update(count => count + 1);
           }
         });

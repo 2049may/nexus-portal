@@ -9,6 +9,7 @@ import { StudentModel } from '../../../models/student-model';
 import { GroupSearchModel } from '../dto/group-search-model';
 import { Group } from 'lucide-angular';
 import { Router } from '@angular/router';
+import { SurveyType } from '@server/db/generated/enums';
 
 @Component({
   selector: 'app-create-survey',
@@ -19,12 +20,13 @@ import { Router } from '@angular/router';
 
 export class CreateSurvey {
   activeQuestion = signal<SurveyQuestionModel | null>(null);
-  survey = signal<SurveyModel>({name: '', limit_date: new Date(), type: 'Optionnal'});
+  survey = signal<SurveyModel>({name: '', limit_date: new Date(), type: SurveyType.Optional});
   questions = signal<SurveyQuestionModel[]>([]);
   private surveyService = inject(SurveyService);
   searchResults = signal<GroupSearchModel[]>([]);
   selectedGroups = signal<GroupSearchModel[]>([]);
   selectedStudents = signal<StudentModel[]>([]);
+  isMandatory = signal<boolean>(false);
   searchQuery: string = '';
   private router = inject(Router);
 
@@ -38,6 +40,15 @@ export class CreateSurvey {
 
   AddQuestion(){
     this.activeQuestion.set({uid: crypto.randomUUID(), label: '', type: 'Free', options: []})
+  }
+
+  SwitchMandatory(){
+    this.isMandatory.update(val => !val);
+
+    this.survey.update(s => ({
+      ...s,
+      type: this.isMandatory() ? SurveyType.Mandatory : SurveyType.Optional
+    }));
   }
 
   UpdateSurveyTitle(title: string){

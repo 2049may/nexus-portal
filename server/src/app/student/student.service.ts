@@ -354,34 +354,19 @@ export const getCompetenciesResultsById = async (id: number, semesterName?: stri
     
     const finalResults = [...sortedResults, ...sortedAggregates];
 
-    console.log("competecniesResults : " + JSON.stringify(finalResults));
+    console.log("competenciesResults : " + JSON.stringify(finalResults));
     return finalResults;
 };
 
-export const getCompetenciesResultsBySemester = async (id: number, semesterName: string) => {
-    console.log(`Recherche des résultats de compétences pour l'étudiant ${id} et le semestre ${semesterName}`)
-    // Vérifier que l'étudiant existe
+export const getAbsencesResultsById = async (id: number, semesterName?: string) => {
+    console.log(`Recherche des résultats d'absences pour l'étudiant ${id}`);
+
+    // vérifier existence de l'étudiant
     const student = await prisma.student.findUnique({
-        where: { id: id },
+        where: { id },
         include: {
             studentHalfGroups: {
-                include: {
-                    halfGroup: true,
-                    semester: {
-                        include: {
-                            promotion: true,
-                            classCompetencies: {
-                                include: {
-                                    competency: {
-                                        include: {
-                                            teachingUnit: true
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                include: { semester: true, halfGroup: true }
             }
         }
     });
@@ -390,23 +375,111 @@ export const getCompetenciesResultsBySemester = async (id: number, semesterName:
         throw new HttpException(404, { errors: { student: ["not found"] } });
     }
 
-    // Trouver le semestre correspondant
-    const semester = student.studentHalfGroups
-        .map(shg => shg.semester)
-        .find(s => s?.name === semesterName);
+    // récupérer toutes les absences (avec semestre associé)
+    const absences = await prisma.absence.findMany({
+        where: { student_id: id },
+        include: { semester: true }
+    });
 
-    if (!semester) {
-        throw new HttpException(404, { errors: { semester: ["not found"] } });
+    // constantes de calcul
+    const HOURS_PER_ABSENCE = 2;
+
+    type Stat = {
+        type: 'SEMESTER' | 'AGGREGATE';
+        label: string;
+        year: number;
+        semester?: number;
+        totalHours: number;
+        absenceHours: number;
+        absenceCount: number;
+        unjustifiedAbsenceCount: number;
+        absenceRate: number;
+    };
+
+    const semesterMap = new Map<number, Stat>();
+    const yearMap = new Map<number, Stat>();
+
+    // collecte des noms de half‑group par année pour les libellés d'agrégat
+    const yearHalfGroupNames = new Map<number, string>();
+    for (const shg of student.studentHalfGroups) {
+        const sem = shg.semester;
+        if (!sem) continue;
+        const semNumber = parseInt(sem.name.match(/(\d+)(?!.*\d)/)?.[0] || '1');
+        const year = Math.ceil(semNumber / 2);
+        if (shg.halfGroup?.name && !yearHalfGroupNames.has(year)) {
+            yearHalfGroupNames.set(year, shg.halfGroup.name);
+        }
     }
 
-    // Récupérer les résultats de compétences pour ce semestre
-    const competenciesResults = await getCompetenciesResultsById(id);
-    const semesterCompetencies = competenciesResults.find(cr => cr.type === 'SEMESTER' && cr.label === semesterName);
+    // calcul par semestre
+    for (const a of absences) {
+        const sem = a.semester;
+        if (!sem) continue;
+        if (semesterName && sem.name !== semesterName) continue;
 
-    if (!semesterCompetencies) {
-        throw new HttpException(404, { errors: { competenciesResults: ["not found for this semester"] } });
+        const semId = sem.id;
+        let entry = semesterMap.get(semId);
+        if (!entry) {
+            const semNumber = parseInt(sem.name.match(/(\d+)(?!.*\d)/)?.[0] || '1');
+            const year = Math.ceil(semNumber / 2);
+            entry = {
+                type: 'SEMESTER',
+                label: sem.name,
+                year,
+                semester: semNumber,
+                totalHours: sem.hourly_amount,
+                absenceHours: 0,
+                absenceCount: 0,
+                unjustifiedAbsenceCount: 0,
+                absenceRate: 0
+            };
+            semesterMap.set(semId, entry);
+        }
+
+        entry.absenceCount += 1;
+        entry.absenceHours += HOURS_PER_ABSENCE;
+        if (!a.is_justified) entry.unjustifiedAbsenceCount += 1;
     }
 
-    console.log("competenciesResultsBySemester : " + JSON.stringify(semesterCompetencies));
-    return semesterCompetencies;
-};
+    // taux pour chaque semestre
+    semesterMap.forEach(e => {
+        e.absenceRate = e.totalHours > 0 ? Math.round((e.absenceHours / e.totalHours) * 10000) / 100 : 0;
+    });
+
+    // agrégats par année
+    semesterMap.forEach(e => {
+        const year = e.year;
+        let agg = yearMap.get(year);
+        if (!agg) {
+            agg = {
+                type: 'AGGREGATE',
+                label: '',
+                year,
+                totalHours: 0,
+                absenceHours: 0,
+                absenceCount: 0,
+                unjustifiedAbsenceCount: 0,
+                absenceRate: 0
+            } as Stat;
+            yearMap.set(year, agg);
+        }
+        agg.totalHours += e.totalHours;
+        agg.absenceHours += e.absenceHours;
+        agg.absenceCount += e.absenceCount;
+        agg.unjustifiedAbsenceCount += e.unjustifiedAbsenceCount;
+    });
+
+    // déterminer les libellés finaux des agrégats
+    yearMap.forEach((e, year) => {
+        e.label = yearHalfGroupNames.get(year) || `B.U.T. ${year}`;
+    });
+
+    yearMap.forEach(e => {
+        e.absenceRate = e.totalHours > 0 ? Math.round((e.absenceHours / e.totalHours) * 10000) / 100 : 0;
+    });
+
+    const results: Stat[] = [...semesterMap.values(), ...yearMap.values()];
+
+    console.log("absencesResults : " + JSON.stringify(results));
+    return results;
+}

@@ -1,5 +1,6 @@
 import { connect } from 'node:http2'
-import { PrismaClient, Prisma, AlertType } from './generated/client'
+import { genSaltSync, hashSync } from "bcrypt-ts";
+import { PrismaClient, Prisma, AlertType, SurveyType } from './generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
@@ -10,19 +11,21 @@ const userData: Prisma.UserCreateInput[] = [
   {
     first_name: 'Arthur',
     last_name: 'Fourel',
-    username: 'Arthur.fourel',
+    username: 'Arthur.fourel', // à changer c'est faux
     personal_email: 'arthur.fourel@gmail.com',
     school_email: 'arthur.fourel@etu.univ-lyon1.fr',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
     first_name: 'Willy',
     last_name: 'Alaprod',
-    username: 'p2306986',
+    username: 'w',
     personal_email: 'maire2paname@gmail.com',
     school_email: 'willy.alaprod@etu.univ-lyon1.fr',
     gitlab_id: 123456,
     avatar_url: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.vkEPdkt5oC7kjIQ5UzDveAHaHa%3Fpid%3DApi&f=1&ipt=f28eb8f5dea5bec00a252f8f78cd49fa230e9e1887302976cc1fb639b6d2f833&ipo=images',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
@@ -32,6 +35,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'feyza.tinasteppe@gmail.com',
     gitlab_id: 654321,
     school_email: 'feyza.tinasteppe@etu.univ-smb.fr',
+    password: hashSync('password'),
     type: 'Student',
   },
   {
@@ -41,6 +45,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'alice@prisma.io',
     school_email: 'alice.berger@etu.univ-lyon1.fr',
     gitlab_id: 111222,
+    password: hashSync('password'),
     type: 'Student'
   },
   {
@@ -50,6 +55,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'rayan@prisma.io',
     school_email: 'rayan.cerfia@etu.univ-lyon1.fr',
     gitlab_id: 333444,
+    password: hashSync('password'),
     type: 'Teacher'
   },
   {
@@ -59,6 +65,7 @@ const userData: Prisma.UserCreateInput[] = [
     personal_email: 'adrien.peytavie@gmail.com',
     school_email: 'adrien.peytavie@univ-lyon1.fr',
     gitlab_id: 1547364,
+    password: hashSync('password'),
     type: 'Teacher'
   },
   {
@@ -68,7 +75,17 @@ const userData: Prisma.UserCreateInput[] = [
     school_email: 'isabelle.goncalves@univ-lyon1.fr',
     username: 'isa',
     gitlab_id: 14324354,
+    password: hashSync('password'),
     type: 'Teacher'
+  },
+  {
+    first_name: 'Tanguy',
+    last_name: 'Abdoulvaid',
+    personal_email: 'tanguyabdoulvaid@gmail.com',
+    school_email: 'tanguy.abdoulvaid@etu.univ-lyon1.fr',
+    username: 'p2513320',
+    password: hashSync('password'),
+    type: 'Student'
   },
 ]
 
@@ -116,6 +133,17 @@ const studentData: Prisma.StudentCreateInput[] = [
     user: {
       connect: {
         school_email: 'alice.berger@etu.univ-lyon1.fr'
+      }
+    },
+  },
+  {
+    high_school: 'Lycée Colbert',
+    diploma: 'Baccalauréat Général | Spécialités : Mathématiques, Physique-Chimie | Options : Mathématiques Expertes',
+    is_representative: false,
+    student_code: 'p2513320',
+    user: {
+      connect: {
+        school_email:'tanguy.abdoulvaid@etu.univ-lyon1.fr'
       }
     },
   }
@@ -559,6 +587,40 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
       }
     }
   },
+  {
+    student:{
+      connect:{
+        student_code:"p2513320"
+      }
+    },
+    semester:{
+      connect:{
+        id:5
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
+  {
+    student:{
+      connect:{
+        student_code:"p2513320"
+      }
+    },
+    semester:{
+      connect:{
+        id:6
+      }
+    },
+    halfGroup:{
+      connect:{
+        id:1
+      }
+    }
+  },
 ]
 
 // Fait
@@ -940,6 +1002,7 @@ const classCompetencyData: Prisma.ClassCompetencyCreateInput[] = [
   },
 ]
 
+// Fait
 const companyData: Prisma.CompanyCreateInput[] = [
   {
     name: "Lidl",
@@ -1260,45 +1323,111 @@ const moduleData: Prisma.ModuleCreateInput[] = [
 
 // Fait
 const absenceData: Prisma.AbsenceCreateInput[] = [
+  // INFO1 S1
   {
-    date: new Date('2025-12-16T08:00Z'),
+    date: new Date('2023-10-03T08:00Z'),
     is_justified: true,
-    reason: "grève sncf",
-    student:{
-      connect:{
-        id:1
-      }
-    },
-    module:{
-      connect:{
-        id:1
-      }
-    },
-    semester:{
-      connect:{
-        id:5
-      }
-    }
+    reason: "Grève SNCF",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
   },
   {
-    date: new Date('2025-12-16T10:00Z'),
+    date: new Date('2023-11-16T08:00Z'),
     is_justified: true,
-    reason: "grève sncf",
-    student:{
-      connect:{
-        id:1
-      }
-    },
-    module:{
-      connect:{
-        id:1
-      }
-    },
-    semester:{
-      connect:{
-        id:5
-      }
-    }
+    reason: "Perturbations TCL",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  {
+    date: new Date('2023-10-19T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  {
+    date: new Date('2023-12-01T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:7}}
+  },
+  // INFO1 S2
+  {
+    date: new Date('2024-04-12T08:00Z'),
+    is_justified: true,
+    reason: "Grève SNCF",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T08:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T10:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T14:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-06T16:00Z'),
+    is_justified: true,
+    reason: "Maladie",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-22T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-05-22T10:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-06-04T08:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
+  },
+  {
+    date: new Date('2024-06-19T14:00Z'),
+    is_justified: false,
+    reason: "Injustifiée",
+    student:{connect:{id:1}},
+    module:{connect:{id:1}},
+    semester:{connect:{id:8}}
   },
 ]
 
@@ -2229,7 +2358,7 @@ const surveyData: Prisma.SurveyCreateInput[] = [
   },
   {
     name: "Questionnaire confort salles de classe",
-    type: "Optionnal",
+    type: SurveyType.Optional,
     limit_date: new Date("2026-06-30"),
     students:{
       connect:[{

@@ -1,20 +1,23 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { SurveyQuestionResponseModel } from '../../models/survey-question-response-model';
+import { SurveyQuestionResponseModel } from '../../../models/survey-question-response-model';
+import { SurveyQuestionResponseDto } from '../../../features/student-survey/components/survey-questions/dto/survey-questions-dto';
+import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class ResponseService {
+  private apiUrl = environment.apiUrl;
 
 
   constructor(private http: HttpClient) { }
 
   GetResponsesByQuestionIdAndStudentId(idQuestion: number | null, idStudent: number | null): Observable<SurveyQuestionResponseModel[]> {
     return this.http.get<SurveyQuestionResponseModel[]>(
-      'http://localhost:3000/api/survey/question/' + idQuestion + '/responses/student/' + idStudent
+      `${this.apiUrl}/survey/question/` + idQuestion + '/responses/student/' + idStudent
     );
   }
 
@@ -29,9 +32,13 @@ export class ResponseService {
     };
 
     return this.http.post<SurveyQuestionResponseModel>(
-      'http://localhost:3000/api/survey/quesion/response',
+      `${this.apiUrl}/survey/quesion/response`,
       body
     );
+  }
+
+  SaveResponse(payload: SurveyQuestionResponseDto) {
+    return this.http.post(`${this.apiUrl}/survey/question/response`, payload);
   }
 
 

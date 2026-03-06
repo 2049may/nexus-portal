@@ -34,7 +34,7 @@ export class Competencies {
       console.log('Competencies received :', competency);
     });
 
-    this.competencyResults$ = this.studentService.getCompetenciesResultsById(1).pipe(
+    this.competencyResults$ = this.studentService.getCompetenciesResultsById(this.userId).pipe(
       map(results =>
         [...results].sort((a, b) => {
           if (a.year !== b.year) {

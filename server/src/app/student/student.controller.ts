@@ -2,7 +2,8 @@ import { NextFunction, Request, Response, Router } from 'express';
 import {
     getAllStudents,
     getEvaluationPeriodResultsById,
-    getCompetenciesResultsById
+    getCompetenciesResultsById,
+    getAbsencesResultsById
 } from './student.service';
 
 const router = Router();
@@ -50,6 +51,24 @@ router.get('/students/:id/competencies-results', async (req: Request, res: Respo
     const studentId = parseInt(req.params.id);
     const semester = req.query.semester as string | undefined;
     const result = await getCompetenciesResultsById(studentId, semester);
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * Get absences results by student ID
+ * @route {GET} /students/:id/absences-results
+ * @param {number} id - Student ID
+ * @param {string} semester - Semester (optional)
+ * @returns absencesResults: absences results for each semester and aggregate
+ */
+router.get('/students/:id/absences-results', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const studentId = parseInt(req.params.id);
+    const semester = req.query.semester as string | undefined;
+    const result = await getAbsencesResultsById(studentId, semester);
     res.json(result);
   } catch (error) {
     next(error);

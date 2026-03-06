@@ -1,12 +1,12 @@
 <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<div class="form-control w-full mt-5">
-  <label class="label">
+<div class="form-control w-full my-5">
+  <label class="label mb-2">
     <span class="label-text">Groupes d’étudiants concernés</span>
   </label>
 
-  <div class="flex flex-wrap gap-2 mb-2">
+  <div class="flex flex-wrap gap-2 mb-2" [class.hidden]="selectedGroups().length == 0">
     @for (group of selectedGroups(); track group.id + group.type) {
       <div class="badge badge-primary gap-2">
         {{ group.label }}
@@ -19,7 +19,7 @@
 
   <input
     type="text"
-    class="input input-bordered w-full"
+    class="input-basic"
     placeholder="Rechercher une classe, promo, parcours..."
     (input)="OnSearch($event.target.value)"
     (focus)="OnSearch($event.target.value)"
@@ -59,11 +59,11 @@
 
     <div class="form-control w-full">
       <label class="label">
-        <span class="label-text">Date limite de l'enquête</span>
+        <span class="label-text mb-2">Date limite de l'enquête</span>
       </label>
       <input
         type="date"
-        class="input input-bordered w-full"
+        class="input-basic"
         [value]="survey().limit_date | date:'yyyy-MM-dd'"
         (change)="UpdateLimitDate($event.target.value)"
       />
@@ -72,8 +72,12 @@
 
       <div class="space-y-4 lg:col-span-2">
         <div class="flex justify-between items-center">
-          <button class="btn btn-primary btn-sm" (click)="AddQuestion()">
+          <button class="btn-basic py-2  bg-blue border-2 border-blue text-white hover:bg-blue-800 hover:border-blue-800 transition-colors duration-200" (click)="AddQuestion()">
             Ajouter une question
+          </button>
+          <button class="px-6 py-3 rounded-xl border-2 border-dark-blue text-left font-semibold transition-all duration-200" [class.bg-dark-blue]="isMandatory()" [class.text-white]="isMandatory()"
+        [class.bg-white]="!isMandatory()" [class.text-dark-grey]="!isMandatory()"  (click)="SwitchMandatory()">
+            Obligatoire
           </button>
         </div>
         @if (activeQuestion())
@@ -91,7 +95,7 @@
 
 
       <div class="flex justify-end gap-2 mt-5">
-        <button class="btn btn-success" (click)="CreateSurvey()">Enregistrer l'enquête</button>
+        <button class="btn-submit" (click)="CreateSurvey()">Enregistrer l'enquête</button>
       </div>
       
 
