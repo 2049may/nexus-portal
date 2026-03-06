@@ -1,8 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
-import { UserModel } from '../../../models/user-model';
-import { StudentModel } from '../../../models/student-model';
+import { Observable } from 'rxjs';
 import { EvaluationPeriodDetailsModel } from '../../../models/evaluation-period-details-model';
 import { CompetencyResultsModel } from '../../../models/competency-results-model';
 import { AbsenceStatsModel } from '../../../models/absence-stats-model';

@@ -232,4 +232,4 @@ generated
 
 # Fichiers d'environnement angular
 client/src/environments/environment.development.ts
-client/src/environments/environment.prod.ts
+client/src/environments/environment.prod.ts 
