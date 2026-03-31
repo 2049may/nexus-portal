@@ -61,7 +61,7 @@ export const routes: Routes = [
             {
                 path: 'student-file',
                 component: StudentFilePage,
-                title: 'Dossier Étudiant',
+                title: 'Dossier étudiant',
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
@@ -73,8 +73,20 @@ export const routes: Routes = [
             {
                 path: 'student-survey-answer/:id',
                 component: StudentSurveyAnswer,
-                title: 'Répondre à une enquête',
+                title: 'Enquêtes',
                 canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'resp-peda-survey',
+                component: RespPedaSurvey,
+                title: 'Enquêtes',
+                canActivate: [roleGuard([UserType.Teacher])]
+            },
+            {
+                path: 'create-survey-page/:id',
+                component: CreateSurvey,
+                title: 'Création d\'enquête',
+                canActivate: [roleGuard([UserType.Teacher])]
             },
             {
                 path: 'teacher-my-students',
