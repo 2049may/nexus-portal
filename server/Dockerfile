@@ -7,6 +7,6 @@ RUN apt-get update -y \
 
 COPY package.json package-lock.json ./
 
-RUN npm ci --include=dev
+RUN npm install --include=dev
 
 CMD ["sh", "-c", "npx prisma generate && npm run dev"]
