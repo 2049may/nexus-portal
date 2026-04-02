@@ -2,12 +2,12 @@ import { Component, inject } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { combineLatestWith, map, Observable } from 'rxjs';
 import { CompetenceBadge } from "../competence-badge/competence-badge";
-import { StudentService } from '../../../../core/services/student/student-service';
-import { CompetencyService } from '../../../../core/services/competency/competency-service';
-import { AuthService } from '../../../../core/auth-service';
-import { CompetencyResultsModel } from '../../../../models/competency-results-model';
-import { CompetencyModel } from '../../../../models/competency-model';
-import { CompetencyAverage } from '../../../../models/competency-average';
+import { StudentService } from '../../../../../core/services/student/student-service';
+import { CompetencyService } from '../../../../../core/services/competency/competency-service';
+import { AuthService } from '../../../../../core/auth-service';
+import { CompetencyResultsModel } from '../../../../../models/competency-results-model';
+import { CompetencyModel } from '../../../../../models/competency-model';
+import { CompetencyAverage } from '../../../../../models/competency-average';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
