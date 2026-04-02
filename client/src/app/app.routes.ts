@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { StudentFilePage } from './features/student-file/student-file-page/student-file-page';
-import { Dashboard } from './features/dashboard/dashboard';
+import { StudentDashboard } from './features/dashboards/student-dashboard/student-dashboard';
 import { StudentSurvey } from './features/student-survey/student-survey-page/student-survey-page';
 import { StudentSurveyAnswer } from './features/student-survey/student-survey-answer-page/student-survey-answer-page';
 import { LoginComponent } from './features/auth/login.component';
@@ -20,6 +20,7 @@ import { AdminUsersPage } from './features/admin-users/admin-users-page';
 import { homeRedirectGuard } from './core/guards/auth.guard';
 import { ChangePasswordPage } from './features/auth/components/change-password-page/change-password-page';
 import { ChangeAvatarPage } from './features/auth/components/change-avatar-page/change-avatar-page';
+import { AdminDashboard } from './features/dashboards/admin-dashboard/admin-dashboard';
 
 export const routes: Routes = [
     {
@@ -48,9 +49,15 @@ export const routes: Routes = [
         children: [
             {
                 path: 'dashboard',
-                component: Dashboard,
+                component: StudentDashboard,
                 title: 'Tableau de Bord',
                 canActivate: [roleGuard([UserType.Student])]
+            },
+            {
+                path: 'admin-dashboard',
+                component: AdminDashboard,
+                title: 'Tableau de Bord',
+                canActivate: [roleGuard([UserType.Admin])]
             },
             {
                 path: 'profile/:id',

@@ -11,6 +11,12 @@
             <app-sidebar-item title="Tableau de bord" icon="house" route="/dashboard" />
             <app-sidebar-item title="Dossier étudiant" icon="file" route="/student-file" />
             <app-sidebar-item title="Enquêtes" icon="pencil" route="/student-survey" />
+
+        } @if (isTeacher) {
+            <app-sidebar-item title="Étudiants" icon="graduation-cap" route="/teacher-my-students" />
+            
+        } @if (isAdmin) {
+            <app-sidebar-item title="Tableau de bord" icon="house" route="/admin-dashboard" />
         }
 
         @if (isTeacher) {
