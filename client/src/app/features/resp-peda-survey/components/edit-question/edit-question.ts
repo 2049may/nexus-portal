@@ -36,12 +36,17 @@ export class EditQuestion {
     );
   }
 
-  AddOption(){
-     this.options.update(options => [
+  AddOption() {
+    const randomId = typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : Math.random().toString(36).substring(2, 11); // fallback si pas connecté en https/localhost
+
+    this.options.update(options => [
       ...options,
-      { uid: crypto.randomUUID(),
+      {
+        uid: randomId,
         label: '',
-       }
+      }
     ]);
   }
 
@@ -79,4 +84,3 @@ export class EditQuestion {
     );
   }
 }
-

@@ -38,8 +38,17 @@ export class CreateSurvey {
     this.activeQuestion.set(null);
   }
 
-  AddQuestion(){
-    this.activeQuestion.set({uid: crypto.randomUUID(), label: '', type: 'Free', options: []})
+  AddQuestion() {
+    const randomId = typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : Math.random().toString(36).substring(2, 11); // fallback si pas https/localhost
+
+    this.activeQuestion.set({
+      uid: randomId,
+      label: '',
+      type: 'Free',
+      options: []
+    });
   }
 
   SwitchMandatory(){
@@ -82,7 +91,7 @@ export class CreateSurvey {
     this.surveyService.SearchSurveyGroups(query).subscribe(results => {
       // filtrer les groupes déjà sélectionnés
       this.searchResults.set(
-        results.filter(r => 
+        results.filter(r =>
           !this.selectedGroups().some(g => g.id === r.id && g.type === r.type && g.students === r.students)
         )
       );
@@ -109,13 +118,13 @@ export class CreateSurvey {
 
   RemoveGroup(group: GroupSearchModel) {
     // retirer le groupe
-    this.selectedGroups.update(list => 
+    this.selectedGroups.update(list =>
       list.filter(g => !(g.id === group.id && g.type === group.type))
     );
 
     // retirer les étudiants liés à ce groupe
     if (group.students?.length) {
-      this.selectedStudents.update(students => 
+      this.selectedStudents.update(students =>
         students.filter(s => !group.students!.some(gs => gs.id === s.id))
       );
     }
@@ -170,10 +179,10 @@ export class CreateSurvey {
 
 
     this.surveyService.CreateSurvey(payload).subscribe({
-      next: res => { 
+      next: res => {
         alert(`L'enquête "${res.name}" a été créée avec succès !`);
         this.router.navigate(['/resp-peda-survey']);
-        
+
       },
       error: err => {
         console.error(err);
