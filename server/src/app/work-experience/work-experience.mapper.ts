@@ -6,6 +6,7 @@ import { teacherMapper } from "../teacher/teacher.mapper";
 export const workExperienceMapper = (workExperience: WorkExperience & { company?: any; student?: any; academic_tutor?: any }) => ({
     id: workExperience.id,
     type: workExperience.type,
+    contract: workExperience.contract,
     professional_tutor: workExperience.professional_tutor,
     position: workExperience.position,
     mission: workExperience.mission,

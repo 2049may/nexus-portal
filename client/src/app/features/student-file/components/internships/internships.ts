@@ -2,7 +2,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { Observable, of } from 'rxjs';
-import { InternshipApprenticeshipModel } from '../../../../models/internship-apprenticeship-model';
+import { WorkExperienceModel } from '../../../../models/work-experience-model';
 import { WorkExperienceService } from '../../../../core/services/work-experience/work-experience-service';
 import { AuthService } from '../../../../core/auth-service';
 
@@ -19,7 +19,7 @@ export class Internships {
   private readonly workExperienceService = inject(WorkExperienceService);
   private readonly authService = inject(AuthService);
 
-  internships$!: Observable<InternshipApprenticeshipModel[]>;
+  internships$!: Observable<WorkExperienceModel[]>;
   userId: number | undefined = this.authService.getCurrentUser()?.id;
   
   ngOnInit(): void {

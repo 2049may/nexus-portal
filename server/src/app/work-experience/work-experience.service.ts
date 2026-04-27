@@ -37,9 +37,11 @@ export const getWorkExperiencesByStudentId = async (id: number, type?: string) =
 
   return student.workExperiences.map((we) => ({
     company: we.company?.name ?? '',
-    academicTutor: `${we.academic_tutor?.user.first_name} ${we.academic_tutor?.user.last_name}`,
-    professionalTutor: we.professional_tutor,
+    position: we.position,
+    contract: we.contract ?? null,
+    academicTutor: `${we.academic_tutor?.user.first_name} ${we.academic_tutor?.user.last_name}` || null,
+    professionalTutor: we.professional_tutor || null,
     startDate: we.start_date.toISOString(),
-    endDate: we.end_date.toISOString(),
+    endDate: we.end_date ? we.end_date.toISOString() : null,
   }));
 };

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { InternshipApprenticeshipModel } from '../../../../models/internship-apprenticeship-model';
+import { WorkExperienceModel } from '../../../../models/work-experience-model';
 import { CommonModule, DatePipe } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import { WorkExperienceService } from '../../../../core/services/work-experience/work-experience-service';
@@ -18,7 +18,7 @@ export class Apprenticeships {
   private readonly workExperienceService = inject(WorkExperienceService);
   private readonly authService = inject(AuthService);
   
-  apprenticeships$!: Observable<InternshipApprenticeshipModel[]>;
+  apprenticeships$!: Observable<WorkExperienceModel[]>;
   userId: number | undefined = this.authService.getCurrentUser()?.id;
   
   ngOnInit(): void {

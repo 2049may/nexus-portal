@@ -1,3 +1,4 @@
+@if (jobs$) {
 <div class="card">
 
     <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
@@ -25,14 +26,14 @@
             @for (job of jobs$ | async; track jobs$) {
             <tr class="border-b border-border-grey">
                 <th class="p-4 border-l border-r border-border-grey text-black">{{ job.company }}</th>
-                <td class="p-4 border-l border-r border-border-grey">{{ job.post }}</td>
+                <td class="p-4 border-l border-r border-border-grey">{{ job.position }}</td>
                 <td class="p-4 border-l border-r border-border-grey">
                     <div class="flex items-center justify-center gap-4">
                         <div class="rounded-2xl px-2 bg-light-blue text-blue">{{ job.contract}}</div>
                     </div>
                 </td>
-                <td class="p-4 border-l border-r border-border-grey">{{ job.startDate }}</td>
-                <td class="p-4 border-l border-r border-border-grey">{{ job.endDate }}</td>
+                <td class="p-4 border-l border-r border-border-grey">{{ job.startDate | date: 'dd/MM/yyyy' }}</td>
+                <td class="p-4 border-l border-r border-border-grey">{{ job.endDate | date: 'dd/MM/yyyy' }}</td>
             </tr>
             }
         </tbody>
@@ -40,3 +41,4 @@
     }
 
 </div>
+}

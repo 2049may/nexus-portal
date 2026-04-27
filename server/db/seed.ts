@@ -1052,6 +1052,14 @@ const companyData: Prisma.CompanyCreateInput[] = [
     phone: "04 26 73 40 00" ,
     address: "101 cours Charlemagne - CS 20033, 69269 LYON CEDEX 02, France" 
   },
+  {
+    name: "Vulcania",
+    siret: "423 556 356 00024" ,
+    business_sector: "Bibliothèques, archives, musées et autres activités culturelles",
+    email: "bienvenue@vulcania.com",
+    phone: "04 73 19 70 00" ,
+    address: "2 route de Mazayes, 63230 SAINT OURS LES ROCHES, France" 
+  },
 ]
 
 // Fait
@@ -1102,15 +1110,13 @@ const workExperienceData: Prisma.WorkExperienceCreateInput[] = [
     academic_tutor:{connect:{id: 3}} 
   },
   {
-    type: "Alternance",
-    professional_tutor: "François RIVET",
-    position: "Analyste/développeur",
-    mission: "Développement en WLangage au sein de l'équipe de développement.",
-    start_date: new Date('2025-09-01'),
-    end_date: new Date('2026-08-31'),
-    company:{connect:{id: 5}},
-    student:{connect:{id: 1}},
-    academic_tutor:{connect:{id: 3}} 
+    type: "Job",
+    contract: "CDD",
+    position: "Agent polyvalent de production",
+    start_date: new Date('2024-07-01'),
+    end_date: new Date('2024-08-20'),
+    company:{connect:{id: 7}},
+    student:{connect:{id: 1}}
   },
 ]
 

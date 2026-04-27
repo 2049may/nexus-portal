@@ -207,16 +207,28 @@ model Company {
 enum WorkExperienceType {
   Stage
   Alternance
+  Job
+}
+
+enum ContractType {
+  CDD
+  CDI
+  Intérim
+  Apprentissage
+  Professionnalisation
+  Stage
+  Alternance
 }
 
 model WorkExperience {
   id    Int     @id @default(autoincrement())
   type WorkExperienceType
-  professional_tutor String
+  contract ContractType?
+  professional_tutor String?
   position String
-  mission String
+  mission String?
   start_date DateTime
-  end_date DateTime
+  end_date DateTime?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   company    Company?    @relation(fields: [company_id], references: [id], onDelete: SetNull)
