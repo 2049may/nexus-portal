@@ -1,12 +1,28 @@
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">  
-        <div class="mt-5 ml-5">
-            <input type="text" placeholder="identifiant" class="input border" formControlName="identifier" />
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                Nexus Portal
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Suivi de cursus étudiant
+            </p>
         </div>
-        <div class="mt-5 ml-5">
-            <input type="password" placeholder="mot de passe" class="input border" formControlName="password" />
-        </div>
-        <p class="text-red mt-5 ml-5">{{error()}}</p>
-        <button type="submit" [disabled]="!loginForm.valid" class="mt-5 ml-5 group relative flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-            Submit
-        </button>
-    </form>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+            <label for="identifier" class="sr-only">Identifiant</label>
+            <input id="identifier" class="mb-5" type="text" placeholder="Identifiant" class="input-basic border"
+                formControlName="identifier" />
+
+            <label for="password" class="sr-only">Mot de passe</label>
+            <input id="password" type="password" placeholder="Mot de passe" class="input-basic border"
+                formControlName="password" />
+
+            <p class="text-red mt-5 ml-5">{{error()}}</p>
+            <button type="submit" [disabled]="!loginForm.valid"
+                class="group relative flex justify-center w-full py-2 px-4 btn-basic bg-blue text-white ">
+                Se connecter
+            </button>
+        </form>
+    </div>
+</div>
