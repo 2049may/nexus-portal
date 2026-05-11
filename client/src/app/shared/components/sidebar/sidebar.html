@@ -6,14 +6,40 @@
     </div>
 
     <nav id="sidebar-nav" class="mt-6">
+
         @if (isStudent) {
             <app-sidebar-item title="Tableau de bord" icon="house" route="/dashboard" />
             <app-sidebar-item title="Dossier étudiant" icon="file" route="/student-file" />
             <app-sidebar-item title="Enquêtes" icon="pencil" route="/student-survey" />
-        } @else {
-            <!-- enquetes resp peda -->
-            <app-sidebar-item title="Étudiants" icon="graduation-cap" route="/teacher-my-students" />
-            <app-sidebar-item title="Enquêtes" icon="pencil" route="/resp-peda-survey" /> 
         }
+
+        @if (isTeacher) {
+            <app-sidebar-item title="Mes étudiants" icon="graduation-cap" route="/teacher-my-students" />
+            <app-sidebar-item title="Enquêtes" icon="pencil" route="/resp-peda-survey" />
+        }
+
+        @if (isRespPeda) {
+            <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
+            <app-sidebar-item title="Enquêtes" icon="pencil" route="/resp-peda-survey" />
+            <app-sidebar-item title="Statistiques" icon="chart-bar" route="/statistics" />
+        }
+
+        @if (isSecretariat) {
+            <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
+            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/import-export" />
+        }
+
+        @if (isAdmin) {
+            <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
+            <app-sidebar-item title="Statistiques" icon="chart-bar" route="/statistics" />
+            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/import-export" />
+            <app-sidebar-item title="Utilisateurs" icon="shield" route="/admin-users" />
+        }
+
+        @if (isDirection) {
+            <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
+            <app-sidebar-item title="Statistiques" icon="chart-bar" route="/statistics" />
+        }
+
     </nav>
 </div>
