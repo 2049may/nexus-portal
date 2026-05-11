@@ -9,4 +9,4 @@ COPY package.json package-lock.json ./
 
 RUN npm install --include=dev
 
-CMD ["sh", "-c", "npx prisma generate && npm run dev"]
+CMD ["sh", "-c", "npm install --include=dev && npx prisma generate && npm run dev"]
