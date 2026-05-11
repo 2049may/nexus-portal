@@ -87,8 +87,44 @@ const userData: Prisma.UserCreateInput[] = [
     password: hashSync('password'),
     type: 'Student'
   },
+  {
+    first_name: 'Catherine',
+    last_name: 'Pion-Roux',
+    personal_email: 'catherine.pion-roux@gmail.com',
+    school_email: 'catherine.pion-roux@univ-lyon1.fr',
+    username: 'secretariat',
+    password: hashSync('password'),
+    type: 'Secretariat'
+  },
+  {
+    first_name: 'Willy',
+    last_name: 'Aumic',
+    personal_email: 'willy.aumic@gmail.com',
+    school_email: 'willy.aumic@univ-lyon1.fr',
+    username: 'resppeda',
+    password: hashSync('password'),
+    type: 'RespPeda'
+  },
+  {
+    first_name: 'Melih',
+    last_name: 'Cetinkaya',
+    personal_email: 'melih.cetinkaya@gmail.com',
+    school_email: 'melih.cetinkaya@univ-lyon1.fr',
+    username: 'admin',
+    password: hashSync('password'),
+    type: 'Admin'
+  },
+  {
+    first_name: 'Simon',
+    last_name: 'Fétré',
+    personal_email: 'simon.fetre@gmail.com',
+    school_email: 'simon.fetre@univ-lyon1.fr',
+    username: 'direction',
+    password: hashSync('password'),
+    type: 'Direction'
+  },
 ]
-
+//RespPeda Secretariat Admin Direction
 // Fait
 const studentData: Prisma.StudentCreateInput[] = [
   {

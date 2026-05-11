@@ -41,6 +41,10 @@ model Annotation {
 enum UserType {
   Student
   Teacher
+  RespPeda
+  Secretariat
+  Admin
+  Direction
 }
 
 model Student {
