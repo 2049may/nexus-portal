@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../core/auth-service';
-import { UserType } from '@server/db/generated/enums';
+import { getHomeRoute } from '../../core/utils/home-route';
 
 @Component({
   selector: 'app-auth-callback',
@@ -18,18 +18,12 @@ export class AuthCallbackComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       const token = params['token'];
-      
+
       if (token) {
         this.authService.handleCallback(token).subscribe({
           next: () => {
-            if(this.authService.getCurrentUser()?.type == UserType.Teacher) {
-              this.router.navigate(['/teacher-my-students']);
-              return;
-            }
-            if (this.authService.getCurrentUser()?.type == UserType.Student) {
-              this.router.navigate(['/dashboard']);
-              return;
-            }
+            const user = this.authService.getCurrentUser();
+            this.router.navigate([getHomeRoute(user?.type)]);
           },
           error: (error) => {
             console.error('Authentication error:', error);

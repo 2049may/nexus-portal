@@ -4,6 +4,7 @@ import { AuthService } from '../auth-service';
 import { UserType } from '@server/db/generated/enums';
 import { map, take, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { getHomeRoute } from '../utils/home-route';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
@@ -43,9 +44,23 @@ export const roleGuard = (allowedRoles: UserType[]): CanActivateFn => {
         if (allowedRoles.includes(user.type)) {
           return true;
         }
-        router.navigate(['/dashboard']);
+
+        router.navigate([getHomeRoute(user.type)]);
         return false;
       })
     );
   };
+};
+
+export const homeRedirectGuard: CanActivateFn = (route, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  return authService.currentUser$.pipe(
+    take(1),
+    map(user => {
+      router.navigate([getHomeRoute(user?.type)]);
+      return false;
+    })
+  );
 };
