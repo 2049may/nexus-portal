@@ -12,6 +12,11 @@ import { RespPedaSurvey } from './features/resp-peda-survey/resp-peda-survey-pag
 import { CreateSurvey } from './features/resp-peda-survey/create-survey/create-survey-page';
 import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my-students-page/teacher-my-students-page';
 import { LoginPage } from './features/auth/components/login-page/login-page';
+import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-page';
+import { StatisticsPage } from './features/statistics/statistics-page';
+import { ImportExportPage } from './features/import-export/import-export-page';
+import { AdminUsersPage } from './features/admin-users/admin-users-page';
+import { homeRedirectGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -28,7 +33,7 @@ export const routes: Routes = [
         path: 'auth/callback',
         loadComponent: () => import('./features/auth/auth-callback.component').then(m => m.AuthCallbackComponent),
     },
-    
+
     {
         path: '',
         component: Layout,
@@ -44,7 +49,7 @@ export const routes: Routes = [
                 path: 'profile/:id',
                 component: StudentProfile,
                 title: 'Profil Étudiant',
-                canActivate: [roleGuard([UserType.Student, UserType.Teacher])]
+                canActivate: [roleGuard([UserType.Student, UserType.Teacher, UserType.RespPeda, UserType.Secretariat, UserType.Admin])]
             },
             {
                 path: 'student-file',
@@ -55,26 +60,14 @@ export const routes: Routes = [
             {
                 path: 'student-survey',
                 component: StudentSurvey,
-                title: 'Enquêtes Étudiant',
+                title: 'Enquêtes',
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
                 path: 'student-survey-answer/:id',
                 component: StudentSurveyAnswer,
-                title: 'Enquêtes Étudiant',
+                title: 'Répondre à une enquête',
                 canActivate: [roleGuard([UserType.Student])]
-            },
-            {
-                path: 'resp-peda-survey',
-                component: RespPedaSurvey,
-                title: 'Enquêtes Responsable Pédagogique',
-                canActivate: [roleGuard([UserType.Teacher])]
-            },
-            {
-                path: 'create-survey-page/:id',
-                component: CreateSurvey,
-                title: 'Création d\'enquête',
-                canActivate: [roleGuard([UserType.Teacher])]
             },
             {
                 path: 'teacher-my-students',
@@ -83,9 +76,47 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Teacher])]
             },
             {
+                path: 'resp-peda-survey',
+                component: RespPedaSurvey,
+                title: 'Enquêtes',
+                canActivate: [roleGuard([UserType.Teacher, UserType.RespPeda])]
+            },
+            {
+                path: 'create-survey-page/:id',
+                component: CreateSurvey,
+                title: "Création d'enquête",
+                canActivate: [roleGuard([UserType.Teacher, UserType.RespPeda])]
+            },
+            {
+                path: 'cohort-overview',
+                component: CohortOverviewPage,
+                title: 'Vue d\'ensemble des cohortes',
+                canActivate: [roleGuard([UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction])]
+            },
+
+            {
+                path: 'statistics',
+                component: StatisticsPage,
+                title: 'Statistiques',
+                canActivate: [roleGuard([UserType.Direction, UserType.Admin])]
+            },
+            {
+                path: 'import-export',
+                component: ImportExportPage,
+                title: 'Import / Export',
+                canActivate: [roleGuard([UserType.Secretariat, UserType.Admin])]
+            },
+
+            {
+                path: 'admin-users',
+                component: AdminUsersPage,
+                title: 'Gestion des utilisateurs',
+                canActivate: [roleGuard([UserType.Admin])]
+            },
+            {
                 path: '**',
-                redirectTo: 'dashboard',
-                pathMatch: 'full'
+                canActivate: [homeRedirectGuard],
+                component: Layout
             }
         ]
     },
