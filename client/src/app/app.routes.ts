@@ -12,6 +12,7 @@ import { RespPedaSurvey } from './features/resp-peda-survey/resp-peda-survey-pag
 import { CreateSurvey } from './features/resp-peda-survey/create-survey/create-survey-page';
 import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my-students-page/teacher-my-students-page';
 import { LoginPage } from './features/auth/components/login-page/login-page';
+import { PageNotFound } from './shared/components/page-not-found/page-not-found';
 import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-page';
 import { StatisticsPage } from './features/statistics/statistics-page';
 import { ImportExportPage } from './features/import-export/import-export-page';
@@ -33,7 +34,11 @@ export const routes: Routes = [
         path: 'auth/callback',
         loadComponent: () => import('./features/auth/auth-callback.component').then(m => m.AuthCallbackComponent),
     },
-
+    {
+        path: 'page-not-found',
+        component: PageNotFound,
+        title: 'Page non trouvée'
+    },
     {
         path: '',
         component: Layout,
@@ -122,6 +127,7 @@ export const routes: Routes = [
     },
     {
         path: '**',
-        redirectTo: '/dashboard'
+        component: PageNotFound,
+        title: 'Page non trouvée'
     }
 ];
