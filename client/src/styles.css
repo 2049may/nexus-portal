@@ -192,6 +192,13 @@
         @apply hover:bg-green hover:text-white transition-colors duration-200;
     }
 
+    .btn-import {
+        @apply px-6 py-3 rounded-lg;
+        @apply bg-white font-semibold text-blue;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-light-blue hover:border-light-blue transition-colors duration-300;
+    }
+
     .survey-question-card--singlechoice lucide-icon {
         @apply text-blue;
     }
