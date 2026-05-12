@@ -2,15 +2,15 @@
   <div class="modal-box">
     <h3 class="font-bold text-lg mb-4 flex items-center justify-between">
       <span>Annotations de {{ student()?.user?.first_name }}</span>
-      <button class="btn btn-sm" (click)="openCreateModal()">+</button>
     </h3>
 
     <div class="annotations-content p-4 flex gap-4">
         @for (annotation of annotations(); track annotation.id) {
             <app-annotation-item [annotation]="annotation" />
-        } @empty {
-            <p class="text-grey">Aucune annotation pour le moment.</p>
-        }
+          } 
+          <button class="card p-3 border border-grey w-15 items-center justify-center hover:bg-light-grey" (click)="openCreateModal()">
+            <lucide-icon name="plus" size="30" class="text-grey" />
+          </button>
     </div>
     <div class="modal-action">
       <button class="btn" (click)="close.emit()">Fermer</button>
