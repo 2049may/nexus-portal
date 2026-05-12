@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ImportApogee } from '../components/import-apogee/import-apogee';
 
 @Component({
   selector: 'app-imports-page',
-  imports: [],
+  imports: [ImportApogee],
   templateUrl: './imports-page.html',
   styleUrl: './imports-page.css',
 })

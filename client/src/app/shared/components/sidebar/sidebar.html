@@ -26,13 +26,13 @@
 
         @if (isSecretariat) {
             <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
-            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/import-export" />
+            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/imports" />
         }
 
         @if (isAdmin) {
             <app-sidebar-item title="Cohortes" icon="users" route="/cohort-overview" />
             <app-sidebar-item title="Statistiques" icon="chart-bar" route="/statistics" />
-            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/import-export" />
+            <app-sidebar-item title="Import / Export" icon="arrow-left-right" route="/imports" />
             <app-sidebar-item title="Utilisateurs" icon="shield" route="/admin-users" />
         }
 

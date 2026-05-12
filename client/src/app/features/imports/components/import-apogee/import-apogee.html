@@ -1,0 +1,35 @@
+<div class="card">
+
+    <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+        <div class="flex items-center">
+            <lucide-icon [name]="'import'" class="w-fit text-blue" />
+            <h2 class="px-4">Import des notes (Apogée)</h2>
+        </div>
+        <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+    </div>
+
+    @if (!isCollapsed) {
+    <div class="w-full p-4 flex flex-col gap-4">
+
+        <p>1. Sélectionner une promotion</p>
+
+        <p>2. Sélectionner un semestre</p>
+
+        <p>3. Sélectionner un fichier</p>
+
+        <input type="file" #fileInput (change)="onFileChange($event)" hidden accept=".xls, .xlsx, .csv" />
+        <div class="flex gap-4 items-center">
+            <button class="btn-import flex items-center gap-4" (click)="fileInput.click()">
+                <lucide-icon [name]="'cloud-upload'" class="w-fit text-blue" />
+                <p>Sélectionner un fichier</p>
+            </button>
+            <p class="text-grey">{{fileName || "No file uploaded yet."}}</p>
+        </div>
+        <p class="text-grey">Formats acceptés : .xls, .xlsx, .csv</p>
+
+        <p>4. Valider l'import</p>
+
+    </div>
+    }
+
+</div>
