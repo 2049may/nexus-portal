@@ -14,9 +14,9 @@ import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my
 import { LoginPage } from './features/auth/components/login-page/login-page';
 import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-page';
 import { StatisticsPage } from './features/statistics/statistics-page';
-import { ImportExportPage } from './features/import-export/import-export-page';
 import { AdminUsersPage } from './features/admin-users/admin-users-page';
 import { homeRedirectGuard } from './core/guards/auth.guard';
+import { ImportsPage } from './features/imports/imports-page/imports-page';
 
 export const routes: Routes = [
     {
@@ -101,8 +101,8 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Direction, UserType.Admin])]
             },
             {
-                path: 'import-export',
-                component: ImportExportPage,
+                path: 'imports',
+                component: ImportsPage,
                 title: 'Import / Export',
                 canActivate: [roleGuard([UserType.Secretariat, UserType.Admin])]
             },
