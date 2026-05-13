@@ -14,6 +14,28 @@ export class UserService {
 
   constructor(private http: HttpClient) { }
 
+  getAllUsers(): Observable<{ users: UserModel[]; usersCount: number }> {
+    const url = `${this.apiUrl}/users`;
+    return this.http.get<{ users: UserModel[]; usersCount: number }>(url).pipe(
+      map(response => {
+        const users = response.users.map(u => ({
+          id: u.id,
+          first_name: u.first_name,
+          last_name: u.last_name,
+          personal_email: u.personal_email,
+          school_email: u.school_email,
+          username: u.username,
+          avatar_url: u.avatar_url,
+          student: u.student as StudentModel,
+          userRole: u.userRole,
+          created_at: u.created_at ? new Date(u.created_at) : null,
+          updated_at: u.updated_at ? new Date(u.updated_at) : null,
+        } as UserModel));
+        return { users, usersCount: response.usersCount };
+      })
+    );
+  }
+
   getUserById(userId: number): Observable<UserModel> {
     const url = `${this.apiUrl}/users/${userId}`;
     return this.http.get<UserModel>(url).pipe(

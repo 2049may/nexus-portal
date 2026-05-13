@@ -25,37 +25,54 @@
 
 </div>
 
-  <div class="card">
+<div class="card">
 
-    <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
-      <div class="flex items-center">
-        <lucide-icon [name]="'users'" class="w-fit text-blue" />
-        <h2 class="px-4">Utilisateurs</h2>
-      </div>
-      <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'users'" class="w-fit text-blue" />
+      <h2 class="px-4">Utilisateurs</h2>
     </div>
-
-    @if (!isCollapsed) {
-      <table class="w-full text-center">
-
-        <thead class="bg-white border-b border-border-grey">
-          <tr class="font-bold text-grey">
-            <th class="w-1/4 p-4">
-              <input type="checkbox" />
-            </th>
-            <th class="w-1/4 p-4 border-l border-r border-border-grey">Identité</th>
-            <th class="w-1/4 p-4 border-r border-border-grey">Mail associé</th>
-            <th class="w-1/4 p-4 border-r border-border-grey">Mail alumni</th>
-            <th class="w-1/4 p-4 border-r border-border-grey">Rôles</th>
-            <th class="w-1/4 p-4 border-r border-border-grey">
-              <lucide-icon name="square-pen" class="w-5 h-5 mx-auto text-blue" />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-
-        </tbody>
-      </table>
-    }
-
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
   </div>
+
+  @if (!isCollapsed) {
+  <table class="w-full text-center">
+
+    <thead class="bg-white border-b border-border-grey">
+      <tr class="font-bold text-grey">
+        <th class="w-1/4 p-4">
+          <input type="checkbox" />
+        </th>
+        <th class="w-1/4 p-4 border-l border-r border-border-grey">Identité</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Mail associé</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Mail alumni</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Rôles</th>
+        <th class="w-1/4 p-4 border-r border-border-grey"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users$ | async; track user.id) {
+      <tr>
+        <td class="p-4">
+          <input type="checkbox" />
+        </td>
+        <td class="p-4 border-l border-r border-border-grey">{{ user.first_name }} {{ user.last_name }}</td>
+        <td class="p-4 border-r border-border-grey">{{ user.school_email }}</td>
+        <td class="p-4 border-r border-border-grey">{{ user.personal_email }}</td>
+        <td class="p-4 border-r border-border-grey">hey</td>
+        <td class="p-4 border-r border-border-grey">
+          <button class="text-blue flex items-center justify-center">
+            <lucide-icon name="square-pen" class="w-5 h-5" />
+          </button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="7" class="p-4 text-grey">Aucun utilisateur trouvé.</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+
+</div>
