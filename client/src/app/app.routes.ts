@@ -83,18 +83,6 @@ export const routes: Routes = [
                 canActivate: [roleGuard([UserType.Student])]
             },
             {
-                path: 'resp-peda-survey',
-                component: RespPedaSurvey,
-                title: 'Enquêtes',
-                canActivate: [roleGuard([UserType.Teacher])]
-            },
-            {
-                path: 'create-survey-page/:id',
-                component: CreateSurvey,
-                title: 'Création d\'enquête',
-                canActivate: [roleGuard([UserType.Teacher])]
-            },
-            {
                 path: 'teacher-my-students',
                 component: TeacherMyStudentsPage,
                 title: 'Mes étudiants',
@@ -110,7 +98,7 @@ export const routes: Routes = [
                 path: 'create-survey-page/:id',
                 component: CreateSurvey,
                 title: "Création d'enquête",
-                canActivate: [roleGuard([UserType.Teacher, UserType.RespPeda])]
+                canActivate: [roleGuard([UserType.RespPeda])]
             },
             {
                 path: 'cohort-overview',
