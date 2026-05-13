@@ -5,9 +5,10 @@
 
 @theme {
   --color-black: #111826;
-  --color-white: #FFFFFF;
+  --color-white: #ffffff;
 
   --color-light-grey: #F9FAFB;
+  --color-middle-grey: #E5E7EB;
   --color-border-grey: #F0F1F2;
   --color-grey: #9AA3A5;
   --color-dark-grey: #4A5565;
@@ -178,25 +179,41 @@
         @apply my-4 mx-auto w-[95%];
     }
 
+    /* BUTTONS */
+    .btn-default {
+        @apply px-6 py-3 rounded-lg w-fit;
+        @apply bg-white text-dark-grey;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-middle-grey hover:border-middle-grey transition-colors duration-300;
+    }
     .btn-basic {
-        @apply px-6 py-3 rounded-lg;
+        @apply px-6 py-3 rounded-lg w-fit;
         @apply bg-white font-semibold text-dark-grey;
         @apply border border-border-grey shadow-md;
         @apply hover:bg-light-grey hover:border-grey text-dark-grey transition-colors duration-300;
     }
-
     .btn-submit {
-        @apply px-6 py-3 rounded-lg;
-        @apply bg-white text-green font-semibold;
-        @apply border border-green shadow-md;
-        @apply hover:bg-green hover:text-white transition-colors duration-200;
+        @apply px-6 py-3 rounded-lg w-fit;
+        @apply bg-white font-semibold text-green;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-light-green hover:border-light-green transition-colors duration-300;
+    }
+    .btn-cancel {
+        @apply px-6 py-3 rounded-lg w-fit;
+        @apply bg-white font-semibold text-red;
+        @apply border border-border-grey shadow-md;
+        @apply hover:bg-light-red hover:border-light-red transition-colors duration-300;
     }
 
-    .btn-import {
+    /* COMBOBOX */
+    .combo-default {
+        @apply appearance-none outline-none;
+        @apply w-fit;
         @apply px-6 py-3 rounded-lg;
-        @apply bg-white font-semibold text-blue;
+        @apply bg-white text-dark-grey;
         @apply border border-border-grey shadow-md;
-        @apply hover:bg-light-blue hover:border-light-blue transition-colors duration-300;
+        @apply cursor-pointer;
+        @apply hover:bg-middle-grey hover:border-middle-grey transition-colors duration-300;
     }
 
     .survey-question-card--singlechoice lucide-icon {
