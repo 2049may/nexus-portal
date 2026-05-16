@@ -51,7 +51,7 @@ export class AnnotationService {
   CreateAnnotation(payload: CreateAnnotationPayload): Observable<AnnotationModel> {
     console.log(payload)
     return this.http.post<AnnotationModel>(
-      `${this.apiUrl}`,
+      `${this.apiUrl}/annotation`,
       payload
     );
   }
