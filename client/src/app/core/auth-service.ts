@@ -71,6 +71,10 @@ export class AuthService {
     localStorage.setItem('token', token);
   }
 
+  changePassword(oldPassword: string, newPassword: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/auth/change-password`, { oldPassword, newPassword });
+  }
+
   isAuthenticated(): boolean {
     return !!this.getToken();
   }

@@ -17,6 +17,8 @@ import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-p
 import { StatisticsPage } from './features/statistics/statistics-page';
 import { ImportExportPage } from './features/import-export/import-export-page';
 import { AdminUsersPage } from './features/admin-users/admin-users-page';
+import { homeRedirectGuard } from './core/guards/auth.guard';
+import { ChangePasswordPage } from './features/auth/components/change-password-page/change-password-page';
 
 export const routes: Routes = [
     {
@@ -116,6 +118,16 @@ export const routes: Routes = [
                 component: AdminUsersPage,
                 title: 'Gestion des utilisateurs',
                 canActivate: [roleGuard([UserType.Admin])]
+            },
+            {
+                path: 'change-password',
+                component: ChangePasswordPage,
+                title: 'Changer de mot de passe',
+            },
+            {
+                path: '**',
+                canActivate: [homeRedirectGuard],
+                component: Layout
             }
         ]
     },

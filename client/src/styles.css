@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, light --prefersdark;
+}
 
 @theme {
   --color-black: #111826;

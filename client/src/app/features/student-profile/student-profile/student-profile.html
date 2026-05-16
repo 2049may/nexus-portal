@@ -20,9 +20,8 @@
 </div>
 
 <app-profile-administrative-data [user]="user()" />
-<div class="actions mt-5 flex gap-6 ">
-    <!-- <button class="btn rounded-lg p-6 bg-dark-blue border text-white ">Modifier mon email</button>
-    @if (!user()?.gitlab_id) {
-        <button class="btn rounded-lg p-6 bg-dark-blue border text-white ">Changer le mot de passe</button>
-    } -->
+<div class="actions mt-5 flex gap-6">
+    @if (canChangePassword()) {
+        <a routerLink="/change-password" class="btn rounded-lg p-4 bg-dark-blue border text-white">Changer le mot de passe</a>
+    }
 </div>
