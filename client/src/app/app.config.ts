@@ -4,7 +4,7 @@ import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 
 import { routes } from './app.routes';
-import { House, File, LucideAngularModule, LogOut, Menu, ChevronDown, ChevronRight, NotebookPen, Pencil, CircleAlert, Settings, Bell, Briefcase, ScrollText, TriangleAlert, Eye, Workflow, Cog, AlarmClockOff, ExternalLink, Gitlab, BriefcaseBusiness, UserRound, GraduationCap, Reply, Search, Plus, CopyCheck, CircleCheck, PenLine, Users, ChartBar, ArrowLeftRight, Shield  } from 'lucide-angular';
+import { House, File, LucideAngularModule, LogOut, Menu, ChevronDown, ChevronRight, NotebookPen, Pencil, CircleAlert, Settings, Bell, Briefcase, ScrollText, TriangleAlert, Eye, EyeOff, Workflow, UserRoundX, Cog, AlarmClockOff, ExternalLink, Gitlab, BriefcaseBusiness, UserRound, GraduationCap, Reply, Search, Plus, CopyCheck, CircleCheck, PenLine, Users, ChartBar, ArrowLeftRight, Shield  } from 'lucide-angular';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 
@@ -19,6 +19,6 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([authInterceptor])
     ),
     { provide: LOCALE_ID, useValue: 'fr-FR' },
-    importProvidersFrom(LucideAngularModule.pick({House, LogOut, Menu, File, ChevronDown, ChevronRight, NotebookPen, Pencil, CircleAlert, Settings, Bell, Briefcase, ScrollText, TriangleAlert, Eye, Workflow, Cog, AlarmClockOff, ExternalLink, Gitlab, BriefcaseBusiness, UserRound, GraduationCap, Reply, Search, Plus, CopyCheck, CircleCheck, PenLine, Users, ChartBar, ArrowLeftRight, Shield }))
+    importProvidersFrom(LucideAngularModule.pick({House, LogOut, Menu, File, ChevronDown, ChevronRight, NotebookPen, Pencil, CircleAlert, Settings, Bell, Briefcase, ScrollText, TriangleAlert, Eye, EyeOff, Workflow, UserRoundX, Cog, AlarmClockOff, ExternalLink, Gitlab, BriefcaseBusiness, UserRound, GraduationCap, Reply, Search, Plus, CopyCheck, CircleCheck, PenLine, Users, ChartBar, ArrowLeftRight, Shield }))
   ]
 };

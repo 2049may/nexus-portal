@@ -1,11 +1,10 @@
 class HttpException extends Error {
-  errorCode: number;
-  constructor(
-    errorCode: number,
-    public readonly message: string | any,
-  ) {
-    super(message);
-    this.errorCode = errorCode;
+  status: number;
+  body: Record<string, any>;
+  constructor(status: number, body: Record<string, any>) {
+    super(JSON.stringify(body));
+    this.status = status;
+    this.body = body;
   }
 }
 
