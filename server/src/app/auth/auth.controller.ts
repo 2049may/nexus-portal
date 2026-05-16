@@ -5,7 +5,9 @@ import {
   verifyToken,
   getUserByIdForAuth,
   login,
+  changePassword,
 } from './auth.service';
+import { authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 
@@ -97,6 +99,23 @@ router.post('/auth/login',async (req: Request, res: Response, next: NextFunction
 
       res.status(200).json({ response: result });
 
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.post('/auth/change-password',authenticate,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { oldPassword, newPassword } = req.body;
+
+      if (!oldPassword || !newPassword || typeof oldPassword !== 'string' || typeof newPassword !== 'string') {
+        return res.status(400).json({ error: { message: 'Mots de passe requis' } });
+      }
+
+      await changePassword(req.user!.id, oldPassword, newPassword);
+      res.status(200).json({ message: 'Mot de passe modifié avec succès' });
     } catch (error) {
       next(error);
     }

@@ -42,10 +42,9 @@ app.use(
             method: req.method,
         });
 
-        res.status(status).json({
-            error: message,
-            ...(err.body || {}),
-        });
+        res.status(status).json(
+            err.body ?? { message: message }
+        );
     },
 );
 

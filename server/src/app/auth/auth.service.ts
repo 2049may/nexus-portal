@@ -2,7 +2,7 @@ import prisma from '../../client';
 import HttpException from '../http_exception/http-exception.model';
 import jwt from 'jsonwebtoken';
 import axios from 'axios';
-import { compareSync } from "bcrypt-ts";
+import { compareSync, hashSync } from "bcrypt-ts";
 import { GITLAB_CONFIG } from "../../config/gitlab.config"
 import { UserType } from '../../../db/generated/enums';
 import { GitLabTokenResponse, GitLabUser } from './gitlab.types';
@@ -261,6 +261,20 @@ export const getUserByIdForAuth = async (userId: number) => {
   }
 
   return user;
+};
+
+export const changePassword = async (userId: number, oldPassword: string, newPassword: string): Promise<void> => {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user || !user.password) {
+    throw new HttpException(400, { message: 'Impossible de changer le mot de passe de ce compte' });
+  }
+  if (!compareSync(oldPassword, user.password)) {
+    throw new HttpException(400, { message: 'Ancien mot de passe incorrect' });
+  }
+  await prisma.user.update({
+    where: { id: userId },
+    data: { password: hashSync(newPassword) },
+  });
 };
 
 export const login = async (identifier: string, password: string) => {
