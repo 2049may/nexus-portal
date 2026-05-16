@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../../../core/auth-service';
 import { Router } from '@angular/router';
-import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideAngularModule],
   templateUrl: './login-page.html',
   styleUrl: './login-page.css',
 })
@@ -15,6 +16,7 @@ export class LoginPage {
     password: new FormControl(''),  
   });
   error = signal<string>('');
+  showPassword = signal(false);
   private authService = inject(AuthService)
   private router = inject(Router);
 
@@ -25,9 +27,8 @@ export class LoginPage {
         queryParams: { token: res.response.token }
       });
     },
-    error: (err: { error: { error: { message: string; }; }; }) => {
-      const message = err?.error?.error?.message || 'Erreur inconnue';
-      this.error.set(message);
+    error: (err: { error: { message: string } }) => {
+      this.error.set(err?.error?.message || 'Erreur inconnue');
     }
   });
 }
