@@ -4,6 +4,11 @@
 
     <input type="text" class="input-basic w-full" placeholder="Intitulé de la question" [value]="question()?.label" (input)="UpdateQuestionLabel($any($event.target).value)"/>
 
+    <div class="flex items-center gap-3">
+      <input type="checkbox" class="toggle toggle-sm toggle-error" [checked]="question()?.required" (change)="ToggleRequired()"/>
+      <span class="text-sm font-medium">Question obligatoire</span>
+    </div>
+
     <select class="px-2 py-3 border-border-grey rounded-lg bg-white outline-none focus:outline-none transition-all shadow-md" [value]="question()?.type" (change)="ChangeQuestionType($any($event.target).value)">
       <option value="Free" >Réponse libre</option>
       <option value="SingleChoice">Choix unique</option>
