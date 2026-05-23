@@ -19,6 +19,7 @@ import { ImportExportPage } from './features/import-export/import-export-page';
 import { AdminUsersPage } from './features/admin-users/admin-users-page';
 import { homeRedirectGuard } from './core/guards/auth.guard';
 import { ChangePasswordPage } from './features/auth/components/change-password-page/change-password-page';
+import { ChangeAvatarPage } from './features/auth/components/change-avatar-page/change-avatar-page';
 
 export const routes: Routes = [
     {
@@ -123,6 +124,11 @@ export const routes: Routes = [
                 path: 'change-password',
                 component: ChangePasswordPage,
                 title: 'Changer de mot de passe',
+            },
+            {
+                path: 'change-avatar',
+                component: ChangeAvatarPage,
+                title: 'Changer la photo de profil',
             },
             {
                 path: '**',

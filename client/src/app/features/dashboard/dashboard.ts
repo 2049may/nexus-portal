@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { WelcomeSection } from './components/welcome-section/welcome-section';
 import { DashboardInfoCard } from "./components/dashboard-info-card/dashboard-info-card";
 import { CompetenciesCard } from "./components/competencies-card/competencies-card";
@@ -25,8 +26,8 @@ export class Dashboard {
   private readonly authService = inject(AuthService);
   private readonly studentService = inject(StudentService);
 
-  user = this.authService.getCurrentUser();
-  userId = this.user ? this.user.id : null;
+  user = toSignal(this.authService.currentUser$);
+  userId = computed(() => this.user()?.id ?? null);
   private mandatorySurveysCount = signal<number>(0);
   private optionalSurveysCount = signal<number>(0);
   private annotationsCount = signal<number>(0);
@@ -53,7 +54,7 @@ export class Dashboard {
       value: this.annotationsCount(),
       icon: 'pencil',
       color: 'blue',
-      redirectLink: `/profile/${this.userId}`
+      redirectLink: `/profile/${this.userId()}`
     },
     {
       title: 'Compétences critiques',
@@ -66,19 +67,19 @@ export class Dashboard {
 
   constructor() {
     effect(() => {
-      this.annotationService.getAnnotationCountByRecipientId(this.userId).subscribe(count => {
+      this.annotationService.getAnnotationCountByRecipientId(this.userId()).subscribe(count => {
         this.annotationsCount.set(count);
       });
 
-      if (this.user?.student?.id) {
-        this.studentService.getCompetenciesResultsBySemester(this.user.student.id, 'Semestre 1').subscribe(results => {
+      if (this.user()?.student?.id) {
+        this.studentService.getCompetenciesResultsBySemester(this.user()!.student!.id, 'Semestre 1').subscribe(results => {
           const semesterResults = results.find(result => result.type == 'SEMESTER');
           const criticalCount = semesterResults?.values.filter(value => value.value != null && value.value < 8).length ?? 0;
           this.criticalSkillsCount.set(criticalCount);
         });
       }
 
-      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(this.userId);
+      this.surveys$ = this.surveyService.GetOngoingSurveysByStudentId(this.userId());
       this.surveys$.subscribe((surveys) => {
         this.mandatorySurveysCount.set(0);
         this.optionalSurveysCount.set(0);

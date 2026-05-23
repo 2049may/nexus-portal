@@ -75,6 +75,15 @@ export class AuthService {
     return this.http.post<{ message: string }>(`${this.apiUrl}/auth/change-password`, { oldPassword, newPassword });
   }
 
+  changeAvatarUrl(avatarUrl: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/auth/change-avatar`, { avatarUrl }).pipe(
+      tap(() => {
+        const user = this.currentUserSubject.value;
+        if (user) this.currentUserSubject.next({ ...user, avatar_url: avatarUrl });
+      })
+    );
+  }
+
   isAuthenticated(): boolean {
     return !!this.getToken();
   }
