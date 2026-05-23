@@ -47,6 +47,7 @@ export class CreateSurvey {
       uid: randomId,
       label: '',
       type: 'Free',
+      required: true,
       options: []
     });
   }
@@ -162,6 +163,7 @@ export class CreateSurvey {
         const base = {
           label: q.label,
           type: q.type,
+          required: q.required,
         };
 
         if (q.type != 'Free') {

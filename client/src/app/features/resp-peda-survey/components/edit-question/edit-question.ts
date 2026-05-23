@@ -30,6 +30,10 @@ export class EditQuestion {
     this.question()!.type = type;
   }
 
+  ToggleRequired(){
+    this.question()!.required = !this.question()!.required;
+  }
+
   RemoveOption(option:SurveyQuestionOptionModel){
     this.options.update(options =>
       options.filter(o => o !== option)

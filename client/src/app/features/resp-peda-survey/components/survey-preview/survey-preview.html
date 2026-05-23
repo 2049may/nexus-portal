@@ -25,7 +25,12 @@
               </span>
             }
           }
-          
+          @if (question.required) {
+            <span class="badge badge-error badge-outline text-sm">Obligatoire</span>
+          } @else {
+            <span class="badge badge-ghost text-sm">Facultatif</span>
+          }
+
 
           <button class="btn btn-ghost btn-sm " (click)="ModifyQuestion(question)">
             Modifier

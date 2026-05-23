@@ -2461,6 +2461,7 @@ const questionData: Prisma.QuestionCreateInput[] = [
   {
     label: "Avez vous des suggestions ?",
     type: "Free",
+    required: false,
     survey:{
       connect:{
         id:3

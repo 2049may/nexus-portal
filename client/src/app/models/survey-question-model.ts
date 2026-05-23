@@ -6,5 +6,6 @@ export interface SurveyQuestionModel {
     uid: string;
     label: string;
     type: QuestionType;
+    required: boolean;
     options: SurveyQuestionOptionModel[];
 }

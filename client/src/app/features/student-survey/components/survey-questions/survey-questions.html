@@ -19,6 +19,11 @@
         <lucide-icon class="w-5 h-5"
           [name]="stat.type == 'SingleChoice' ? 'circle-check' : (stat.type == 'MultiChoices' ? 'copy-check' : 'pen-line')" />
         <h3 class="survey-question-label">{{ stat.label }}</h3>
+        @if (stat.required) {
+          <span class="badge badge-error badge-outline badge-sm">Obligatoire</span>
+        } @else {
+          <span class="badge badge-ghost badge-sm">Facultatif</span>
+        }
       </div>
       <lucide-icon [name]="isQuestionCollapsed(stat.id!) ? 'chevron-right' : 'chevron-down'" class="w-fit" />
     </div>
@@ -30,6 +35,11 @@
   }
 
   @if (!readonly()) {
+    @if (validationError()) {
+      <div class="alert alert-error text-sm">
+        {{ validationError() }}
+      </div>
+    }
     <div class="survey-submit-container">
       <button
       type="button"

@@ -136,6 +136,7 @@ export const createSurvey = async (data: any) => {
                     create: data.questions.map((question: any) => ({
                         label: question.label,
                         type: question.type,
+                        required: question.required ?? true,
                         ...(question.options?.length
                             ? {
                                   options: {

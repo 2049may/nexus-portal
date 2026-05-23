@@ -68,6 +68,9 @@ export class SurveyQuestionOptions {
             this.freeText.set(this.responses()[0]?.content ?? '');
           }
 
+          if (res.length > 0) {
+            this.emitResponses();
+          }
         });
     });
   }
