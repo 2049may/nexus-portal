@@ -277,6 +277,13 @@ export const changePassword = async (userId: number, oldPassword: string, newPas
   });
 };
 
+export const changeAvatarUrl = async (userId: number, avatarUrl: string): Promise<void> => {
+  await prisma.user.update({
+    where: { id: userId },
+    data: { avatar_url: avatarUrl },
+  });
+};
+
 export const login = async (identifier: string, password: string) => {
   const user = await prisma.user.findFirst({
     where: {

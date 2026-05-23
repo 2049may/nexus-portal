@@ -6,6 +6,7 @@ import {
   getUserByIdForAuth,
   login,
   changePassword,
+  changeAvatarUrl,
 } from './auth.service';
 import { authenticate } from '../../middleware/auth.middleware';
 
@@ -116,6 +117,23 @@ router.post('/auth/change-password',authenticate,
 
       await changePassword(req.user!.id, oldPassword, newPassword);
       res.status(200).json({ message: 'Mot de passe modifié avec succès' });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+router.post('/auth/change-avatar', authenticate,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { avatarUrl } = req.body;
+
+      if (!avatarUrl || typeof avatarUrl !== 'string') {
+        return res.status(400).json({ error: { message: 'URL de photo requise' } });
+      }
+
+      await changeAvatarUrl(req.user!.id, avatarUrl);
+      res.status(200).json({ message: 'Photo de profil modifiée avec succès' });
     } catch (error) {
       next(error);
     }
