@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { SendMail, transporter } from "./mail.service";
+import { SendMail } from "./mail.service";
 
 const router = Router();
 

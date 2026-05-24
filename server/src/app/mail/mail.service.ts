@@ -1,27 +1,25 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-export const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.MAIL_ADDRESS,
-        pass: process.env.MAIL_PASS,
-    },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const SendMail = async (to: string, subject: string, text: string) => {
-    const mailOptions = {
-        from: process.env.MAIL_ADDRESS,
-        to,
-        subject,
-        text,
-    };
-
     try {
-        const success = await transporter.sendMail(mailOptions);
+        const { data, error } = await resend.emails.send({
+            from: "Nexus Portal <onboarding@resend.dev>",
+            to,
+            subject,
+            text,
+        });
+
+        if (error) {
+            console.error("Resend error:", error);
+            return { error };
+        }
+
         console.log("Email sent successfully:", to);
-        return { success };
+        return { success: data };
     } catch (error) {
-        console.error("Nodemailer error:", error);
+        console.error("Resend error:", error);
         return { error };
     }
 };
