@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export const SendMail = async (to: string, subject: string, text: string) => {
     try {
         const { data, error } = await resend.emails.send({
-            from: "Nexus Portal <onboarding@resend.dev>",
+            from: "Nexus Portal <noreply@nexus-portal.dev>",
             to,
             subject,
             text,
