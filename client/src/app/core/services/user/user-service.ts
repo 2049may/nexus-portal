@@ -1,9 +1,15 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { UserModel } from '../../../models/user-model';
 import { StudentModel } from '../../../models/student-model';
 import { environment } from '../../../../environments/environment.development';
+
+export interface ImportResult {
+  success: number;
+  failed: number;
+  errors: { row: number; message: string }[];
+}
 
 @Injectable({
   providedIn: 'root',
@@ -34,6 +40,14 @@ export class UserService {
         return { users, usersCount: response.usersCount };
       })
     );
+  }
+
+  importUsers(file: File): Observable<HttpEvent<ImportResult>> {
+    const url = `${this.apiUrl}/users/import`;
+    const formData = new FormData();
+    formData.append('file', file);
+    const req = new HttpRequest('POST', url, formData, { reportProgress: true });
+    return this.http.request<ImportResult>(req);
   }
 
   getUserById(userId: number): Observable<UserModel> {

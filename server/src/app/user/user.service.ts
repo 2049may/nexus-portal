@@ -142,14 +142,13 @@ export const createUser = async (user: User & { student_code?: string }) => {
     throw new HttpException(422, { errors: { school_email: ["can't be blank"] } });
   }
 
-  const existingPersonalEmail = await prisma.user.findUnique({
-    where: {
-      personal_email: personal_email ?? undefined,
-    },
-  });
-
-  if (existingPersonalEmail) {
-    throw new HttpException(422, { errors: { personal_email: ['must be unique'] } });
+  if (personal_email) {
+    const existingPersonalEmail = await prisma.user.findUnique({
+      where: { personal_email },
+    });
+    if (existingPersonalEmail) {
+      throw new HttpException(422, { errors: { personal_email: ['must be unique'] } });
+    }
   }
 
   const existingSchoolEmail = await prisma.user.findUnique({
@@ -219,6 +218,73 @@ export const createUser = async (user: User & { student_code?: string }) => {
   });
 
   return userMapper(createdUserWithRoles!);
+};
+
+const parseCSVLine = (line: string): string[] => {
+  const result: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === ',' && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+};
+
+export const importUsersFromCSV = async (csvContent: string) => {
+  const lines = csvContent.split('\n').map(l => l.trim()).filter(Boolean);
+
+  if (lines.length < 2) {
+    throw new HttpException(422, { message: 'Le CSV doit contenir un en-tête et au moins une ligne de données.' });
+  }
+
+  const headers = parseCSVLine(lines[0]);
+  const required = ['first_name', 'last_name', 'username', 'school_email', 'type'];
+  const missing = required.filter(h => !headers.includes(h));
+  if (missing.length > 0) {
+    throw new HttpException(422, { message: `Colonnes manquantes: ${missing.join(', ')}` });
+  }
+
+  const results: {
+    success: number;
+    failed: number;
+    errors: { row: number; message: string }[];
+  } = { success: 0, failed: 0, errors: [] };
+
+  for (let i = 1; i < lines.length; i++) {
+    const values = parseCSVLine(lines[i]);
+    const row: Record<string, string> = {};
+    headers.forEach((h, idx) => { row[h] = values[idx] ?? ''; });
+
+    try {
+      await createUser({
+        first_name: row['first_name'],
+        last_name: row['last_name'],
+        username: row['username'],
+        school_email: row['school_email'],
+        personal_email: row['personal_email'] || undefined,
+        type: (row['type'] as UserType) || UserType.Student,
+        student_code: row['student_code'] || undefined,
+      } as any);
+      results.success++;
+    } catch (err: any) {
+      results.failed++;
+      const errorMsg = err.body?.errors
+        ? Object.entries(err.body.errors).map(([k, v]) => `${k}: ${(v as string[]).join(', ')}`).join('; ')
+        : err.body?.message || err.message || 'Erreur inconnue';
+      results.errors.push({ row: i, message: errorMsg });
+    }
+  }
+
+  return results;
 };
 
 export const deleteUser = async (id: number) => {

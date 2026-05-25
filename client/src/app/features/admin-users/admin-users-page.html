@@ -5,7 +5,7 @@
   </div>
 
   <div>
-    <button class="btn-basic flex items-center">
+    <button class="btn-basic flex items-center" (click)="isImportModalOpen.set(true)">
       <lucide-icon name="user-plus" class="w-5 h-5 mr-2" />
       Importer des utilisateurs
     </button>
@@ -89,3 +89,9 @@
   }
 
 </div>
+
+<app-import-users-modal
+  [isOpen]="isImportModalOpen()"
+  (close)="isImportModalOpen.set(false)"
+  (imported)="onImported()"
+/>
