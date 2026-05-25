@@ -17,9 +17,13 @@
     </button>
   </div>
   <div>
-    <button class="btn-basic text-red flex items-center">
+    <button
+      class="btn-basic text-red flex items-center disabled:opacity-40"
+      [disabled]="selectedUserIds().size === 0"
+      (click)="requestDeleteSelected()"
+    >
       <lucide-icon name="trash-2" class="w-5 h-5 mr-2" />
-      Supprimer
+      Supprimer @if (selectedUserIds().size > 0) { ({{ selectedUserIds().size }}) }
     </button>
   </div>
 
@@ -74,7 +78,7 @@
           }
         </td>
         <td class="p-4 border-r border-border-grey">
-          <button class="text-blue flex items-center justify-center">
+          <button class="text-blue flex items-howcenter justify-center">
             <lucide-icon name="square-pen" class="w-5 h-5" />
           </button>
         </td>
@@ -95,3 +99,31 @@
   (close)="isImportModalOpen.set(false)"
   (imported)="onImported()"
 />
+
+<dialog class="modal" [class.modal-open]="isDeleteConfirmOpen()">
+  <div class="modal-box max-w-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <lucide-icon name="triangle-alert" class="w-6 h-6 text-red shrink-0" />
+      <h3 class="font-bold text-lg">Confirmer la suppression</h3>
+    </div>
+    <p class="text-dark-grey">
+      @if (pendingDeleteIds().length === 1) {
+        Voulez-vous supprimer cet utilisateur ? Cette action est irréversible.
+      } @else {
+        Voulez-vous supprimer <strong>{{ pendingDeleteIds().length }} utilisateurs</strong> ? Cette action est irréversible.
+      }
+    </p>
+    <div class="modal-action">
+      <button class="btn" [disabled]="isDeleting()" (click)="cancelDelete()">Annuler</button>
+      <button class="btn bg-red text-white border-red hover:bg-red hover:opacity-80" [disabled]="isDeleting()" (click)="confirmDelete()">
+        @if (isDeleting()) {
+          <span class="loading loading-spinner loading-sm"></span>
+        } @else {
+          <lucide-icon name="trash-2" class="w-4 h-4 mr-1" />
+        }
+        Supprimer
+      </button>
+    </div>
+  </div>
+  <div class="modal-backdrop" (click)="cancelDelete()"></div>
+</dialog>
