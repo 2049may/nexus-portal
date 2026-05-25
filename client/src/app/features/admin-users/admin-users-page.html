@@ -60,9 +60,17 @@
         <td class="p-4 border-r border-border-grey">{{ user.school_email }}</td>
         <td class="p-4 border-r border-border-grey">{{ user.personal_email }}</td>
         <td class="p-4 border-r border-border-grey">
-          <span [class.text-grey]="!user.roles || user.roles.length === 0">
-            {{ formatRoles(user.roles) }}
-          </span>
+          @if (user.roles && user.roles.length > 0) {
+            <div class="flex gap-2 flex-wrap justify-center">
+              @for (role of user.roles; track role.id) {
+                <span [ngClass]="getRoleBadgeClass(role.name)" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
+                  {{ role.name }}
+                </span>
+              }
+            </div>
+          } @else {
+            <span class="text-grey">Aucun rôle</span>
+          }
         </td>
         <td class="p-4 border-r border-border-grey">
           <button class="text-blue flex items-center justify-center">
