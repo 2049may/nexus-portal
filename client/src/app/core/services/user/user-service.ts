@@ -50,6 +50,10 @@ export class UserService {
     return this.http.request<ImportResult>(req);
   }
 
+  deleteUser(userId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/users/${userId}`);
+  }
+
   getUserById(userId: number): Observable<UserModel> {
     const url = `${this.apiUrl}/users/${userId}`;
     return this.http.get<UserModel>(url).pipe(

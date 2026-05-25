@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { LucideAngularModule } from "lucide-angular";
 import { UserService } from '../../core/services/user/user-service';
 import { UserModel } from '../../models/user-model';
-import { map, Observable, tap } from 'rxjs';
+import { forkJoin, map, Observable, tap } from 'rxjs';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { ImportUsersModal } from './components/import-users-modal/import-users-modal';
 
@@ -15,6 +15,9 @@ export class AdminUsersPage implements OnInit {
   isCollapsed = false;
   selectedUserIds = signal<Set<number>>(new Set());
   isImportModalOpen = signal(false);
+  isDeleteConfirmOpen = signal(false);
+  pendingDeleteIds = signal<number[]>([]);
+  isDeleting = signal(false);
   private readonly userService = inject(UserService);
   users$!: Observable<UserModel[] | undefined>;
 
@@ -31,6 +34,43 @@ export class AdminUsersPage implements OnInit {
 
   onImported(): void {
     this.loadUsers();
+  }
+
+  requestDeleteUser(userId: number): void {
+    this.pendingDeleteIds.set([userId]);
+    this.isDeleteConfirmOpen.set(true);
+  }
+
+  requestDeleteSelected(): void {
+    const ids = Array.from(this.selectedUserIds());
+    if (ids.length === 0) return;
+    this.pendingDeleteIds.set(ids);
+    this.isDeleteConfirmOpen.set(true);
+  }
+
+  confirmDelete(): void {
+    const ids = this.pendingDeleteIds();
+    if (ids.length === 0) return;
+    this.isDeleting.set(true);
+    forkJoin(ids.map(id => this.userService.deleteUser(id))).subscribe({
+      next: () => {
+        const newSelection = new Set(this.selectedUserIds());
+        ids.forEach(id => newSelection.delete(id));
+        this.selectedUserIds.set(newSelection);
+        this.isDeleting.set(false);
+        this.isDeleteConfirmOpen.set(false);
+        this.pendingDeleteIds.set([]);
+        this.loadUsers();
+      },
+      error: () => {
+        this.isDeleting.set(false);
+      },
+    });
+  }
+
+  cancelDelete(): void {
+    this.isDeleteConfirmOpen.set(false);
+    this.pendingDeleteIds.set([]);
   }
 
   getRoleBadgeClass(roleName: string): string {
