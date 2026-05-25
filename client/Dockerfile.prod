@@ -9,6 +9,8 @@ RUN npm ci --include=dev && npm install -g @angular/cli
 COPY client/ /app/client/
 COPY server/ /app/server/
 
+RUN echo "export const environment = { production: true, apiUrl: 'https://' + window.location.hostname + '/api' };" > /app/client/src/environments/environment.prod.ts
+
 RUN ng build --configuration=production
 
 FROM caddy:2-alpine
