@@ -1,6 +1,5 @@
 import prisma from '../../client';
 import HttpException from '../http_exception/http-exception.model';
-import { Student } from '../../../db/generated/client';
 import { studentMapper } from './student.mapper';
 
 // Helper pour arrondir à 3 décimales
@@ -10,10 +9,8 @@ const round = (value: number | null): number | null => {
 };
 
 export const getAllStudents = async () => {
-    console.log("recherche des étudiants");
-    const students = await prisma.student.findMany();
-    console.log(students)
-    return students.map((student: Student) => studentMapper(student));
+    const students = await prisma.student.findMany({ include: { user: true } });
+    return students.map((student) => studentMapper(student));
 };
 
 export const getEvaluationPeriodResultsById = async (id: number) => {

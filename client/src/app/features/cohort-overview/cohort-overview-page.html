@@ -1,4 +1,81 @@
 <div class="space-y-6">
   <h2 class="text-2xl font-semibold">Vue d'ensemble des cohortes</h2>
-  <p class="text-gray-500">Page en cours de développement.</p>
+
+  @if (isTeacher) {
+    <div class="form-control w-full">
+      <label class="label">
+        <span class="label-text">Groupes d'étudiants</span>
+      </label>
+      <input
+        type="text"
+        class="input-basic"
+        placeholder="Rechercher une classe, promo, parcours..."
+        (input)="onTeacherSearch($event.target.value)"
+        (focus)="onTeacherSearch($event.target.value)"
+        (blur)="teacherSearchResults.set([])"
+      />
+      @if (teacherSearchResults().length > 0) {
+        <div class="border rounded-box mt-1 max-h-60 overflow-y-auto bg-base-100" (mousedown)="$event.preventDefault()">
+          @for (result of teacherSearchResults(); track result.id + result.type) {
+            <div class="p-2 hover:bg-base-200 cursor-pointer" (click)="addTeacherGroup(result)">
+              <span class="badge badge-outline mr-2">
+                @switch (result.type) {
+                  @case ('class') { Classe }
+                  @case ('halfGroup') { Demi-groupe }
+                }
+              </span>
+              {{ result.label }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+    <div class="space-y-3">
+      @for (student of teacherSelectedStudents(); track student.id) {
+        <app-student-card [student]="student" />
+      }
+    </div>
+  } @else {
+    <div class="form-control w-full">
+      <div class="flex flex-wrap gap-2 mb-2" [class.hidden]="selectedGroups().length === 0">
+        @for (group of selectedGroups(); track group.id + group.type) {
+          <div class="badge badge-primary gap-2">
+            {{ group.label }}
+            <button class="btn btn-xs btn-circle btn-ghost" (click)="removeGroup(group)">✕</button>
+          </div>
+        }
+      </div>
+      <input
+        type="text"
+        class="input-basic"
+        placeholder="Rechercher une classe, promo, parcours..."
+        (input)="onGroupSearch($event.target.value)"
+        (focus)="onGroupSearch($event.target.value)"
+        (blur)="groupSearchResults.set([])"
+      />
+      @if (groupSearchResults().length > 0) {
+        <div class="border rounded-box mt-1 max-h-60 overflow-y-auto bg-base-100" (mousedown)="$event.preventDefault()">
+          @for (result of groupSearchResults(); track result.id + result.type) {
+            <div class="p-2 hover:bg-base-200 cursor-pointer" (click)="addGroup(result)">
+              <span class="badge badge-outline mr-2">
+                @switch (result.type) {
+                  @case ('class') { Classe }
+                  @case ('promotion') { Promotion }
+                  @case ('specialization') { Parcours }
+                  @case ('department') { Département }
+                  @case ('halfGroup') { Demi-groupe }
+                }
+              </span>
+              {{ result.label }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+    <div class="space-y-3">
+      @for (student of selectedStudents(); track student.id) {
+        <app-student-card [student]="student" />
+      }
+    </div>
+  }
 </div>

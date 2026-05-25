@@ -14,7 +14,6 @@ import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my
 import { LoginPage } from './features/auth/components/login-page/login-page';
 import { PageNotFound } from './shared/components/page-not-found/page-not-found';
 import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-page';
-import { StatisticsPage } from './features/statistics/statistics-page';
 import { ImportExportPage } from './features/import-export/import-export-page';
 import { AdminUsersPage } from './features/admin-users/admin-users-page';
 import { homeRedirectGuard } from './core/guards/auth.guard';
@@ -98,15 +97,9 @@ export const routes: Routes = [
                 path: 'cohort-overview',
                 component: CohortOverviewPage,
                 title: 'Vue d\'ensemble des cohortes',
-                canActivate: [roleGuard([UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction])]
+                canActivate: [roleGuard([UserType.Teacher, UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction])]
             },
 
-            {
-                path: 'statistics',
-                component: StatisticsPage,
-                title: 'Statistiques',
-                canActivate: [roleGuard([UserType.Direction, UserType.Admin])]
-            },
             {
                 path: 'import-export',
                 component: ImportExportPage,

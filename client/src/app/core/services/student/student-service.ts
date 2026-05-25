@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { EvaluationPeriodDetailsModel } from '../../../models/evaluation-period-details-model';
 import { CompetencyResultsModel } from '../../../models/competency-results-model';
 import { AbsenceStatsModel } from '../../../models/absence-stats-model';
+import { StudentModel } from '../../../models/student-model';
 import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
@@ -36,6 +37,10 @@ export class StudentService {
     return this.http.get<AbsenceStatsModel[]>(
       `${this.apiUrl}/students/${studentId}/absences-results`
     );
+  }
+
+  getAll(): Observable<StudentModel[]> {
+    return this.http.get<StudentModel[]>(`${this.apiUrl}/students`);
   }
 
 }
