@@ -45,12 +45,13 @@
           <code class="text-xs text-dark-grey font-mono block leading-relaxed">
             first_name,last_name,username,school_email,personal_email,type,student_code<br>
             Jean,Dupont,jdupont,jean.dupont&#64;school.fr,jean.dupont&#64;gmail.com,Student,STU001<br>
-            Marie,Martin,mmartin,marie.martin&#64;school.fr,,Teacher,
+            Marie,Martin,mmartin,marie.martin&#64;school.fr,,"Teacher|Admin",
           </code>
           <div class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-xs text-dark-grey">
             <span><span class="font-semibold">Requis :</span> first_name, last_name, username, school_email, type</span>
             <span><span class="font-semibold">Optionnel :</span> personal_email, student_code</span>
-            <span class="col-span-2"><span class="font-semibold">Types valides :</span> Student, Teacher, RespPeda, Secretariat, Admin, Direction</span>
+            <span><span class="font-semibold">Types valides :</span> Student, Teacher, RespPeda, Secretariat, Admin, Direction</span>
+            <span><span class="font-semibold">Types multiples :</span> séparés par <code class="bg-border-grey px-1 rounded">|</code> entre guillemets</span>
           </div>
         </div>
 

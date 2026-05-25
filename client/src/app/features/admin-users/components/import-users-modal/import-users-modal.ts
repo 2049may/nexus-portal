@@ -131,8 +131,14 @@ export class ImportUsersModal {
         if (!row.last_name) row._errors.push('last_name requis');
         if (!row.username) row._errors.push('username requis');
         if (!row.school_email) row._errors.push('school_email requis');
-        if (!VALID_TYPES.includes(row.type)) row._errors.push(`type invalide (${row.type || 'vide'})`);
-        if (row.type === 'Student' && !row.student_code) row._errors.push('student_code requis pour Student');
+        const types = row.type.split('|').map(t => t.trim()).filter(Boolean);
+        if (types.length === 0) {
+          row._errors.push('type requis');
+        } else {
+          const invalidTypes = types.filter(t => !VALID_TYPES.includes(t));
+          if (invalidTypes.length > 0) row._errors.push(`type(s) invalide(s) : ${invalidTypes.join(', ')}`);
+        }
+        if (types.includes('Student') && !row.student_code) row._errors.push('student_code requis pour Student');
 
         rows.push(row);
       }

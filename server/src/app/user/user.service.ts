@@ -265,15 +265,23 @@ export const importUsersFromCSV = async (csvContent: string) => {
     headers.forEach((h, idx) => { row[h] = values[idx] ?? ''; });
 
     try {
-      await createUser({
+      const types = row['type'].split('|').map(t => t.trim()).filter(Boolean) as UserType[];
+      const primaryType = types[0] || UserType.Student;
+
+      const created = await createUser({
         first_name: row['first_name'],
         last_name: row['last_name'],
         username: row['username'],
         school_email: row['school_email'],
         personal_email: row['personal_email'] || undefined,
-        type: (row['type'] as UserType) || UserType.Student,
+        type: primaryType,
         student_code: row['student_code'] || undefined,
       } as any);
+
+      for (const extraType of types.slice(1)) {
+        await assignRoleByUserType(created.id, extraType);
+      }
+
       results.success++;
     } catch (err: any) {
       results.failed++;
