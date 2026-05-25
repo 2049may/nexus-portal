@@ -18,6 +18,9 @@
   - [IV.D. Lancer la base de données](#ivd-lancer-la-base-de-données)
   - [IV.E. Initialiser le Backend](#ive-initialiser-le-backend)
   - [IV.F. Initialiser le Frontend](#ivf-initialiser-le-frontend)
+- [V. Fonctionnalités d'administration](#v-fonctionnalités-dadministration)
+  - [V.A. Importer des utilisateurs](#va-importer-des-utilisateurs)
+  - [V.B. Supprimer des utilisateurs](#vb-supprimer-des-utilisateurs)
 
 
 
@@ -263,3 +266,57 @@ docker compose exec server npx prisma db seed
 vous pouvez maintenant vous connecter en tant que willy,
 identifiant : w
 mot de passe : password
+
+# V. Fonctionnalités d'administration
+
+## V.A. Importer des utilisateurs
+
+La page d'administration des utilisateurs propose un bouton **"Importer des utilisateurs"** qui ouvre une modale d'import en quatre étapes.
+
+### Étapes de l'import
+
+1. **Dépôt du fichier** — Glissez-déposez un fichier CSV dans la zone prévue ou cliquez pour parcourir vos fichiers. Seuls les fichiers `.csv` sont acceptés.
+2. **Revue des données** — Le fichier est analysé côté client. Un tableau récapitulatif affiche toutes les lignes avec leur statut (valide ou invalide). Chaque ligne peut être supprimée avant l'envoi. Les erreurs de validation sont affichées directement dans le tableau.
+3. **Import en cours** — Une barre de progression indique l'avancement de l'envoi du fichier, puis un indicateur de traitement s'affiche le temps que le serveur crée les comptes.
+4. **Résultat** — Un bilan indique le nombre d'utilisateurs importés avec succès et le nombre d'échecs, ainsi que le détail des erreurs par ligne.
+
+### Format CSV attendu
+
+Le fichier doit utiliser la virgule (`,`) comme séparateur et être encodé en UTF-8.
+
+```
+first_name,last_name,username,school_email,personal_email,type,student_code
+Jean,Dupont,jdupont,jean.dupont@school.fr,jean.dupont@gmail.com,Student,STU001
+Marie,Martin,mmartin,marie.martin@school.fr,,"Teacher|Admin",
+```
+
+| Colonne | Obligatoire | Description |
+|---|---|---|
+| `first_name` | Oui | Prénom |
+| `last_name` | Oui | Nom de famille |
+| `username` | Oui | Identifiant de connexion |
+| `school_email` | Oui | Adresse mail institutionnelle (doit être unique) |
+| `personal_email` | Non | Adresse mail personnelle (doit être unique si renseignée) |
+| `type` | Oui | Type(s) d'utilisateur — voir valeurs ci-dessous |
+| `student_code` | Conditionnel | Obligatoire si le type inclut `Student` |
+
+**Types valides :** `Student`, `Teacher`, `RespPeda`, `Secretariat`, `Admin`, `Direction`
+
+**Types multiples :** plusieurs types peuvent être assignés en les séparant par `|` entre guillemets — ex. `"Teacher|Admin"`. Le premier type détermine le type principal de l'utilisateur en base de données ; tous les types reçoivent le rôle correspondant.
+
+### Correspondance type → rôle
+
+| Type | Rôle attribué |
+|---|---|
+| `Student` | Étudiant |
+| `Teacher` | Enseignant |
+| `RespPeda` | Resp. pédagogique |
+| `Secretariat` | Secrétariat |
+| `Admin` | Admin |
+| `Direction` | Direction |
+
+## V.B. Supprimer des utilisateurs
+
+### Suppression en masse
+
+Des cases à cocher permettent de sélectionner plusieurs utilisateurs simultanément (ou tous via la case en en-tête). Le bouton **"Supprimer (n)"** dans la barre d'outils s'active dès qu'au moins un utilisateur est sélectionné et affiche le nombre d'utilisateurs concernés. Une boîte de confirmation est systématiquement affichée avant toute suppression.
