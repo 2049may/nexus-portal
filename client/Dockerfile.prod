@@ -1,0 +1,16 @@
+FROM node:20-slim AS builder
+
+RUN apt-get update -y && apt-get install -y openssl
+
+COPY client/package.json client/package-lock.json /app/client/
+WORKDIR /app/client
+RUN npm ci --include=dev && npm install -g @angular/cli
+
+COPY client/ /app/client/
+COPY server/ /app/server/
+
+RUN ng build --configuration=production
+
+FROM caddy:2-alpine
+COPY --from=builder /app/client/dist/client/browser /srv
+COPY Caddyfile /etc/caddy/Caddyfile
