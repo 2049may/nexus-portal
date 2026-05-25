@@ -27,7 +27,7 @@ export class UserService {
           username: u.username,
           avatar_url: u.avatar_url,
           student: u.student as StudentModel,
-          userRole: u.userRole,
+          roles: u.roles,
           created_at: u.created_at ? new Date(u.created_at) : null,
           updated_at: u.updated_at ? new Date(u.updated_at) : null,
         } as UserModel));
@@ -50,6 +50,7 @@ export class UserService {
           username: u.username,
           avatar_url: u.avatar_url,
           student: u.student as StudentModel,
+          roles: u.roles,
           created_at: u.created_at ? new Date(u.created_at) : null,
           updated_at: u.updated_at ? new Date(u.updated_at) : null,
         } as UserModel;

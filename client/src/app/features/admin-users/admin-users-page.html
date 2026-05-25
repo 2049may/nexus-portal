@@ -59,7 +59,11 @@
         <td class="p-4 border-l border-r border-border-grey">{{ user.first_name }} {{ user.last_name }}</td>
         <td class="p-4 border-r border-border-grey">{{ user.school_email }}</td>
         <td class="p-4 border-r border-border-grey">{{ user.personal_email }}</td>
-        <td class="p-4 border-r border-border-grey">hey</td>
+        <td class="p-4 border-r border-border-grey">
+          <span [class.text-grey]="!user.roles || user.roles.length === 0">
+            {{ formatRoles(user.roles) }}
+          </span>
+        </td>
         <td class="p-4 border-r border-border-grey">
           <button class="text-blue flex items-center justify-center">
             <lucide-icon name="square-pen" class="w-5 h-5" />

@@ -3,8 +3,57 @@ import userMapper from './user.mapper';
 import HttpException from '../http_exception/http-exception.model';
 import { User, UserType } from '../../../db/generated/client';
 
+const assignRoleByUserType = async (userId: number, userType: UserType) => {
+  const roleName = ({
+    [UserType.Student]: 'Étudiant',
+    [UserType.Teacher]: 'Enseignant',
+    [UserType.RespPeda]: 'Resp. pédagogique',
+    [UserType.Secretariat]: 'Secrétariat',
+    [UserType.Admin]: 'Admin',
+    [UserType.Direction]: 'Direction',
+  } as Record<UserType, string>)[userType];
+  
+  let role = await prisma.role.findFirst({
+    where: { name: roleName },
+  });
+
+  if (!role) {
+    role = await prisma.role.create({
+      data: { name: roleName },
+    });
+  }
+
+  const existingUserRole = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { roles: true },
+  });
+
+  const hasRole = existingUserRole?.roles.some(r => r.id === role!.id);
+  
+  if (!hasRole) {
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        roles: {
+          connect: { id: role.id },
+        },
+      },
+    });
+  }
+};
+
 export const getAllUsers = async () => {
   const usersCount = await prisma.user.count();
+
+  const allUsers = await prisma.user.findMany({
+    include: { roles: true },
+  });
+
+  for (const user of allUsers) {
+    if (user.roles.length === 0) {
+      await assignRoleByUserType(user.id, user.type as UserType);
+    }
+  }
 
   const users = await prisma.user.findMany({
     orderBy: {
@@ -28,7 +77,7 @@ export const getAllUsers = async () => {
 };
 
 export const getUserById = async (id: number) => {
-  const existingUser = await prisma.user.findUnique({
+  let existingUser = await prisma.user.findUnique({
     where: { id },
     include: {
       student: true,
@@ -44,6 +93,24 @@ export const getUserById = async (id: number) => {
 
   if (!existingUser) {
     throw new HttpException(404, { message: 'User not found' });
+  }
+
+  if (existingUser.roles.length === 0) {
+    await assignRoleByUserType(existingUser.id, existingUser.type as UserType);
+    
+    existingUser = await prisma.user.findUnique({
+      where: { id },
+      include: {
+        student: true,
+        teacher: true,
+        roles: {
+          include: {
+            permissions: true,
+          },
+        },
+        permissions: true,
+      },
+    })!;
   }
 
   return userMapper(existingUser);
@@ -136,7 +203,22 @@ export const createUser = async (user: User & { student_code?: string }) => {
     },
   });
 
-  return userMapper(createdUser);
+  await assignRoleByUserType(createdUser.id, type || UserType.Student);
+
+  const createdUserWithRoles = await prisma.user.findUnique({
+    where: { id: createdUser.id },
+    include: {
+      student: true,
+      teacher: true,
+      roles: {
+        include: {
+          permissions: true,
+        },
+      },
+    },
+  });
+
+  return userMapper(createdUserWithRoles!);
 };
 
 export const deleteUser = async (id: number) => {
