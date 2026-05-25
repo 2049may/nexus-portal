@@ -12,6 +12,7 @@ import { AsyncPipe, CommonModule } from '@angular/common';
 })
 export class AdminUsersPage implements OnInit {
   isCollapsed = false;
+  selectedUserIds = signal<Set<number>>(new Set());
   private readonly userService = inject(UserService);
   users$!: Observable<UserModel[] | undefined>;
 
@@ -43,6 +44,40 @@ export class AdminUsersPage implements OnInit {
 
   toggleCollapse() {
     this.isCollapsed = !this.isCollapsed;
+  }
+
+  toggleSelectAll(users: UserModel[] | undefined | null) {
+    if (!users || users.length === 0) return;
+    
+    const allSelected = this.areAllSelected(users);
+    const newSelection = new Set(this.selectedUserIds());
+    
+    if (allSelected) {
+      users.forEach(user => newSelection.delete(user.id));
+    } else {
+      users.forEach(user => newSelection.add(user.id));
+    }
+    
+    this.selectedUserIds.set(newSelection);
+  }
+
+  toggleSelectUser(userId: number) {
+    const newSelection = new Set(this.selectedUserIds());
+    if (newSelection.has(userId)) {
+      newSelection.delete(userId);
+    } else {
+      newSelection.add(userId);
+    }
+    this.selectedUserIds.set(newSelection);
+  }
+
+  isUserSelected(userId: number): boolean {
+    return this.selectedUserIds().has(userId);
+  }
+
+  areAllSelected(users: UserModel[] | undefined | null): boolean {
+    if (!users || users.length === 0) return false;
+    return users.every(user => this.selectedUserIds().has(user.id));
   }
 
 }

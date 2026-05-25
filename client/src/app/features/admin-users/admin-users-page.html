@@ -7,7 +7,7 @@
   <div>
     <button class="btn-basic flex items-center">
       <lucide-icon name="user-plus" class="w-5 h-5 mr-2" />
-      Créer un utilisateur
+      Importer des utilisateurs
     </button>
   </div>
   <div>
@@ -36,12 +36,13 @@
   </div>
 
   @if (!isCollapsed) {
+    @let users = users$ | async;
   <table class="w-full text-center">
 
     <thead class="bg-white border-b border-border-grey">
       <tr class="font-bold text-grey">
         <th class="w-1/4 p-4">
-          <input type="checkbox" />
+          <input type="checkbox" [checked]="areAllSelected(users)" (change)="toggleSelectAll(users)" />
         </th>
         <th class="w-1/4 p-4 border-l border-r border-border-grey">Identité</th>
         <th class="w-1/4 p-4 border-r border-border-grey">Mail associé</th>
@@ -51,10 +52,10 @@
       </tr>
     </thead>
     <tbody>
-      @for (user of users$ | async; track user.id) {
+      @for (user of users; track user.id) {
       <tr>
         <td class="p-4">
-          <input type="checkbox" />
+          <input type="checkbox" [checked]="isUserSelected(user.id)" (change)="toggleSelectUser(user.id)" />
         </td>
         <td class="p-4 border-l border-r border-border-grey">{{ user.first_name }} {{ user.last_name }}</td>
         <td class="p-4 border-r border-border-grey">{{ user.school_email }}</td>
