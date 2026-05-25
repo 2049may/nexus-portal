@@ -4,23 +4,33 @@ import { UserService } from '../../core/services/user/user-service';
 import { UserModel } from '../../models/user-model';
 import { map, Observable, tap } from 'rxjs';
 import { AsyncPipe, CommonModule } from '@angular/common';
+import { ImportUsersModal } from './components/import-users-modal/import-users-modal';
 
 @Component({
   selector: 'app-admin-users-page',
-  imports: [LucideAngularModule, AsyncPipe, CommonModule],
+  imports: [LucideAngularModule, AsyncPipe, CommonModule, ImportUsersModal],
   templateUrl: './admin-users-page.html',
 })
 export class AdminUsersPage implements OnInit {
   isCollapsed = false;
   selectedUserIds = signal<Set<number>>(new Set());
+  isImportModalOpen = signal(false);
   private readonly userService = inject(UserService);
   users$!: Observable<UserModel[] | undefined>;
 
   ngOnInit(): void {
+    this.loadUsers();
+  }
+
+  loadUsers(): void {
     this.users$ = this.userService.getAllUsers().pipe(
       map(response => response.users),
       tap(users => console.log(users))
     );
+  }
+
+  onImported(): void {
+    this.loadUsers();
   }
 
   getRoleBadgeClass(roleName: string): string {
