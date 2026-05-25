@@ -21,7 +21,7 @@ export interface UserModel {
     type: UserType;
     student?: StudentModel;
     teacher?: TeacherModel;
-    userRole: UserRoleModel[];
+    roles: UserRoleModel[];
     userPermission: UserPermissionModel[]
     avatar_url?: string;
 }

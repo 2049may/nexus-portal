@@ -22,7 +22,14 @@ export class AdminUsersPage implements OnInit {
     );
   }
 
-    toggleCollapse() {
+  formatRoles(roles: any[] | undefined): string {
+    if (!roles || roles.length === 0) {
+      return 'Aucun rôle';
+    }
+    return roles.map(r => r.name).join(', ');
+  }
+
+  toggleCollapse() {
     this.isCollapsed = !this.isCollapsed;
   }
 
