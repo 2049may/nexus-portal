@@ -4,6 +4,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from '../../../core/auth-service';
 import { UserType } from '@server/db/generated/enums';
+import { UserModel } from '../../../models/user-model';
 
 interface SidebarItemConfig {
   title: string;
@@ -21,8 +22,7 @@ export class Sidebar {
   activeRoute: string = '';
   private readonly authService = inject(AuthService);
 
-  readonly UserType = UserType;
-  userType: UserType | undefined;
+  userTypes: Set<UserType> = new Set();
 
   readonly sidebarItems: SidebarItemConfig[] = [
     // student items
@@ -46,7 +46,7 @@ export class Sidebar {
 
   constructor(private router: Router) {
     this.activeRoute = this.router.url;
-    this.userType = this.authService.getCurrentUser()?.type;
+    this.updateUserTypes(this.authService.getCurrentUser());
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -55,11 +55,20 @@ export class Sidebar {
       });
 
     this.authService.currentUser$.subscribe(user => {
-      this.userType = user?.type;
+      this.updateUserTypes(user);
     });
   }
 
+  private updateUserTypes(user: UserModel | null): void {
+    this.userTypes = new Set();
+    if (!user) return;
+    this.userTypes.add(user.type);
+    for (const role of user.roles ?? []) {
+      this.userTypes.add(role.name as UserType);
+    }
+  }
+
   isItemVisible(item: SidebarItemConfig): boolean {
-    return this.userType ? item.roles.includes(this.userType) : false;
+    return item.roles.some(role => this.userTypes.has(role));
   }
 }
