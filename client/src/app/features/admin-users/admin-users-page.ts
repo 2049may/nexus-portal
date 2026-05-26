@@ -5,10 +5,12 @@ import { UserModel } from '../../models/user-model';
 import { forkJoin, map, Observable, tap } from 'rxjs';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { ImportUsersModal } from './components/import-users-modal/import-users-modal';
+import { UserTypePipe } from '../../shared/pipes/usertype.pipe';
+import { UserType } from '@server/db/generated/enums';
 
 @Component({
   selector: 'app-admin-users-page',
-  imports: [LucideAngularModule, AsyncPipe, CommonModule, ImportUsersModal],
+  imports: [LucideAngularModule, AsyncPipe, CommonModule, ImportUsersModal, UserTypePipe],
   templateUrl: './admin-users-page.html',
 })
 export class AdminUsersPage implements OnInit {
@@ -75,21 +77,14 @@ export class AdminUsersPage implements OnInit {
 
   getRoleBadgeClass(roleName: string): string {
     const colorMap: Record<string, string> = {
-      'Étudiant': 'bg-blue-100 text-blue-800',
-      'Enseignant': 'bg-green-100 text-green-800',
-      'Admin': 'bg-red-100 text-red-800',
-      'Direction': 'bg-purple-100 text-purple-800',
-      'Resp. pédagogique': 'bg-amber-100 text-amber-800',
-      'Secrétariat': 'bg-cyan-100 text-cyan-800',
+      [UserType.Student]: 'bg-blue-100 text-blue-800',
+      [UserType.Teacher]: 'bg-green-100 text-green-800',
+      [UserType.Admin]: 'bg-red-100 text-red-800',
+      [UserType.Direction]: 'bg-purple-100 text-purple-800',
+      [UserType.RespPeda]: 'bg-amber-100 text-amber-800',
+      [UserType.Secretariat]: 'bg-cyan-100 text-cyan-800',
     };
     return colorMap[roleName] || 'bg-gray-100 text-gray-800';
-  }
-
-  formatRoles(roles: any[] | undefined): string {
-    if (!roles || roles.length === 0) {
-      return 'Aucun rôle';
-    }
-    return roles.map(r => r.name).join(', ');
   }
 
   toggleCollapse() {

@@ -2,17 +2,11 @@ import prisma from '../../client';
 import userMapper from './user.mapper';
 import HttpException from '../http_exception/http-exception.model';
 import { User, UserType } from '../../../db/generated/client';
+import { hashSync } from 'bcrypt-ts';
 
 const assignRoleByUserType = async (userId: number, userType: UserType) => {
-  const roleName = ({
-    [UserType.Student]: 'Étudiant',
-    [UserType.Teacher]: 'Enseignant',
-    [UserType.RespPeda]: 'Resp. pédagogique',
-    [UserType.Secretariat]: 'Secrétariat',
-    [UserType.Admin]: 'Admin',
-    [UserType.Direction]: 'Direction',
-  } as Record<UserType, string>)[userType];
-  
+  const roleName = userType;
+
   let role = await prisma.role.findFirst({
     where: { name: roleName },
   });
@@ -275,6 +269,7 @@ export const importUsersFromCSV = async (csvContent: string) => {
         school_email: row['school_email'],
         personal_email: row['personal_email'] || undefined,
         type: primaryType,
+        password: hashSync('password'),
         student_code: row['student_code'] || undefined,
       } as any);
 
