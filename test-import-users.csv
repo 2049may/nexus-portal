@@ -1,0 +1,11 @@
+first_name,last_name,username,school_email,personal_email,type,student_code
+Lucas,Moreau,l.moreau,lucas.moreau@etu.univ-lyon.fr,lucas.moreau@gmail.com,Student,p2265987
+Camille,Dupuis,c.dupuis,camille.dupuis@etu.univ-lyon.fr,camille.dupuis@gmail.com,Student,p2365897
+Noah,Petit,n.petit,noah.petit@etu.univ-lyon.fr,noah.petit@gmail.com,Student,p2165987
+Léa,Bernard,l.bernard,lea.bernard@etu.univ-lyon.fr,lea.bernard@gmail.com,Student,p2465987
+Thomas,Leclerc,t.leclerc,thomas.leclerc@univ-lyon.fr,thomas.leclerc@gmail.com,Teacher,
+Sophie,Renaud,s.renaud,sophie.renaud@univ-lyon.fr,sophie.renaud@gmail.com,"Teacher|RespPeda",
+Marc,Fontaine,m.fontaine,marc.fontaine@univ-lyon.fr,marc.fontaine@gmail.com,"Teacher|Admin",
+Julie,Aubert,j.aubert,julie.aubert@univ-lyon.fr,julie.aubert@gmail.com,Secretariat,
+Pierre,Garnier,p.garnier,pierre.garnier@univ-lyon.fr,pierre.garnier@gmail.com,"RespPeda|Direction",
+Nadia,Rousseau,n.rousseau,nadia.rousseau@univ-lyon.fr,nadia.rousseau@gmail.com,Direction,

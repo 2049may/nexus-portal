@@ -263,9 +263,17 @@ docker compose exec server npx prisma migrate dev
 docker compose exec server npx prisma db seed
 ```
 
-vous pouvez maintenant vous connecter en tant que willy,
-identifiant : w
-mot de passe : password
+Tous les comptes utilisent le mot de passe : `password`
+
+| Utilisateur | Identifiant | Type principal | Rôles supplémentaires |
+|---|---|---|---|
+| Willy Alaprod | `w` | Student | — 
+| Rayan Cerfia | `rayan.cerfia` | Teacher | — |
+| Adrien Peytavie | `Adrien.peytavie` | Teacher | — |
+| Catherine Pion-Roux | `secretariat` | Secretariat | — |
+| Willy Aumic | `resppeda` | RespPeda | — |
+| Melih Cetinkaya | `admin` | Admin | — |
+| Simon Fétré | `direction` | Direction | — |
 
 # V. Fonctionnalités d'administration
 
@@ -306,14 +314,11 @@ Marie,Martin,mmartin,marie.martin@school.fr,,"Teacher|Admin",
 
 ### Correspondance type → rôle
 
-| Type | Rôle attribué |
-|---|---|
-| `Student` | Étudiant |
-| `Teacher` | Enseignant |
-| `RespPeda` | Resp. pédagogique |
-| `Secretariat` | Secrétariat |
-| `Admin` | Admin |
-| `Direction` | Direction |
+Le nom du rôle créé en base est identique à la valeur du type (`Student`, `Teacher`, etc.). L'affichage en français dans l'interface est géré côté frontend via un pipe de traduction.
+
+### Fichier de test
+
+Un fichier `test-import-users.csv` est disponible à la racine du projet. Il contient 10 utilisateurs couvrant tous les types, dont plusieurs avec des rôles multiples (`Teacher|RespPeda`, `Teacher|Admin`, `RespPeda|Direction`).
 
 ## V.B. Supprimer des utilisateurs
 
