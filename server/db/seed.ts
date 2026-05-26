@@ -2238,15 +2238,12 @@ const teacherClassModuleData: Prisma.TeacherClassModuleCreateInput[] = [
 
 const roleData: Prisma.RoleCreateInput[] = [
   {
-    name: "Responsable Pédagogique",
+    name: "RespPeda",
     users:{
       connect:{
         id:4
       }
     }
-  },
-  {
-    name: "Secrétaire Pédagogique"
   },
 ]
 
@@ -2690,6 +2687,22 @@ async function main() {
       data: u,
     })
     console.log(`Created user with id: ${user.id}`)
+
+    const roleName = user.type as string;
+    let role = await prisma.role.findFirst({ where: { name: roleName } });
+    if (!role) {
+      role = await prisma.role.create({ data: { name: roleName } });
+    }
+    const alreadyAssigned = await prisma.user.findUnique({
+      where: { id: user.id },
+      include: { roles: { where: { id: role.id } } },
+    });
+    if (!alreadyAssigned?.roles.length) {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { roles: { connect: { id: role.id } } },
+      });
+    }
   }
 
   console.log(`-----------------------------------------------------`)
