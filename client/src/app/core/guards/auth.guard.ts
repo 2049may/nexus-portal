@@ -41,7 +41,12 @@ export const roleGuard = (allowedRoles: UserType[]): CanActivateFn => {
           return false;
         }
 
-        if (allowedRoles.includes(user.type)) {
+        const userTypes = new Set<UserType>([
+          user.type,
+          ...( user.roles ?? []).map(r => r.name as UserType),
+        ]);
+
+        if (allowedRoles.some(role => userTypes.has(role))) {
           return true;
         }
 
