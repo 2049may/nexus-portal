@@ -7,7 +7,7 @@ import { USER_TYPE_MAP } from '../utils/user-type-map';
   standalone: true
 })
 export class UserTypePipe implements PipeTransform {
-  transform(type: UserType | undefined): string {
-    return type ? USER_TYPE_MAP[type] || 'Utilisateur' : 'Utilisateur';
+  transform(type: UserType | string | undefined): string {
+    return type ? USER_TYPE_MAP[type as UserType] || type : 'Utilisateur';
   }
 }
