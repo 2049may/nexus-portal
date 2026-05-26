@@ -1,5 +1,5 @@
 import { Component, computed, effect, input } from '@angular/core';
-import { COLOR_MAP } from '../../../../shared/utils/color-map';
+import { COLOR_MAP } from '../../../../../shared/utils/color-map';
 
 @Component({
   selector: 'app-competence-badge',

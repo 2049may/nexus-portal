@@ -1,4 +1,129 @@
-<div class="space-y-6">
-  <h2 class="text-2xl font-semibold">Gestion des utilisateurs & accès</h2>
-  <p class="text-gray-500">Page en cours de développement.</p>
+<div class="w-full flex gap-5 h-full mb-8">
+  <div class="relative flex-1">
+    <lucide-icon name="search" class="text-dark-grey absolute left-2 top-1/2 transform -translate-y-1/2 w-5 h-5" />
+    <input type="text" class="input-basic pl-12 w-full" placeholder="Rechercher un utilisateur">
+  </div>
+
+  <div>
+    <button class="btn-basic flex items-center" (click)="isImportModalOpen.set(true)">
+      <lucide-icon name="user-plus" class="w-5 h-5 mr-2" />
+      Importer des utilisateurs
+    </button>
+  </div>
+  <div>
+    <button class="btn-basic flex items-center">
+      <lucide-icon name="plus" class="w-5 h-5 mr-2" />
+      Assigner des rôles
+    </button>
+  </div>
+  <div>
+    <button
+      class="btn-basic text-red flex items-center disabled:opacity-40"
+      [disabled]="selectedUserIds().size === 0"
+      (click)="requestDeleteSelected()"
+    >
+      <lucide-icon name="trash-2" class="w-5 h-5 mr-2" />
+      Supprimer @if (selectedUserIds().size > 0) { ({{ selectedUserIds().size }}) }
+    </button>
+  </div>
+
 </div>
+
+<div class="card">
+
+  <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+    <div class="flex items-center">
+      <lucide-icon [name]="'users'" class="w-fit text-blue" />
+      <h2 class="px-4">Utilisateurs</h2>
+    </div>
+    <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+  </div>
+
+  @if (!isCollapsed) {
+    @let users = users$ | async;
+  <table class="w-full text-center">
+
+    <thead class="bg-white border-b border-border-grey">
+      <tr class="font-bold text-grey">
+        <th class="w-1/20 p-4">
+          <input type="checkbox" [checked]="areAllSelected(users)" (change)="toggleSelectAll(users)" />
+        </th>
+        <th class="w-1/4 p-4 border-l border-r border-border-grey">Identité</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Mail associé</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Mail alumni</th>
+        <th class="w-1/4 p-4 border-r border-border-grey">Rôles</th>
+        <th class="w-1/4 p-4 border-r border-border-grey"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users; track user.id) {
+      <tr>
+        <td class="p-4">
+          <input type="checkbox" [checked]="isUserSelected(user.id)" (change)="toggleSelectUser(user.id)" />
+        </td>
+        <td class="p-4 border-l border-r border-border-grey">{{ user.first_name }} {{ user.last_name }}</td>
+        <td class="p-4 border-r border-border-grey">{{ user.school_email }}</td>
+        <td class="p-4 border-r border-border-grey">{{ user.personal_email }}</td>
+        <td class="p-4 border-r border-border-grey">
+          @if (user.roles && user.roles.length > 0) {
+            <div class="flex gap-2 flex-wrap justify-center">
+              @for (role of user.roles; track role.id) {
+                <span [ngClass]="getRoleBadgeClass(role.name)" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
+                  {{ role.name| userType }}
+                </span>
+              }
+            </div>
+          } @else {
+            <span class="text-grey">Aucun rôle</span>
+          }
+        </td>
+        <td class="p-4 border-r border-border-grey">
+          <button class="text-blue flex items-howcenter justify-center">
+            <lucide-icon name="square-pen" class="w-5 h-5" />
+          </button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="7" class="p-4 text-grey">Aucun utilisateur trouvé.</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+
+</div>
+
+<app-import-users-modal
+  [isOpen]="isImportModalOpen()"
+  (close)="isImportModalOpen.set(false)"
+  (imported)="onImported()"
+/>
+
+<dialog class="modal" [class.modal-open]="isDeleteConfirmOpen()">
+  <div class="modal-box max-w-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <lucide-icon name="triangle-alert" class="w-6 h-6 text-red shrink-0" />
+      <h3 class="font-bold text-lg">Confirmer la suppression</h3>
+    </div>
+    <p class="text-dark-grey">
+      @if (pendingDeleteIds().length === 1) {
+        Voulez-vous supprimer cet utilisateur ? Cette action est irréversible.
+      } @else {
+        Voulez-vous supprimer <strong>{{ pendingDeleteIds().length }} utilisateurs</strong> ? Cette action est irréversible.
+      }
+    </p>
+    <div class="modal-action">
+      <button class="btn" [disabled]="isDeleting()" (click)="cancelDelete()">Annuler</button>
+      <button class="btn bg-red text-white border-red hover:bg-red hover:opacity-80" [disabled]="isDeleting()" (click)="confirmDelete()">
+        @if (isDeleting()) {
+          <span class="loading loading-spinner loading-sm"></span>
+        } @else {
+          <lucide-icon name="trash-2" class="w-4 h-4 mr-1" />
+        }
+        Supprimer
+      </button>
+    </div>
+  </div>
+  <div class="modal-backdrop" (click)="cancelDelete()"></div>
+</dialog>

@@ -1,9 +1,9 @@
 import { Component, computed, inject, input, OnInit } from '@angular/core';
-import { AuthService } from '../../../../core/auth-service';
+import { AuthService } from '../../../../../core/auth-service';
 import { Observable } from 'rxjs/internal/Observable';
-import { UserModel } from '../../../../models/user-model';
+import { UserModel } from '../../../../../models/user-model';
 import { AsyncPipe } from '@angular/common';
-import { UserTypePipe } from '../../../../shared/pipes/usertype.pipe';
+import { UserTypePipe } from '../../../../../shared/pipes/usertype.pipe';
 
 @Component({
   selector: 'app-welcome-section',

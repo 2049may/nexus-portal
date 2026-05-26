@@ -13,6 +13,7 @@ const userMapper = (prismaUser: any, id?: number) => ({
   type: prismaUser.type,
   student: prismaUser.student ?? null,
   teacher: prismaUser.teacher ?? null,
+  roles: prismaUser.roles ?? [],
 });
 
 export default userMapper

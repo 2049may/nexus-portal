@@ -1,3 +1,9 @@
+import { PermissionModel } from "./permission-model";
+
 export interface UserRoleModel {
-    // TODO
+    id: number;
+    name: string;
+    created_at: Date;
+    updated_at: Date;
+    permissions: PermissionModel[];
 }

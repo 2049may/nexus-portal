@@ -1,11 +1,16 @@
 import { NextFunction, Request, Response, Router } from 'express';
+import multer from 'multer';
 import {
   createUser,
   getAllUsers,
   getUserById,
   updateUser,
   deleteUser,
+  importUsersFromCSV,
 } from './user.service';
+import HttpException from '../http_exception/http-exception.model';
+
+const upload = multer({ storage: multer.memoryStorage() });
 
 const router = Router();
 
@@ -41,6 +46,23 @@ router.get(
   },
 );
 
+
+/**
+ * Import users from CSV
+ * @route {POST} /users/import
+ */
+router.post('/users/import', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (!req.file) {
+      throw new HttpException(400, { message: 'Aucun fichier fourni.' });
+    }
+    const csvContent = req.file.buffer.toString('utf-8');
+    const result = await importUsersFromCSV(csvContent);
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
 
 /**
  * Create user

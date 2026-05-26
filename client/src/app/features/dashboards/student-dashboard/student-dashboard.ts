@@ -4,22 +4,21 @@ import { WelcomeSection } from './components/welcome-section/welcome-section';
 import { DashboardInfoCard } from "./components/dashboard-info-card/dashboard-info-card";
 import { CompetenciesCard } from "./components/competencies-card/competencies-card";
 import { DashboardAlert } from "./components/dashboard-alert-card/dashboard-alert-card";
-import { InfoCardModel } from '../../models/info-card-model';
-import { SurveyService } from '../../core/services/survey-service';
+import { InfoCardModel } from '../../../models/info-card-model';
+import { SurveyService } from '../../../core/services/survey-service';
 import { Observable } from 'rxjs';
-import { SurveyModel } from '../../models/survey-model';
+import { SurveyModel } from '../../../models/survey-model';
 import { SurveyType } from '@server/db/generated/enums';
-import { AnnotationService } from '../../core/services/annotation/annotation-service';
-import { AuthService } from '../../core/auth-service';
-import { StudentService } from '../../core/services/student/student-service';
+import { AnnotationService } from '../../../core/services/annotation/annotation-service';
+import { AuthService } from '../../../core/auth-service';
+import { StudentService } from '../../../core/services/student/student-service';
 
 @Component({
-  selector: 'app-dashboard',
+  selector: 'app-student-dashboard',
   imports: [WelcomeSection, DashboardInfoCard, CompetenciesCard, DashboardAlert],
-  templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css',
+  templateUrl: './student-dashboard.html',
 })
-export class Dashboard {
+export class StudentDashboard {
 
   private readonly surveyService = inject(SurveyService)
   private readonly annotationService = inject(AnnotationService)

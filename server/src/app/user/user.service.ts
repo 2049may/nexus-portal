@@ -2,9 +2,52 @@ import prisma from '../../client';
 import userMapper from './user.mapper';
 import HttpException from '../http_exception/http-exception.model';
 import { User, UserType } from '../../../db/generated/client';
+import { hashSync } from 'bcrypt-ts';
+
+const assignRoleByUserType = async (userId: number, userType: UserType) => {
+  const roleName = userType;
+
+  let role = await prisma.role.findFirst({
+    where: { name: roleName },
+  });
+
+  if (!role) {
+    role = await prisma.role.create({
+      data: { name: roleName },
+    });
+  }
+
+  const existingUserRole = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { roles: true },
+  });
+
+  const hasRole = existingUserRole?.roles.some(r => r.id === role!.id);
+  
+  if (!hasRole) {
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        roles: {
+          connect: { id: role.id },
+        },
+      },
+    });
+  }
+};
 
 export const getAllUsers = async () => {
   const usersCount = await prisma.user.count();
+
+  const allUsers = await prisma.user.findMany({
+    include: { roles: true },
+  });
+
+  for (const user of allUsers) {
+    if (user.roles.length === 0) {
+      await assignRoleByUserType(user.id, user.type as UserType);
+    }
+  }
 
   const users = await prisma.user.findMany({
     orderBy: {
@@ -28,7 +71,7 @@ export const getAllUsers = async () => {
 };
 
 export const getUserById = async (id: number) => {
-  const existingUser = await prisma.user.findUnique({
+  let existingUser = await prisma.user.findUnique({
     where: { id },
     include: {
       student: true,
@@ -44,6 +87,24 @@ export const getUserById = async (id: number) => {
 
   if (!existingUser) {
     throw new HttpException(404, { message: 'User not found' });
+  }
+
+  if (existingUser.roles.length === 0) {
+    await assignRoleByUserType(existingUser.id, existingUser.type as UserType);
+    
+    existingUser = await prisma.user.findUnique({
+      where: { id },
+      include: {
+        student: true,
+        teacher: true,
+        roles: {
+          include: {
+            permissions: true,
+          },
+        },
+        permissions: true,
+      },
+    })!;
   }
 
   return userMapper(existingUser);
@@ -75,14 +136,13 @@ export const createUser = async (user: User & { student_code?: string }) => {
     throw new HttpException(422, { errors: { school_email: ["can't be blank"] } });
   }
 
-  const existingPersonalEmail = await prisma.user.findUnique({
-    where: {
-      personal_email: personal_email ?? undefined,
-    },
-  });
-
-  if (existingPersonalEmail) {
-    throw new HttpException(422, { errors: { personal_email: ['must be unique'] } });
+  if (personal_email) {
+    const existingPersonalEmail = await prisma.user.findUnique({
+      where: { personal_email },
+    });
+    if (existingPersonalEmail) {
+      throw new HttpException(422, { errors: { personal_email: ['must be unique'] } });
+    }
   }
 
   const existingSchoolEmail = await prisma.user.findUnique({
@@ -136,7 +196,98 @@ export const createUser = async (user: User & { student_code?: string }) => {
     },
   });
 
-  return userMapper(createdUser);
+  await assignRoleByUserType(createdUser.id, type || UserType.Student);
+
+  const createdUserWithRoles = await prisma.user.findUnique({
+    where: { id: createdUser.id },
+    include: {
+      student: true,
+      teacher: true,
+      roles: {
+        include: {
+          permissions: true,
+        },
+      },
+    },
+  });
+
+  return userMapper(createdUserWithRoles!);
+};
+
+const parseCSVLine = (line: string): string[] => {
+  const result: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === ',' && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+};
+
+export const importUsersFromCSV = async (csvContent: string) => {
+  const lines = csvContent.split('\n').map(l => l.trim()).filter(Boolean);
+
+  if (lines.length < 2) {
+    throw new HttpException(422, { message: 'Le CSV doit contenir un en-tête et au moins une ligne de données.' });
+  }
+
+  const headers = parseCSVLine(lines[0]);
+  const required = ['first_name', 'last_name', 'username', 'school_email', 'type'];
+  const missing = required.filter(h => !headers.includes(h));
+  if (missing.length > 0) {
+    throw new HttpException(422, { message: `Colonnes manquantes: ${missing.join(', ')}` });
+  }
+
+  const results: {
+    success: number;
+    failed: number;
+    errors: { row: number; message: string }[];
+  } = { success: 0, failed: 0, errors: [] };
+
+  for (let i = 1; i < lines.length; i++) {
+    const values = parseCSVLine(lines[i]);
+    const row: Record<string, string> = {};
+    headers.forEach((h, idx) => { row[h] = values[idx] ?? ''; });
+
+    try {
+      const types = row['type'].split('|').map(t => t.trim()).filter(Boolean) as UserType[];
+      const primaryType = types[0] || UserType.Student;
+
+      const created = await createUser({
+        first_name: row['first_name'],
+        last_name: row['last_name'],
+        username: row['username'],
+        school_email: row['school_email'],
+        personal_email: row['personal_email'] || undefined,
+        type: primaryType,
+        password: hashSync('password'),
+        student_code: row['student_code'] || undefined,
+      } as any);
+
+      for (const extraType of types.slice(1)) {
+        await assignRoleByUserType(created.id, extraType);
+      }
+
+      results.success++;
+    } catch (err: any) {
+      results.failed++;
+      const errorMsg = err.body?.errors
+        ? Object.entries(err.body.errors).map(([k, v]) => `${k}: ${(v as string[]).join(', ')}`).join('; ')
+        : err.body?.message || err.message || 'Erreur inconnue';
+      results.errors.push({ row: i, message: errorMsg });
+    }
+  }
+
+  return results;
 };
 
 export const deleteUser = async (id: number) => {

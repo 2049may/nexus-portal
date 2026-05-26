@@ -85,8 +85,6 @@ router.get(
  * @returns success message
  */
 router.post('/auth/logout', (req: Request, res: Response) => {
-  // With JWT, logout is handled client-side by removing the token
-  // This endpoint exists for consistency and future server-side logout logic
   res.json({ message: 'Logged out successfully' });
 });
 

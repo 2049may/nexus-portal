@@ -1,7 +1,8 @@
-import { Component, computed } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Sidebar } from "../../sidebar/sidebar";
-import { RouterOutlet } from "@angular/router";
+import { RouterOutlet, ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { Header } from "../../header/header";
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-layout',
@@ -9,5 +10,29 @@ import { Header } from "../../header/header";
   templateUrl: './layout.html',
 })
 export class Layout {
-  title = computed(() => 'NEXUS Portal');
+  private activatedRoute = inject(ActivatedRoute);
+  private router = inject(Router);
+  
+  title = signal<string>('NEXUS Portal');
+
+  constructor() {
+    this.updateTitle();
+    
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      this.updateTitle();
+    });
+  }
+
+  private updateTitle(): void {
+    const child = this.activatedRoute.firstChild;
+    if (child && child.title) {
+      child.title.subscribe(newTitle => {
+        if (newTitle) {
+          this.title.set(newTitle);
+        }
+      });
+    }
+  }
 }
