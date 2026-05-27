@@ -1,7 +1,13 @@
 <div class="w-full flex gap-5 h-full mb-8">
   <div class="relative flex-1">
     <lucide-icon name="search" class="text-dark-grey absolute left-2 top-1/2 transform -translate-y-1/2 w-5 h-5" />
-    <input type="text" class="input-basic pl-12 w-full" placeholder="Rechercher un utilisateur">
+    <input
+      type="text"
+      class="input-basic pl-12 w-full"
+      placeholder="Rechercher un utilisateur"
+      [value]="searchQuery()"
+      (input)="searchQuery.set($any($event.target).value)"
+    />
   </div>
 
   <div>
@@ -40,13 +46,12 @@
   </div>
 
   @if (!isCollapsed) {
-    @let users = users$ | async;
   <table class="w-full text-center">
 
     <thead class="bg-white border-b border-border-grey">
       <tr class="font-bold text-grey">
         <th class="w-1/20 p-4">
-          <input type="checkbox" [checked]="areAllSelected(users)" (change)="toggleSelectAll(users)" />
+          <input type="checkbox" [checked]="areAllSelected(filteredUsers())" (change)="toggleSelectAll(filteredUsers())" />
         </th>
         <th class="w-1/4 p-4 border-l border-r border-border-grey">Identité</th>
         <th class="w-1/4 p-4 border-r border-border-grey">Mail universitaire</th>
@@ -56,7 +61,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (user of users; track user.id) {
+      @for (user of filteredUsers(); track user.id) {
       <tr>
         <td class="p-4">
           <input type="checkbox" [checked]="isUserSelected(user.id)" (change)="toggleSelectUser(user.id)" />
@@ -85,7 +90,13 @@
       </tr>
       } @empty {
       <tr>
-        <td colspan="7" class="p-4 text-grey">Aucun utilisateur trouvé.</td>
+        <td colspan="7" class="p-4 text-grey">
+          @if (searchQuery()) {
+            Aucun utilisateur ne correspond à "{{ searchQuery() }}".
+          } @else {
+            Aucun utilisateur trouvé.
+          }
+        </td>
       </tr>
       }
     </tbody>
