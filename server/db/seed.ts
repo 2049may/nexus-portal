@@ -1177,101 +1177,121 @@ const moduleData: Prisma.ModuleCreateInput[] = [
   {
     name:"Implémentation d'un besoin client",
     code: "S1.01",
+    apogee_code: "A6BS111",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Comparaison d'approches algorithmiques",
     code: "S1.02",
+    apogee_code: "A6BS121",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Installation d'un poste pour le développement",
     code: "S1.03",
+    apogee_code: "A6BS131",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Création d'une base de données",
     code: "S1.04",
+    apogee_code: "A6BS141",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Recueil des besoins",
     code: "S1.05",
+    apogee_code: "A6BS151",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Découverte de l'environnement économique et écologique",
     code: "S1.06",
+    apogee_code: "A6BS161",
     moduleType:{connect:{id:1}}
   },
   {
     name:"Algorithmique",
     code: "R1.01-1",
+    apogee_code: "A6BRS101",
     moduleType:{connect:{id:3}}
   },
   {
     name:"C et GIT (4h)",
     code: "R1.01-2",
+    apogee_code: "A6BRS102",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Développement d'interfaces web",
     code: "R1.02",
+    apogee_code: "A6BRT102",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Introduction à l'architecture des ordinateurs",
     code: "R1.03",
+    apogee_code: "A6BRT103",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Introduction aux systèmes d'exploitation et à leur fonctionnement",
     code: "R1.04",
+    apogee_code: "A6BRT104",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Conception BD",
     code: "R1.05-1",
+    apogee_code: "A6BR1411",
     moduleType:{connect:{id:3}}
   },
   {
     name:"SQL",
     code: "R1.05-2",
+    apogee_code: "A6BR1412",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Mathématiques discrètes",
     code: "R1.06",
+    apogee_code: "A6BRT105",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Outils mathématiques fondamentaux",
     code: "R1.07",
+    apogee_code: "A6BRS121",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Gestion des organisations",
     code: "R1.08",
+    apogee_code: "A6BRT108",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Économie durable et numérique",
     code: "R1.09",
+    apogee_code: "A6BRT107",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Anglais technique",
     code: "R1.10",
+    apogee_code: "A6BRT101",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Bases de la communication",
     code: "R1.11",
+    apogee_code: "A6BRT106",
     moduleType:{connect:{id:3}}
   },
   {
     name:"Projet Professionnel et Personnel",
     code: "R1.12",
+    apogee_code: "A6BRS161",
     moduleType:{connect:{id:3}}
   },
 

@@ -256,6 +256,7 @@ model Module {
   id    Int     @id @default(autoincrement())
   name String
   code String
+  apogee_code String?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   moduleType    ModuleType?    @relation(fields: [moduleType_id], references: [id], onDelete: Cascade)
@@ -306,6 +307,7 @@ model AverageMark {
   teacher    Teacher?    @relation(fields: [teacher_id], references: [id], onDelete: SetNull)
   teacher_id  Int?
   averageMarkTeachingUnits AverageMarkTeachingUnit[]
+  @@unique([student_id, module_id])
 }
 
 model AverageMarkTeachingUnit {

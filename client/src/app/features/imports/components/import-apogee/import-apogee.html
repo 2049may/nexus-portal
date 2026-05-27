@@ -14,10 +14,11 @@
         <p>1. Sélectionner une promotion</p>
 
         <div class="relative w-fit">
-            <select class="combo-default pr-15" (change)="onPromotionChange($event)">
-                <option disabled selected>Sélectionner une promotion</option>
+            <select class="combo-default pr-15" [(ngModel)]="selectedPromotion"
+                (ngModelChange)="onPromotionChange($event)">
+                <option [ngValue]="null" disabled>Sélectionner une promotion</option>
                 @for (promotion of promotions$ | async; track promotion.id) {
-                <option [value]="promotion.id">{{promotion.name}}</option>
+                <option [ngValue]="promotion.id">{{promotion.name}}</option>
                 }
             </select>
             <lucide-icon name="chevrons-up-down"
@@ -27,10 +28,10 @@
         <p>2. Sélectionner un semestre</p>
 
         <div class="relative w-fit">
-            <select class="combo-default pr-15" ngModel="selectedSemester" [disabled]="!selectedPromotion">
-                <option disabled selected>Sélectionner un semestre</option>
+            <select class="combo-default pr-15" [(ngModel)]="selectedSemester" [disabled]="!selectedPromotion">
+                <option [ngValue]="null" disabled>Sélectionner un semestre</option>
                 @for (semester of semesters$ | async; track semester.id) {
-                <option [value]="semester.id">{{semester.name}}</option>
+                <option [ngValue]="semester.id">{{semester.name}}</option>
                 }
             </select>
             <lucide-icon name="chevrons-up-down"
@@ -45,19 +46,21 @@
                 <lucide-icon [name]="'cloud-upload'" class="w-fit text-dark-grey" />
                 <p>Sélectionner un fichier</p>
             </button>
-            <p class="text-grey">{{fileName || "No file uploaded yet."}}</p>
+            <p class="text-grey">{{fileName || "Aucun fichier sélectionné."}}</p>
         </div>
         <p class="text-grey">Formats acceptés : .xls, .xlsx, .csv</p>
 
         <p>4. Valider l'import</p>
 
         <div class="flex gap-4">
-            <button class="btn-submit flex items-center gap-4" (click)="importGrades()">
+            <button class="btn-submit flex items-center gap-4" (click)="importGrades()"
+                [disabled]="!selectedPromotion || !selectedSemester || fileName === 'Aucun fichier sélectionné.'">
                 <lucide-icon [name]="'circle-check'" class="w-fit text-green" />
                 <p>Importer</p>
             </button>
 
-            <button class="btn-cancel flex items-center gap-4" (click)="importGrades()">
+            <button class="btn-cancel flex items-center gap-4" (click)="onCancel()"
+                [disabled]="!selectedPromotion && !selectedSemester && fileName === 'Aucun fichier sélectionné.'">
                 <lucide-icon [name]="'circle-x'" class="w-fit text-red" />
                 <p>Annuler</p>
             </button>
