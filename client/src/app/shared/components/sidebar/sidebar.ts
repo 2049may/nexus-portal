@@ -30,15 +30,12 @@ export class Sidebar {
     { title: 'Dossier étudiant', icon: 'file', route: '/student-file', roles: [UserType.Student] },
     { title: 'Enquêtes', icon: 'pencil', route: '/student-survey', roles: [UserType.Student] },
 
-    // teacher items
-    { title: 'Mes étudiants', icon: 'graduation-cap', route: '/teacher-my-students', roles: [UserType.Teacher] },
-
     // respPeda items
     { title: 'Enquêtes', icon: 'pencil', route: '/resp-peda-survey', roles: [UserType.RespPeda] },
 
     // shared items
     { title: 'Tableau de bord', icon: 'house', route: '/admin-dashboard', roles: [UserType.Admin] },
-    { title: 'Cohortes', icon: 'users', route: '/cohort-overview', roles: [UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction] },
+    { title: 'Cohortes', icon: 'users', route: '/cohort-overview', roles: [UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction, UserType.Teacher] },
     { title: 'Import / Export', icon: 'arrow-left-right', route: '/import-export', roles: [UserType.Secretariat, UserType.Admin] },
     { title: 'Utilisateurs', icon: 'shield', route: '/admin-users', roles: [UserType.Admin] },
   ];
