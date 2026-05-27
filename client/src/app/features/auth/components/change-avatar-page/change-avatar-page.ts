@@ -28,7 +28,7 @@ export class ChangeAvatarPage {
     this.authService.changeAvatarUrl(avatarUrl!).subscribe({
       next: () => {
         const user = this.authService.getCurrentUser();
-        const homeRoute = user ? getHomeRoute(user.type) : '/dashboard';
+        const homeRoute = user ? getHomeRoute(user.type) : '/student-dashboard';
         this.router.navigate([homeRoute]);
       },
       error: (err: { error: { message: string } }) => {

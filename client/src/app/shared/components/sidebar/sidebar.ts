@@ -26,7 +26,7 @@ export class Sidebar {
 
   readonly sidebarItems: SidebarItemConfig[] = [
     // student items
-    { title: 'Tableau de bord', icon: 'house', route: '/dashboard', roles: [UserType.Student] },
+    { title: 'Tableau de bord', icon: 'house', route: '/student-dashboard', roles: [UserType.Student] },
     { title: 'Dossier étudiant', icon: 'file', route: '/student-file', roles: [UserType.Student] },
     { title: 'Enquêtes', icon: 'pencil', route: '/student-survey', roles: [UserType.Student] },
 
