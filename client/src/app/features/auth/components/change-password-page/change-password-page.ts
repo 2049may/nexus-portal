@@ -50,7 +50,7 @@ export class ChangePasswordPage {
     this.authService.changePassword(oldPassword!, newPassword!).subscribe({
       next: () => {
         const user = this.authService.getCurrentUser();
-        const homeRoute = user ? getHomeRoute(user.type) : '/dashboard';
+        const homeRoute = user ? getHomeRoute(user.type) : '/student-dashboard';
         this.router.navigate([homeRoute]);
       },
       error: (err: { error: { message: string } }) => {
