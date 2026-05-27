@@ -39,7 +39,7 @@ export class Sidebar {
     // shared items
     { title: 'Tableau de bord', icon: 'house', route: '/admin-dashboard', roles: [UserType.Admin] },
     { title: 'Cohortes', icon: 'users', route: '/cohort-overview', roles: [UserType.RespPeda, UserType.Secretariat, UserType.Admin, UserType.Direction] },
-    { title: 'Statistiques', icon: 'chart-bar', route: '/statistics', roles: [UserType.RespPeda, UserType.Admin, UserType.Direction] },
+    // { title: 'Statistiques', icon: 'chart-bar', route: '/statistics', roles: [UserType.RespPeda, UserType.Admin, UserType.Direction] },
     { title: 'Import / Export', icon: 'arrow-left-right', route: '/import-export', roles: [UserType.Secretariat, UserType.Admin] },
     { title: 'Utilisateurs', icon: 'shield', route: '/admin-users', roles: [UserType.Admin] },
   ];
