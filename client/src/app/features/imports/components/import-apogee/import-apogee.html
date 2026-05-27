@@ -40,7 +40,7 @@
 
         <p>3. Sélectionner un fichier</p>
 
-        <input type="file" #fileInput (change)="onFileChange($event)" hidden accept=".xls, .xlsx, .csv" />
+        <input type="file" #fileInput (change)="onFileChange($event)" hidden accept=".csv" />
         <div class="flex gap-4 items-center">
             <button class="btn-default flex items-center gap-4" (click)="fileInput.click()">
                 <lucide-icon [name]="'cloud-upload'" class="w-fit text-dark-grey" />
@@ -48,7 +48,7 @@
             </button>
             <p class="text-grey">{{fileName || "Aucun fichier sélectionné."}}</p>
         </div>
-        <p class="text-grey">Formats acceptés : .xls, .xlsx, .csv</p>
+        <p class="text-grey">Formats acceptés : .csv</p>
 
         <p>4. Valider l'import</p>
 
