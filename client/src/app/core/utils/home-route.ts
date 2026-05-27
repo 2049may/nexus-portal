@@ -6,7 +6,7 @@ export function getHomeRoute(type: UserType | undefined): string {
         case UserType.Teacher:     return '/cohort-overview';
         case UserType.RespPeda:    return '/cohort-overview';
         case UserType.Secretariat: return '/import-export';
-        case UserType.Admin:       return '/cohort-overview';
+        case UserType.Admin:       return '/admin-dashboard';
         case UserType.Direction:   return '/cohort-overview';
         default:                   return '/login';
     }
