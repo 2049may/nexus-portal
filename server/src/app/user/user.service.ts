@@ -121,7 +121,8 @@ export const createUser = async (user: User & { student_code?: string }) => {
     personal_email,
     school_email,
     type,
-    gitlab_id
+    gitlab_id,
+    password,
   } = user;
 
   if (!first_name) {
@@ -176,6 +177,7 @@ export const createUser = async (user: User & { student_code?: string }) => {
       personal_email,
       school_email,
       type: type || UserType.Student,
+      ...(password && { password }),
       ...(type == UserType.Student && user.student_code && {
         student: {
           create: {
