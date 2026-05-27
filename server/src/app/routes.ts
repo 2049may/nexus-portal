@@ -15,6 +15,7 @@ import workExperienceController from "./work-experience/work-experience.controll
 import mailController from "./mail/mail.controller";
 import promotionController from "./promotion/promotion.controller";
 import semesterController from "./semester/semester.controller";
+import gradeController from "./grade/grade.controller";
 
 const api = Router()
     .use(userController)
@@ -32,6 +33,7 @@ const api = Router()
     .use(workExperienceController)
     .use(mailController)
     .use(promotionController)
-    .use(semesterController);
+    .use(semesterController)
+    .use(gradeController);
 
 export default Router().use("/api", api);

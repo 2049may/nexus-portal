@@ -48,6 +48,16 @@
     button {
         @apply cursor-pointer
     }
+    button:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+    
+    select {
+        @apply cursor-pointer;
+    }
+    select:disabled {
+        @apply cursor-not-allowed;
+    }
 
     .card-title {
         @apply flex justify-between items-center;
