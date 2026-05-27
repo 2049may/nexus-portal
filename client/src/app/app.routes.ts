@@ -14,12 +14,12 @@ import { TeacherMyStudentsPage } from './features/teacher-my-students/teacher-my
 import { LoginPage } from './features/auth/components/login-page/login-page';
 import { PageNotFound } from './shared/components/page-not-found/page-not-found';
 import { CohortOverviewPage } from './features/cohort-overview/cohort-overview-page';
-import { ImportExportPage } from './features/import-export/import-export-page';
 import { AdminUsersPage } from './features/admin-users/admin-users-page';
-import { homeRedirectGuard } from './core/guards/auth.guard';
 import { ChangePasswordPage } from './features/auth/components/change-password-page/change-password-page';
 import { ChangeAvatarPage } from './features/auth/components/change-avatar-page/change-avatar-page';
 import { AdminDashboard } from './features/dashboards/admin-dashboard/admin-dashboard';
+import { ImportsPage } from './features/imports/imports-page/imports-page';
+import { ImportExportPage } from './features/import-export/import-export-page';
 
 export const routes: Routes = [
     {
@@ -47,7 +47,7 @@ export const routes: Routes = [
         canActivate: [authGuard],
         children: [
             {
-                path: 'dashboard',
+                path: 'student-dashboard',
                 component: StudentDashboard,
                 title: 'Tableau de Bord',
                 canActivate: [roleGuard([UserType.Student])]
@@ -110,6 +110,12 @@ export const routes: Routes = [
             {
                 path: 'import-export',
                 component: ImportExportPage,
+                title: 'Import / Export',
+                canActivate: [roleGuard([UserType.Direction, UserType.Admin])]
+            },
+            {
+                path: 'imports',
+                component: ImportsPage,
                 title: 'Import / Export',
                 canActivate: [roleGuard([UserType.Secretariat, UserType.Admin])]
             },

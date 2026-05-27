@@ -1,0 +1,72 @@
+<div class="card">
+
+    <div class="card-title cursor-pointer" [class.rounded-2xl]="isCollapsed" (click)="toggleCollapse()">
+        <div class="flex items-center">
+            <lucide-icon [name]="'import'" class="w-fit text-blue" />
+            <h2 class="px-4">Import des notes (Apogée)</h2>
+        </div>
+        <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-down'" class="w-fit text-blue" />
+    </div>
+
+    @if (!isCollapsed) {
+    <div class="w-full p-4 flex flex-col gap-4">
+
+        <p>1. Sélectionner une promotion</p>
+
+        <div class="relative w-fit">
+            <select class="combo-default pr-15" [(ngModel)]="selectedPromotion"
+                (ngModelChange)="onPromotionChange($event)">
+                <option [ngValue]="null" disabled>Sélectionner une promotion</option>
+                @for (promotion of promotions$ | async; track promotion.id) {
+                <option [ngValue]="promotion.id">{{promotion.name}}</option>
+                }
+            </select>
+            <lucide-icon name="chevrons-up-down"
+                class="w-fit text-dark-grey absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        <p>2. Sélectionner un semestre</p>
+
+        <div class="relative w-fit">
+            <select class="combo-default pr-15" [(ngModel)]="selectedSemester" [disabled]="!selectedPromotion">
+                <option [ngValue]="null" disabled>Sélectionner un semestre</option>
+                @for (semester of semesters$ | async; track semester.id) {
+                <option [ngValue]="semester.id">{{semester.name}}</option>
+                }
+            </select>
+            <lucide-icon name="chevrons-up-down"
+                class="w-fit text-dark-grey absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        <p>3. Sélectionner un fichier</p>
+
+        <input type="file" #fileInput (change)="onFileChange($event)" hidden accept=".xls, .xlsx, .csv" />
+        <div class="flex gap-4 items-center">
+            <button class="btn-default flex items-center gap-4" (click)="fileInput.click()">
+                <lucide-icon [name]="'cloud-upload'" class="w-fit text-dark-grey" />
+                <p>Sélectionner un fichier</p>
+            </button>
+            <p class="text-grey">{{fileName || "Aucun fichier sélectionné."}}</p>
+        </div>
+        <p class="text-grey">Formats acceptés : .xls, .xlsx, .csv</p>
+
+        <p>4. Valider l'import</p>
+
+        <div class="flex gap-4">
+            <button class="btn-submit flex items-center gap-4" (click)="importGrades()"
+                [disabled]="!selectedPromotion || !selectedSemester || fileName === 'Aucun fichier sélectionné.'">
+                <lucide-icon [name]="'circle-check'" class="w-fit text-green" />
+                <p>Importer</p>
+            </button>
+
+            <button class="btn-cancel flex items-center gap-4" (click)="onCancel()"
+                [disabled]="!selectedPromotion && !selectedSemester && fileName === 'Aucun fichier sélectionné.'">
+                <lucide-icon [name]="'circle-x'" class="w-fit text-red" />
+                <p>Annuler</p>
+            </button>
+        </div>
+
+    </div>
+    }
+
+</div>
