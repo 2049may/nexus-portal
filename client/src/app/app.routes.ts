@@ -130,11 +130,6 @@ export const routes: Routes = [
                 component: ChangeAvatarPage,
                 title: 'Changer la photo de profil',
             },
-            {
-                path: '**',
-                canActivate: [homeRedirectGuard],
-                component: Layout
-            }
         ]
     },
     {
