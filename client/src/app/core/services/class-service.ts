@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { SurveyModel } from '../../models/survey-model';
 import { CreateSurveyPayload } from '../../models/create-survey-payload';
 import { GroupSearchModel } from '../../features/resp-peda-survey/dto/group-search-model';
-import { TeacherGroupSearchModel } from '../../features/teacher-my-students/dto/group-search-model';
 import { ClassModel } from '../../models/class-model';
 import { environment } from '../../../environments/environment.development';
 

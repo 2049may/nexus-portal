@@ -30,8 +30,6 @@ export class Sidebar {
     { title: 'Dossier étudiant', icon: 'file', route: '/student-file', roles: [UserType.Student] },
     { title: 'Enquêtes', icon: 'pencil', route: '/student-survey', roles: [UserType.Student] },
 
-    // teacher items
-    { title: 'Mes étudiants', icon: 'graduation-cap', route: '/teacher-my-students', roles: [UserType.Teacher] },
 
     // respPeda items
     { title: 'Enquêtes', icon: 'pencil', route: '/resp-peda-survey', roles: [UserType.RespPeda] },

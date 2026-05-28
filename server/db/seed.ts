@@ -34,7 +34,7 @@ const userData: Prisma.UserCreateInput[] = [
     username: 'p2306987',
     personal_email: 'feyza.tinasteppe@gmail.com',
     gitlab_id: 654321,
-    school_email: 'feyza.tinasteppe@etu.univ-smb.fr',
+    school_email: 'feyza.tinasteppe@etu.univ-lyon1.fr',
     password: hashSync('password'),
     type: 'Student',
   },
@@ -157,7 +157,7 @@ const studentData: Prisma.StudentCreateInput[] = [
      is_representative: true,
      user: {
        connect: {
-         school_email: 'feyza.tinasteppe@etu.univ-smb.fr'
+         school_email: 'feyza.tinasteppe@etu.univ-lyon1.fr'
        }
      },
    },
@@ -602,7 +602,7 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
     },
     halfGroup:{
       connect:{
-        id:1
+        id:2
       }
     }
   },
@@ -619,7 +619,7 @@ const studentHalfGroupData: Prisma.StudentHalfGroupCreateInput[] = [
     },
     halfGroup:{
       connect:{
-        id:1
+        id:2
       }
     }
   },
